@@ -1,2 +1,0 @@
-# jaiprakashpartha
-Portfolio Site
