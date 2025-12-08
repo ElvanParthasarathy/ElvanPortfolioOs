@@ -1,0 +1,334 @@
+/* ---- Variables (PREMIUM DARK & ORANGE) ---- */
+:root {
+  /* Primary Accent: High-Energy Orange */
+  --phd-orange: #ff9e18; 
+  
+  /* Text Color: Bright White */
+  --phd-black: #ffffff; 
+  
+  /* Secondary Text: Silver/Grey */
+  --phd-grey: #cccccc;
+  
+  /* Background: Deepest Black */
+  --phd-bg: #050505; 
+  
+  /* Navbar: Dark Smoked Glass (Not White!) */
+  --pill-bg: rgba(20, 20, 20, 0.6);   
+  
+  /* Progress Bar: Subtle Orange Fade */
+  --progress-fill: rgba(255, 158, 24, 0.15); 
+  
+  --border-color: rgba(255, 255, 255, 0.1);
+}
+
+/* ---- Global Reset ---- */
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+  font-family: "Inter", sans-serif;
+  
+  /* Deep Premium Dark Background */
+  background: linear-gradient(180deg, #050505 0%, #111111 100%);
+  min-height: 100vh;
+  
+  color: var(--phd-black);
+  line-height: 1.5;
+  overflow-x: hidden;
+}
+
+/* ---- Navbar Wrapper ---- */
+.navbar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100px;
+  display: flex;
+  justify-content: center;
+  padding-top: 20px; 
+  z-index: 1000;
+  pointer-events: none;
+}
+
+/* ---- The Main Pill Container (DARK SMOKED GLASS) ---- */
+.nav-content {
+  pointer-events: auto;
+  position: relative;
+  overflow: hidden;
+  
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  
+  height: 56px; 
+  padding: 8px; 
+  
+  width: calc(100% - 60px); 
+  max-width: 1350px; 
+  
+  /* UPDATED: Dark background with blur */
+  background: rgba(15, 15, 15, 0.65); 
+  backdrop-filter: blur(20px); 
+  -webkit-backdrop-filter: blur(20px);
+  
+  border-radius: 100px;
+  
+  /* Thin, premium border (subtle grey, not bright white) */
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  
+  /* Soft shadow to lift it off the background */
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.5);
+  
+  transition: max-width 0.7s cubic-bezier(0.19, 1, 0.22, 1),
+              box-shadow 0.7s ease,
+              background 0.3s ease;
+}
+
+.navbar.scrolled .nav-content {
+  max-width: 700px; 
+  box-shadow: 0 15px 50px rgba(0, 0, 0, 0.8);
+  border-color: rgba(255, 255, 255, 0.2);
+}
+
+/* ---- Loading Bar ---- */
+.scroll-progress {
+  position: absolute;
+  top: 0; left: 0; bottom: 0;
+  width: 0%;
+  background: var(--progress-fill); 
+  z-index: 0;
+  border-radius: 100px;
+  transition: width 0.1s linear;
+}
+
+.nav-elements {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  height: 100%;
+}
+
+/* ---- Logo Pill (Orange Pop) ---- */
+.logo-pill {
+  background: var(--phd-orange);
+  color: #000000; /* Black text creates high contrast */
+  font-weight: 800;
+  font-size: 16px;
+  text-decoration: none;
+  letter-spacing: -0.5px;
+  
+  height: 100%; 
+  padding: 0 20px;
+  border-radius: 50px;
+  
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.2s;
+  flex-shrink: 0; 
+  /* Orange glow */
+  box-shadow: 0 0 20px rgba(255, 158, 24, 0.3);
+}
+.logo-pill:hover { transform: scale(1.05); }
+
+.logo-pill img.nav-logo {
+  height: 100%; 
+  width: auto;
+  display: block;
+  transform: scale(1.35); 
+}
+
+/* ---- Center Links Container ---- */
+.nav-links {
+  position: relative;
+  display: flex;
+  align-items: center;
+  height: 100%;
+  margin: 0 12px; 
+  gap: 6px; 
+}
+
+/* ---- Individual Links (White/Grey) ---- */
+.nav-item {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  
+  padding: 0 20px;
+  height: 100%;
+  
+  color: #999; /* Dimmed when inactive */
+  text-decoration: none;
+  font-weight: 500;
+  font-size: 15px;
+  border-radius: 50px;
+  white-space: nowrap;
+  
+  transition: all 0.3s ease;
+}
+
+.nav-item:hover { 
+  color: #ffffff;
+  background-color: rgba(255, 255, 255, 0.08); 
+}
+
+.nav-item:active {
+  transform: scale(0.95);
+  transition: transform 0.15s ease-out; 
+}
+
+/* Active State (Bright White Pill) */
+.nav-item.active { 
+  color: #000000; 
+  font-weight: 700; 
+  background-color: #ffffff;
+  box-shadow: 0 0 15px rgba(255, 255, 255, 0.15);
+}
+
+.nav-indicator {
+  display: none; 
+}
+
+/* ---- CTA Button (Orange) ---- */
+.cta-pill {
+  background: var(--phd-orange);
+  color: #000000;
+  font-weight: 700;
+  font-size: 15px;
+  text-decoration: none;
+  
+  height: 100%;
+  padding: 0 24px;
+  border-radius: 50px;
+  
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-shrink: 0;
+  
+  transition: transform 0.3s cubic-bezier(0.25, 0.1, 0.25, 1);
+  box-shadow: 0 4px 20px rgba(255, 158, 24, 0.25);
+}
+
+.cta-pill:hover { 
+  transform: translateY(-1px); 
+  box-shadow: 0 6px 30px rgba(255, 158, 24, 0.5);
+}
+
+.cta-pill:active { 
+  transform: scale(0.95) translateY(0); 
+  transition: transform 0.15s ease-out;
+}
+
+/* Content Wrapper */
+#content {
+  max-width: 1000px;
+  margin: auto;
+  padding: 160px 25px 100px; 
+  min-height: 250vh;
+  opacity: 1;
+  transform: scale(1);
+  transition: opacity 0.4s ease-out, transform 0.4s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+/* ---- CONTENT STYLING (DARK MODE GLASS) ---- */
+
+h1 { font-size: 3rem; font-weight: 800; margin-bottom: 0.5rem; letter-spacing: -1px; color: #ffffff; }
+h2 { font-size: 1.8rem; font-weight: 700; margin-bottom: 1rem; color: #f0f0f0; }
+h3 { font-size: 1.2rem; font-weight: 600; margin-bottom: 0.5rem; color: var(--phd-orange); } /* Orange Subheadings */
+p { font-size: 1.05rem; color: #bbbbbb; margin-bottom: 1.5rem; max-width: 700px; }
+a { color: var(--phd-orange); text-decoration: none; font-weight: 600; }
+
+/* The Glass Card (Dark Tint) */
+.glass-card {
+  /* Dark tint for cards */
+  background: rgba(255, 255, 255, 0.03); 
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 24px;
+  padding: 40px;
+  margin-bottom: 30px;
+  
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);
+  
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.glass-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+  background: rgba(255, 255, 255, 0.06);
+  border-color: rgba(255, 255, 255, 0.15);
+}
+
+.grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+.grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 20px; }
+
+/* Tags for Skills */
+.skill-tag {
+  display: inline-block;
+  background: rgba(255, 158, 24, 0.1); 
+  color: var(--phd-orange);
+  padding: 8px 16px;
+  border-radius: 50px;
+  font-size: 0.9rem;
+  font-weight: 500;
+  margin: 0 8px 8px 0;
+  border: 1px solid rgba(255, 158, 24, 0.2);
+}
+
+/* Cert styles */
+.cert-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 0;
+  border-bottom: 1px solid rgba(255,255,255,0.08);
+}
+
+.cert-item:last-child { border-bottom: none; }
+
+.cert-info h4 { font-size: 0.95rem; font-weight: 600; margin-bottom: 2px; color: #ffffff; }
+.cert-info span { font-size: 0.8rem; color: #888; font-weight: 500; }
+
+.cert-btn {
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: #ffffff;
+  background: rgba(255,255,255,0.05);
+  border: 1px solid rgba(255,255,255,0.15);
+  padding: 6px 14px;
+  border-radius: 20px;
+  text-decoration: none;
+  transition: all 0.2s ease;
+  white-space: nowrap;
+  margin-left: 10px;
+}
+
+.cert-btn:hover {
+  background: var(--phd-orange); 
+  color: #000;
+  border-color: var(--phd-orange);
+  transform: translateY(-1px);
+  box-shadow: 0 0 15px rgba(255, 158, 24, 0.4);
+}
+
+/* Mobile adjustments */
+@media (max-width: 768px) {
+  .nav-content { width: calc(100% - 24px); padding: 3px; }
+  .logo-pill { padding: 0 16px; font-size: 14px; }
+  .cta-pill { padding: 0 16px; font-size: 14px; }
+  .cta-pill i { display: none; }
+  .nav-item { padding: 0 12px; font-size: 13px; }
+  .navbar.scrolled .nav-content { max-width: 100%; }
+  h1 { font-size: 2rem; }
+  .grid-2 { grid-template-columns: 1fr; }
+  .glass-card { padding: 24px; }
+}
