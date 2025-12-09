@@ -1,4 +1,4 @@
-/* ---- Mobile CSS: Final Version (Reduced Home Zoom) ---- */
+/* ---- Mobile CSS: Final Version (Resized Content + Normal Nav) ---- */
 
 /* 1. GLOBAL OVERRIDE: Hide icons on Desktop */
 .nav-icon { display: none; }
@@ -77,62 +77,71 @@
   /* Hide Old Headers */
   .page-header { display: none !important; }
   
-  /* Spacing for other pages */
+  /* ---- 7. CONTENT RESIZING FIX (Makes boxes look correct size) ---- */
+  
+  /* Reset Container Spacing */
   .skills-container, 
   .experience-container, 
   .about-container, 
-  .contact-container {
-    padding-top: 100px !important;
-    padding-left: 25px !important;
-    padding-right: 25px !important;
-    box-sizing: border-box;
-  }
-
-  /* ---- 7. HOME PAGE FIXES (Reduced Size) ---- */
-  
+  .contact-container,
   .hero-container {
-    width: 100% !important;
-    left: auto !important; right: auto !important;
-    margin-left: 0 !important; margin-right: 0 !important;
-    
     padding-top: 100px !important;
-    padding-left: 25px !important;
-    padding-right: 25px !important;
-    padding-bottom: 140px !important; 
-    
+    padding-left: 20px !important; 
+    padding-right: 20px !important;
     box-sizing: border-box;
-    display: flex; flex-direction: column; justify-content: center;
-    min-height: 100vh;
+    width: 100% !important;
+    max-width: 100% !important;
   }
 
-  /* Force text centering & REDUCE SIZE */
-  .hero-name {
-    text-align: center !important;
-    font-size: 2.5rem !important; /* Reduced from massive clamp */
-    line-height: 1.1 !important;
-    width: 100% !important;
+  .hero-container {
+    padding-bottom: 140px !important;
+    min-height: 100vh;
+    display: flex; flex-direction: column; justify-content: center;
+    left: auto !important; right: auto !important; margin: 0 !important;
+  }
+
+  /* Shrink the Glass Cards (They were too big) */
+  .glass-card, .skill-card, .paper-item {
+    padding: 20px !important; /* Reduced from 40px */
+    border-radius: 24px !important;
+  }
+
+  /* Shrink Headings & Titles */
+  .section-title, .card-header h3, .paper-title, .intern-role, .cert-info h4 {
+    font-size: 1.1rem !important; /* Reduced size */
   }
   
-  .hero-alias {
-    text-align: center !important;
+  .hero-name { font-size: 2.5rem !important; line-height: 1.1 !important; text-align: center !important; }
+  .hero-tagline { font-size: 0.95rem !important; padding: 0 10px !important; text-align: center !important; }
+  .hero-greeting, .hero-alias { text-align: center !important; }
+
+  /* Shrink Icons inside Cards */
+  .header-icon, .section-title i {
+    width: 36px !important; height: 36px !important;
+    font-size: 1.2rem !important;
+    border-radius: 12px !important;
+  }
+
+  /* Shrink Text Paragraphs */
+  .intern-desc, .paper-desc, .contact-list span, .cta-card p, .cert-info span {
     font-size: 0.9rem !important;
-    margin-bottom: 15px !important;
-  }
-  
-  .hero-tagline {
-    text-align: center !important;
-    font-size: 0.95rem !important;
-    padding: 0 10px !important; /* Extra breathing room for text */
     line-height: 1.5 !important;
   }
-  
-  .hero-greeting {
-    text-align: center !important;
-    font-size: 0.9rem !important;
-    margin-bottom: 10px !important;
+
+  /* Shrink Skill Tags */
+  .tag {
+    font-size: 0.75rem !important;
+    padding: 6px 12px !important;
   }
 
-  .scroll-indicator { margin-bottom: 20px !important; }
+  /* Contact Page Specifics */
+  .contact-grid, .skills-grid, .cert-grid, .bento-grid {
+    grid-template-columns: 1fr !important;
+    gap: 20px !important;
+  }
+  
+  .cta-card { padding: 30px 20px !important; }
+  .cta-card h2 { font-size: 1.6rem !important; }
 
 
   /* ---- 8. NAV LINKS PILL (Slimmer) ---- */
@@ -180,7 +189,7 @@
   }
   .nav-item.active i.nav-icon, .nav-item.active span { color: #ffffff !important; }
 
-  /* ---- 9. CONTACT CIRCLE ---- */
+  /* ---- 9. CONTACT CIRCLE (Slimmer) ---- */
   .navbar .cta-pill {
     position: fixed; bottom: 20px; right: 15px;
     width: 54px; height: 54px;
@@ -198,7 +207,6 @@
     transition: transform 0.2s;
   }
   
-  /* On Press: Only Scale */
   .navbar .cta-pill:active { 
     transform: scale(0.9); 
     background: linear-gradient(125deg, rgba(255, 255, 255, 0.9) 0%, rgba(255, 255, 255, 0.6) 100%) !important;
