@@ -1,4 +1,4 @@
-/* ---- Mobile CSS: Normal Buttons (No Slider) ---- */
+/* ---- Mobile CSS: Final Polished Version (Slimmer Nav + Better Spacing) ---- */
 
 /* 1. GLOBAL OVERRIDE: Hide icons on Desktop */
 .nav-icon { display: none; }
@@ -13,7 +13,7 @@
   .nav-icon { display: block !important; }
 
   /* 3. Body Adjustment */
-  body { padding-bottom: 120px; }
+  body { padding-bottom: 100px; }
 
   /* 4. Reset Desktop Navbar Wrapper */
   .navbar {
@@ -74,13 +74,31 @@
     box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
   }
 
+  /* Hide Old Headers */
   .page-header { display: none !important; }
-  .skills-container, .experience-container, .about-container, .contact-container { padding-top: 100px !important; }
+  
+  /* ---- SPACING FIX: Add padding to sides so content doesn't touch screen edges ---- */
+  .skills-container, 
+  .experience-container, 
+  .about-container, 
+  .contact-container,
+  .hero-container {
+    padding-top: 100px !important;
+    padding-left: 25px !important;  /* Added Breathing Room */
+    padding-right: 25px !important; /* Added Breathing Room */
+    box-sizing: border-box;         /* Ensure padding doesn't break width */
+  }
 
-  /* ---- 7. NAV LINKS PILL (Container) ---- */
+  /* ---- 7. NAV LINKS PILL (Slimmer Version) ---- */
   .nav-links {
-    position: fixed; bottom: 25px; left: 15px; right: 85px;
-    height: 65px; z-index: 1005; pointer-events: auto;
+    position: fixed; 
+    bottom: 20px; /* Moved slightly closer to bottom */
+    left: 15px; 
+    right: 80px; /* Adjusted right spacing for the smaller contact circle */
+    
+    height: 54px; /* REDUCED from 65px -> Slimmer Look */
+    
+    z-index: 1005; pointer-events: auto;
     
     background: linear-gradient(125deg, rgba(255, 255, 255, 0.9) 0%, rgba(255, 255, 255, 0.6) 100%);
     backdrop-filter: blur(40px) saturate(120%);
@@ -89,34 +107,38 @@
     box-shadow: 0 15px 40px rgba(0, 0, 0, 0.1);
     
     border-radius: 35px; margin: 0; 
-    padding: 5px; 
+    padding: 4px; /* Reduced padding slightly */
     
     display: flex; align-items: stretch; justify-content: space-between; 
     gap: 2px;
   }
   
-  .nav-indicator { display: none !important; } /* Killed the slider */
+  .nav-indicator { display: none !important; }
 
-  /* ---- NAV ITEM (Standard Buttons) ---- */
+  /* ---- NAV ITEM (Adjusted for Slimmer Bar) ---- */
   .nav-item {
-    background: transparent; 
-    box-shadow: none; border: none;
+    background: transparent; box-shadow: none; border: none;
     padding: 0; flex: 1; border-radius: 30px; 
     
     display: flex; flex-direction: column; align-items: center; justify-content: center;
-    gap: 2px; font-size: 0.65rem; font-weight: 600; color: #888;
+    gap: 1px; /* Tighter gap */
+    font-size: 0.6rem; /* Slightly smaller text */
+    font-weight: 600; color: #888;
     
-    transition: transform 0.1s, background 0.2s, color 0.2s; /* Smooth color change */
+    transition: all 0.4s cubic-bezier(0.25, 0.8, 0.25, 1);
     overflow: hidden;
   }
 
   .nav-item:active { transform: scale(0.92); }
 
   .nav-item i.nav-icon {
-    font-size: 1.3rem; line-height: 1; color: #888; margin: 0; transition: color 0.2s;
+    font-size: 1.25rem; /* Slightly smaller icon */
+    line-height: 1; color: #888; margin: 0; 
+    transition: color 0.4s ease;
   }
   .nav-item span { 
-    line-height: 1; display: block; white-space: nowrap; color: #888; transition: color 0.2s;
+    line-height: 1; display: block; white-space: nowrap; color: #888; 
+    transition: color 0.4s ease;
   }
 
   /* ---- ACTIVE STATE (Orange Button) ---- */
@@ -131,10 +153,15 @@
     color: #ffffff !important;
   }
 
-  /* ---- 9. CONTACT CIRCLE (Normal Button) ---- */
+  /* ---- 9. CONTACT CIRCLE (Slimmer) ---- */
   .navbar .cta-pill {
-    position: fixed; bottom: 25px; right: 15px;
-    width: 65px; height: 65px;
+    position: fixed; 
+    bottom: 20px; /* Aligned with Nav Bar */
+    right: 15px;
+    
+    width: 54px;  /* REDUCED from 65px */
+    height: 54px; /* REDUCED from 65px */
+    
     z-index: 1005; pointer-events: auto;
     border-radius: 50%; padding: 0;
     
@@ -157,5 +184,5 @@
   }
   
   .navbar .cta-pill span { display: none; }
-  .navbar .cta-pill i.nav-icon { font-size: 1.6rem; margin: 0; color: #ff9e18; }
+  .navbar .cta-pill i.nav-icon { font-size: 1.5rem; margin: 0; color: #ff9e18; }
 }
