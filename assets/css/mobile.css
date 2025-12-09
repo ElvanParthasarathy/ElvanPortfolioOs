@@ -1,4 +1,4 @@
-/* ---- Mobile CSS: Final Version (Resized Content + Normal Nav) ---- */
+/* ---- Mobile CSS: Final Polished Version (Slim & Balanced) ---- */
 
 /* 1. GLOBAL OVERRIDE: Hide icons on Desktop */
 .nav-icon { display: none; }
@@ -38,7 +38,7 @@
   
   .nav-elements { display: block; width: 100%; overflow: visible !important; }
 
-  /* ---- 5. LOGO PILL ---- */
+  /* ---- 5. LOGO PILL (Height 54px) ---- */
   .logo-pill {
     position: fixed; top: 20px; left: 20px;
     z-index: 1005; pointer-events: auto;
@@ -57,7 +57,7 @@
   .logo-pill:active { transform: scale(0.95); }
   .logo-pill img.nav-logo { height: 36px; width: auto; transform: scale(1.35); display: block; }
 
-  /* ---- 6. GLOBAL TITLE PILL ---- */
+  /* ---- 6. GLOBAL TITLE PILL (Height 54px) ---- */
   .title-pill {
     display: flex; position: fixed; top: 20px; left: 105px; right: 20px; z-index: 1005;
     height: 54px; padding: 0 20px;
@@ -77,22 +77,23 @@
   /* Hide Old Headers */
   .page-header { display: none !important; }
   
-  /* ---- 7. CONTENT RESIZING FIX (Makes boxes look correct size) ---- */
+  /* ---- 7. CONTENT RESIZING (Slim & Compact) ---- */
   
-  /* Reset Container Spacing */
+  /* Spacing for content containers */
   .skills-container, 
   .experience-container, 
   .about-container, 
   .contact-container,
   .hero-container {
     padding-top: 100px !important;
-    padding-left: 20px !important; 
-    padding-right: 20px !important;
+    padding-left: 25px !important;  /* Standard side gap */
+    padding-right: 25px !important; /* Standard side gap */
     box-sizing: border-box;
     width: 100% !important;
     max-width: 100% !important;
   }
 
+  /* Specific Home Page Adjustment */
   .hero-container {
     padding-bottom: 140px !important;
     min-height: 100vh;
@@ -100,41 +101,30 @@
     left: auto !important; right: auto !important; margin: 0 !important;
   }
 
-  /* Shrink the Glass Cards (They were too big) */
+  /* Shrink Card Padding */
   .glass-card, .skill-card, .paper-item {
-    padding: 20px !important; /* Reduced from 40px */
+    padding: 20px !important; /* Reduced for mobile */
     border-radius: 24px !important;
   }
 
-  /* Shrink Headings & Titles */
+  /* Font & Icon Resizing */
   .section-title, .card-header h3, .paper-title, .intern-role, .cert-info h4 {
-    font-size: 1.1rem !important; /* Reduced size */
+    font-size: 1.1rem !important;
   }
   
   .hero-name { font-size: 2.5rem !important; line-height: 1.1 !important; text-align: center !important; }
   .hero-tagline { font-size: 0.95rem !important; padding: 0 10px !important; text-align: center !important; }
   .hero-greeting, .hero-alias { text-align: center !important; }
 
-  /* Shrink Icons inside Cards */
   .header-icon, .section-title i {
     width: 36px !important; height: 36px !important;
     font-size: 1.2rem !important;
     border-radius: 12px !important;
   }
 
-  /* Shrink Text Paragraphs */
-  .intern-desc, .paper-desc, .contact-list span, .cta-card p, .cert-info span {
-    font-size: 0.9rem !important;
-    line-height: 1.5 !important;
-  }
+  .tag { font-size: 0.75rem !important; padding: 6px 12px !important; }
 
-  /* Shrink Skill Tags */
-  .tag {
-    font-size: 0.75rem !important;
-    padding: 6px 12px !important;
-  }
-
-  /* Contact Page Specifics */
+  /* Grid Adjustments */
   .contact-grid, .skills-grid, .cert-grid, .bento-grid {
     grid-template-columns: 1fr !important;
     gap: 20px !important;
@@ -144,7 +134,7 @@
   .cta-card h2 { font-size: 1.6rem !important; }
 
 
-  /* ---- 8. NAV LINKS PILL (Slimmer) ---- */
+  /* ---- 8. NAV LINKS PILL (Height 54px) ---- */
   .nav-links {
     position: fixed; bottom: 20px; left: 15px; right: 80px;
     height: 54px; z-index: 1005; pointer-events: auto;
@@ -161,7 +151,7 @@
   
   .nav-indicator { display: none !important; }
 
-  /* ---- NAV ITEM (Standard Buttons) ---- */
+  /* Nav Item (Standard Button) */
   .nav-item {
     background: transparent; box-shadow: none; border: none;
     padding: 0; flex: 1; border-radius: 30px; 
@@ -189,7 +179,7 @@
   }
   .nav-item.active i.nav-icon, .nav-item.active span { color: #ffffff !important; }
 
-  /* ---- 9. CONTACT CIRCLE (Slimmer) ---- */
+  /* ---- 9. CONTACT CIRCLE (Width/Height 54px) ---- */
   .navbar .cta-pill {
     position: fixed; bottom: 20px; right: 15px;
     width: 54px; height: 54px;
@@ -207,6 +197,7 @@
     transition: transform 0.2s;
   }
   
+  /* On Press: Only Scale */
   .navbar .cta-pill:active { 
     transform: scale(0.9); 
     background: linear-gradient(125deg, rgba(255, 255, 255, 0.9) 0%, rgba(255, 255, 255, 0.6) 100%) !important;
