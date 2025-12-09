@@ -1,0 +1,161 @@
+/* ---- Mobile CSS: Normal Buttons (No Slider) ---- */
+
+/* 1. GLOBAL OVERRIDE: Hide icons on Desktop */
+.nav-icon { display: none; }
+.title-pill { display: none; } 
+
+/* ---- MOBILE STYLES (Max-Width 768px) ---- */
+@media (max-width: 768px) {
+
+  /* 0. REMOVE BLUE TAP HIGHLIGHT */
+  * { -webkit-tap-highlight-color: transparent; outline: none; }
+
+  .nav-icon { display: block !important; }
+
+  /* 3. Body Adjustment */
+  body { padding-bottom: 120px; }
+
+  /* 4. Reset Desktop Navbar Wrapper */
+  .navbar {
+    position: static; height: 0; width: 0;
+    padding: 0; border: none; pointer-events: none;
+    background: transparent !important;
+  }
+  
+  #content { transform: none !important; overflow: visible !important; }
+  
+  .nav-content {
+    background: transparent !important;
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+    transform: none !important;
+    box-shadow: none !important;
+    border: none !important;
+    width: 100%; height: 0; padding: 0; margin: 0;
+    overflow: visible !important;
+    pointer-events: none;
+  }
+  
+  .nav-elements { display: block; width: 100%; overflow: visible !important; }
+
+  /* ---- 5. LOGO PILL ---- */
+  .logo-pill {
+    position: fixed; top: 20px; left: 20px;
+    z-index: 1005; pointer-events: auto;
+    height: 54px; padding: 0 18px;
+    border-radius: 50px; overflow: hidden;
+    
+    background: linear-gradient(125deg, rgba(255, 255, 255, 0.85) 0%, rgba(255, 255, 255, 0.55) 100%);
+    backdrop-filter: blur(40px) saturate(120%);
+    -webkit-backdrop-filter: blur(40px) saturate(120%);
+    border: 1px solid rgba(255, 255, 255, 0.8);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
+    
+    display: flex; align-items: center; justify-content: center;
+    transition: transform 0.2s;
+  }
+  .logo-pill:active { transform: scale(0.95); }
+  .logo-pill img.nav-logo { height: 36px; width: auto; transform: scale(1.35); display: block; }
+
+  /* ---- 6. GLOBAL TITLE PILL ---- */
+  .title-pill {
+    display: flex; position: fixed; top: 20px; left: 105px; right: 20px; z-index: 1005;
+    height: 54px; padding: 0 20px;
+    align-items: center; justify-content: center;
+    border-radius: 50px;
+    
+    font-size: 1.1rem; font-weight: 700; color: #1a1a1a;
+    white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+    
+    background: linear-gradient(125deg, rgba(255, 255, 255, 0.85) 0%, rgba(255, 255, 255, 0.55) 100%);
+    backdrop-filter: blur(40px) saturate(120%);
+    -webkit-backdrop-filter: blur(40px) saturate(120%);
+    border: 1px solid rgba(255, 255, 255, 0.8);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
+  }
+
+  .page-header { display: none !important; }
+  .skills-container, .experience-container, .about-container, .contact-container { padding-top: 100px !important; }
+
+  /* ---- 7. NAV LINKS PILL (Container) ---- */
+  .nav-links {
+    position: fixed; bottom: 25px; left: 15px; right: 85px;
+    height: 65px; z-index: 1005; pointer-events: auto;
+    
+    background: linear-gradient(125deg, rgba(255, 255, 255, 0.9) 0%, rgba(255, 255, 255, 0.6) 100%);
+    backdrop-filter: blur(40px) saturate(120%);
+    -webkit-backdrop-filter: blur(40px) saturate(120%);
+    border: 1px solid rgba(255, 255, 255, 0.8);
+    box-shadow: 0 15px 40px rgba(0, 0, 0, 0.1);
+    
+    border-radius: 35px; margin: 0; 
+    padding: 5px; 
+    
+    display: flex; align-items: stretch; justify-content: space-between; 
+    gap: 2px;
+  }
+  
+  .nav-indicator { display: none !important; } /* Killed the slider */
+
+  /* ---- NAV ITEM (Standard Buttons) ---- */
+  .nav-item {
+    background: transparent; 
+    box-shadow: none; border: none;
+    padding: 0; flex: 1; border-radius: 30px; 
+    
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    gap: 2px; font-size: 0.65rem; font-weight: 600; color: #888;
+    
+    transition: transform 0.1s, background 0.2s, color 0.2s; /* Smooth color change */
+    overflow: hidden;
+  }
+
+  .nav-item:active { transform: scale(0.92); }
+
+  .nav-item i.nav-icon {
+    font-size: 1.3rem; line-height: 1; color: #888; margin: 0; transition: color 0.2s;
+  }
+  .nav-item span { 
+    line-height: 1; display: block; white-space: nowrap; color: #888; transition: color 0.2s;
+  }
+
+  /* ---- ACTIVE STATE (Orange Button) ---- */
+  .nav-item.active {
+    background: #ff9e18 !important; 
+    color: #ffffff !important; 
+    box-shadow: 0 4px 12px rgba(255, 158, 24, 0.3);
+    border: none !important;
+  }
+  
+  .nav-item.active i.nav-icon, .nav-item.active span {
+    color: #ffffff !important;
+  }
+
+  /* ---- 9. CONTACT CIRCLE (Normal Button) ---- */
+  .navbar .cta-pill {
+    position: fixed; bottom: 25px; right: 15px;
+    width: 65px; height: 65px;
+    z-index: 1005; pointer-events: auto;
+    border-radius: 50%; padding: 0;
+    
+    background: linear-gradient(125deg, rgba(255, 255, 255, 0.9) 0%, rgba(255, 255, 255, 0.6) 100%);
+    backdrop-filter: blur(40px) saturate(120%);
+    -webkit-backdrop-filter: blur(40px) saturate(120%);
+    border: 1px solid rgba(255, 255, 255, 0.8);
+    box-shadow: 0 15px 40px rgba(0, 0, 0, 0.1);
+    
+    color: #ff9e18;
+    display: flex; align-items: center; justify-content: center;
+    transition: transform 0.2s;
+  }
+  
+  /* On Press: Only Scale, No Color Change */
+  .navbar .cta-pill:active { 
+    transform: scale(0.9); 
+    background: linear-gradient(125deg, rgba(255, 255, 255, 0.9) 0%, rgba(255, 255, 255, 0.6) 100%) !important;
+    color: #ff9e18 !important;
+  }
+  
+  .navbar .cta-pill span { display: none; }
+  .navbar .cta-pill i.nav-icon { font-size: 1.6rem; margin: 0; color: #ff9e18; }
+}
