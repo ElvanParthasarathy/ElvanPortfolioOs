@@ -2,18 +2,237 @@
 @import url('https://fonts.googleapis.com/css2?family=Google+Sans:ital,opsz,wght@0,17..18,400..700;1,17..18,400..700&family=Noto+Sans+Malayalam:wght@100..900&display=swap');
 @import url('https://fonts.googleapis.com/css2?family=Mukta+Malar:wght@400;500;600;700;800&family=Noto+Sans+JP:wght@400;500;700;900&family=Poppins:wght@300;400;500;600;700;800;900&display=swap');
 
-/* ---- Variables (GLOBAL THEME) ---- */
+/* ============================================
+   LIGHT MODE (Default)
+   ============================================ */
 :root {
+  /* Accent */
   --phd-orange: #ff9e18;
-  --phd-black: #1a1a1a;
-  --phd-grey: #555555;
-  --phd-bg: #ffffff;
+
+  /* Backgrounds */
+  --bg-primary: #ffffff;
+  --bg-secondary: #f5f5f5;
+
+  /* Text */
+  --text-primary: #1a1a1a;
+  --text-secondary: #555555;
+  --text-tertiary: #666666;
+  --text-muted: #999999;
+  --text-on-accent: #000000;
+
+  /* Cards / Glass */
+  --card-bg: rgba(255, 255, 255, 0.9);
+  --card-bg-end: rgba(255, 255, 255, 0.65);
+  --card-border: rgba(255, 255, 255, 0.9);
+  --card-hover-bg: #ffffff;
+  --card-shadow: rgba(180, 180, 180, 0.1);
+  --card-hover-shadow: rgba(0, 0, 0, 0.08);
+
+  /* Inner elements */
+  --inner-card-bg: #ffffff;
+  --inner-card-border: rgba(0, 0, 0, 0.05);
+  --inner-card-shadow: rgba(0, 0, 0, 0.05);
+
+  /* Navbar */
   --pill-bg: rgba(255, 255, 255, 0.55);
-  --border-color: rgba(0, 0, 0, 0.08);
+  --pill-border: rgba(255, 255, 255, 0.6);
+  --pill-shadow: rgba(0, 0, 0, 0.08);
+  --pill-inset-top: rgba(255, 255, 255, 0.9);
+  --pill-inset-bottom: rgba(255, 255, 255, 0.3);
+  --nav-text: #555;
+  --nav-hover-bg: rgba(255, 255, 255, 0.4);
+  --nav-active-bg: rgba(230, 230, 230, 0.85);
+  --nav-active-text: #000;
+  --nav-active-shadow: rgba(0, 0, 0, 0.15);
+  --nav-scrolled-bg: rgba(255, 255, 255, 0.65);
+  --nav-scrolled-border: rgba(255, 255, 255, 0.5);
+
+  /* Borders & Dividers */
+  --border-subtle: rgba(0, 0, 0, 0.05);
+  --border-section: rgba(0, 0, 0, 0.06);
+
+  /* Skeleton */
+  --skeleton-bg: rgba(0, 0, 0, 0.05);
+  --skeleton-shine: rgba(255, 255, 255, 0.4);
+
+  /* Scrollbar */
+  --scrollbar-thumb: rgba(255, 158, 24, 0.3);
+  --scrollbar-thumb-hover: rgba(255, 158, 24, 0.6);
+
+  /* Footer */
+  --footer-border: rgba(0, 0, 0, 0.06);
+  --footer-text: #888;
+
+  /* Background Glow */
+  --glow-1: rgba(255, 158, 24, 0.35);
+  --glow-2: rgba(255, 120, 80, 0.2);
+  --glow-3: rgba(255, 180, 50, 0.25);
+
+  /* Misc */
+  --cert-btn-bg: rgba(255, 255, 255, 0.6);
+  --cert-btn-border: #e0e0e0;
+  --cert-btn-text: #555;
+  --skill-tag-bg: rgba(255, 255, 255, 0.6);
+  --skill-tag-text: #333;
+  --skill-tag-border: rgba(255, 255, 255, 0.6);
+
+  /* Logo pill */
+  --logo-pill-shadow-inset: rgba(255, 255, 255, 0.5);
+  --logo-pill-border: rgba(0, 0, 0, 0.05);
+
+  /* CTA */
+  --cta-shadow: rgba(255, 158, 24, 0.25);
+  --cta-hover-shadow: rgba(255, 158, 24, 0.4);
+  --cta-inset: rgba(255, 255, 255, 0.4);
 }
 
+/* ============================================
+   DARK MODE
+   ============================================ */
+[data-theme="dark"] {
+  /* Accent stays the same */
+  --phd-orange: #ff9e18;
+
+  /* Backgrounds */
+  --bg-primary: #0a0a0a;
+  --bg-secondary: #141414;
+
+  /* Text */
+  --text-primary: #e5e5e5;
+  --text-secondary: #a0a0a0;
+  --text-tertiary: #888888;
+  --text-muted: #666666;
+  --text-on-accent: #000000;
+
+  /* Cards / Glass */
+  --card-bg: rgba(255, 255, 255, 0.04);
+  --card-bg-end: rgba(255, 255, 255, 0.02);
+  --card-border: rgba(255, 255, 255, 0.08);
+  --card-hover-bg: rgba(255, 255, 255, 0.07);
+  --card-shadow: rgba(0, 0, 0, 0.4);
+  --card-hover-shadow: rgba(0, 0, 0, 0.5);
+
+  /* Inner elements */
+  --inner-card-bg: rgba(255, 255, 255, 0.04);
+  --inner-card-border: rgba(255, 255, 255, 0.06);
+  --inner-card-shadow: rgba(0, 0, 0, 0.2);
+
+  /* Navbar */
+  --pill-bg: rgba(20, 20, 20, 0.8);
+  --pill-border: rgba(255, 255, 255, 0.08);
+  --pill-shadow: rgba(0, 0, 0, 0.3);
+  --pill-inset-top: rgba(255, 255, 255, 0.06);
+  --pill-inset-bottom: rgba(255, 255, 255, 0.02);
+  --nav-text: #888;
+  --nav-hover-bg: rgba(255, 255, 255, 0.06);
+  --nav-active-bg: rgba(255, 255, 255, 0.1);
+  --nav-active-text: #e5e5e5;
+  --nav-active-shadow: rgba(0, 0, 0, 0.3);
+  --nav-scrolled-bg: rgba(20, 20, 20, 0.9);
+  --nav-scrolled-border: rgba(255, 255, 255, 0.06);
+
+  /* Borders & Dividers */
+  --border-subtle: rgba(255, 255, 255, 0.06);
+  --border-section: rgba(255, 255, 255, 0.06);
+
+  /* Skeleton */
+  --skeleton-bg: rgba(255, 255, 255, 0.06);
+  --skeleton-shine: rgba(255, 255, 255, 0.08);
+
+  /* Scrollbar */
+  --scrollbar-thumb: rgba(255, 158, 24, 0.25);
+  --scrollbar-thumb-hover: rgba(255, 158, 24, 0.5);
+
+  /* Footer */
+  --footer-border: rgba(255, 255, 255, 0.06);
+  --footer-text: #666;
+
+  /* Background Glow */
+  --glow-1: rgba(255, 158, 24, 0.12);
+  --glow-2: rgba(255, 120, 80, 0.08);
+  --glow-3: rgba(255, 180, 50, 0.08);
+
+  /* Misc */
+  --cert-btn-bg: rgba(255, 255, 255, 0.06);
+  --cert-btn-border: rgba(255, 255, 255, 0.1);
+  --cert-btn-text: #a0a0a0;
+  --skill-tag-bg: rgba(255, 255, 255, 0.06);
+  --skill-tag-text: #ccc;
+  --skill-tag-border: rgba(255, 255, 255, 0.08);
+
+  /* Logo pill */
+  --logo-pill-shadow-inset: rgba(255, 255, 255, 0.15);
+  --logo-pill-border: rgba(0, 0, 0, 0.3);
+
+  /* CTA */
+  --cta-shadow: rgba(255, 158, 24, 0.15);
+  --cta-hover-shadow: rgba(255, 158, 24, 0.3);
+  --cta-inset: rgba(255, 255, 255, 0.2);
+}
+
+/* Auto dark mode for users who haven't toggled manually */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --phd-orange: #ff9e18;
+    --bg-primary: #0a0a0a;
+    --bg-secondary: #141414;
+    --text-primary: #e5e5e5;
+    --text-secondary: #a0a0a0;
+    --text-tertiary: #888888;
+    --text-muted: #666666;
+    --text-on-accent: #000000;
+    --card-bg: rgba(255, 255, 255, 0.04);
+    --card-bg-end: rgba(255, 255, 255, 0.02);
+    --card-border: rgba(255, 255, 255, 0.08);
+    --card-hover-bg: rgba(255, 255, 255, 0.07);
+    --card-shadow: rgba(0, 0, 0, 0.4);
+    --card-hover-shadow: rgba(0, 0, 0, 0.5);
+    --inner-card-bg: rgba(255, 255, 255, 0.04);
+    --inner-card-border: rgba(255, 255, 255, 0.06);
+    --inner-card-shadow: rgba(0, 0, 0, 0.2);
+    --pill-bg: rgba(20, 20, 20, 0.8);
+    --pill-border: rgba(255, 255, 255, 0.08);
+    --pill-shadow: rgba(0, 0, 0, 0.3);
+    --pill-inset-top: rgba(255, 255, 255, 0.06);
+    --pill-inset-bottom: rgba(255, 255, 255, 0.02);
+    --nav-text: #888;
+    --nav-hover-bg: rgba(255, 255, 255, 0.06);
+    --nav-active-bg: rgba(255, 255, 255, 0.1);
+    --nav-active-text: #e5e5e5;
+    --nav-active-shadow: rgba(0, 0, 0, 0.3);
+    --nav-scrolled-bg: rgba(20, 20, 20, 0.9);
+    --nav-scrolled-border: rgba(255, 255, 255, 0.06);
+    --border-subtle: rgba(255, 255, 255, 0.06);
+    --border-section: rgba(255, 255, 255, 0.06);
+    --skeleton-bg: rgba(255, 255, 255, 0.06);
+    --skeleton-shine: rgba(255, 255, 255, 0.08);
+    --scrollbar-thumb: rgba(255, 158, 24, 0.25);
+    --scrollbar-thumb-hover: rgba(255, 158, 24, 0.5);
+    --footer-border: rgba(255, 255, 255, 0.06);
+    --footer-text: #666;
+    --glow-1: rgba(255, 158, 24, 0.12);
+    --glow-2: rgba(255, 120, 80, 0.08);
+    --glow-3: rgba(255, 180, 50, 0.08);
+    --cert-btn-bg: rgba(255, 255, 255, 0.06);
+    --cert-btn-border: rgba(255, 255, 255, 0.1);
+    --cert-btn-text: #a0a0a0;
+    --skill-tag-bg: rgba(255, 255, 255, 0.06);
+    --skill-tag-text: #ccc;
+    --skill-tag-border: rgba(255, 255, 255, 0.08);
+    --logo-pill-shadow-inset: rgba(255, 255, 255, 0.15);
+    --logo-pill-border: rgba(0, 0, 0, 0.3);
+    --cta-shadow: rgba(255, 158, 24, 0.15);
+    --cta-hover-shadow: rgba(255, 158, 24, 0.3);
+    --cta-inset: rgba(255, 255, 255, 0.2);
+  }
+}
+
+/* ============================================
+   GLOBAL RESET & BASE
+   ============================================ */
 html {
   scrollbar-gutter: stable;
+  color-scheme: light dark;
 }
 
 /* ---- Custom Scrollbar ---- */
@@ -26,12 +245,12 @@ html {
 }
 
 ::-webkit-scrollbar-thumb {
-  background: rgba(255, 158, 24, 0.3);
+  background: var(--scrollbar-thumb);
   border-radius: 10px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: rgba(255, 158, 24, 0.6);
+  background: var(--scrollbar-thumb-hover);
 }
 
 /* ---- Global Reset ---- */
@@ -43,24 +262,38 @@ html {
 
 body {
   font-family: "Poppins", sans-serif;
-  background-color: var(--phd-bg);
-  color: var(--phd-black);
+  background-color: var(--bg-primary);
+  color: var(--text-primary);
   line-height: 1.6;
   overflow-x: hidden;
   min-height: 100vh;
   display: flex;
   flex-direction: column;
+  transition: background-color 0.3s ease, color 0.3s ease;
 
   /* ---- BACKGROUND GLOW ---- */
   background-image:
-    radial-gradient(circle at 50% -10%, rgba(255, 158, 24, 0.35) 0%, rgba(255, 255, 255, 0) 65%),
-    radial-gradient(circle at 100% 40%, rgba(255, 120, 80, 0.2) 0%, rgba(255, 255, 255, 0) 50%),
-    radial-gradient(circle at 0% 80%, rgba(255, 180, 50, 0.25) 0%, rgba(255, 255, 255, 0) 50%);
+    radial-gradient(circle at 50% -10%, var(--glow-1) 0%, rgba(255, 255, 255, 0) 65%),
+    radial-gradient(circle at 100% 40%, var(--glow-2) 0%, rgba(255, 255, 255, 0) 50%),
+    radial-gradient(circle at 0% 80%, var(--glow-3) 0%, rgba(255, 255, 255, 0) 50%);
   background-attachment: fixed;
   background-repeat: no-repeat;
 }
 
-/* ---- Navbar Wrapper ---- */
+/* Fix transparent gradient endpoints for dark mode */
+[data-theme="dark"] body,
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) body {
+    background-image:
+      radial-gradient(circle at 50% -10%, var(--glow-1) 0%, transparent 65%),
+      radial-gradient(circle at 100% 40%, var(--glow-2) 0%, transparent 50%),
+      radial-gradient(circle at 0% 80%, var(--glow-3) 0%, transparent 50%);
+  }
+}
+
+/* ============================================
+   NAVBAR
+   ============================================ */
 .navbar {
   position: fixed;
   top: 0;
@@ -90,16 +323,16 @@ body {
   backdrop-filter: blur(35px) saturate(150%);
   -webkit-backdrop-filter: blur(35px) saturate(150%);
   border-radius: 100px;
-  border: 1px solid rgba(255, 255, 255, 0.6);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.9), inset 0 -1px 0 rgba(255, 255, 255, 0.3), 0 10px 40px rgba(0, 0, 0, 0.08);
-  transition: max-width 0.7s cubic-bezier(0.19, 1, 0.22, 1), box-shadow 0.7s ease;
+  border: 1px solid var(--pill-border);
+  box-shadow: inset 0 1px 0 var(--pill-inset-top), inset 0 -1px 0 var(--pill-inset-bottom), 0 10px 40px var(--pill-shadow);
+  transition: max-width 0.7s cubic-bezier(0.19, 1, 0.22, 1), box-shadow 0.7s ease, background 0.3s ease;
 }
 
 .navbar.scrolled .nav-content {
   max-width: 700px;
-  background: rgba(255, 255, 255, 0.65);
+  background: var(--nav-scrolled-bg);
   box-shadow: 0 15px 50px rgba(0, 0, 0, 0.12);
-  border: 1px solid rgba(255, 255, 255, 0.5);
+  border: 1px solid var(--nav-scrolled-border);
 }
 
 .nav-elements {
@@ -115,7 +348,7 @@ body {
 /* ---- Navigation Elements ---- */
 .logo-pill {
   background: var(--phd-orange);
-  color: #000;
+  color: var(--text-on-accent);
   font-weight: 800;
   font-size: 16px;
   text-decoration: none;
@@ -128,8 +361,8 @@ body {
   justify-content: center;
   transition: transform 0.2s;
   flex-shrink: 0;
-  box-shadow: inset 0 2px 4px rgba(255, 255, 255, 0.5);
-  border: 1px solid rgba(0, 0, 0, 0.05);
+  box-shadow: inset 0 2px 4px var(--logo-pill-shadow-inset);
+  border: 1px solid var(--logo-pill-border);
 }
 
 .logo-pill:hover {
@@ -160,7 +393,7 @@ body {
   justify-content: center;
   padding: 0 20px;
   height: 100%;
-  color: #555;
+  color: var(--nav-text);
   text-decoration: none;
   font-weight: 600;
   font-size: 15px;
@@ -170,21 +403,43 @@ body {
 }
 
 .nav-item:hover {
-  color: #000;
-  background-color: rgba(255, 255, 255, 0.4);
+  color: var(--text-primary);
+  background-color: var(--nav-hover-bg);
 }
 
 .nav-item.active {
-  color: #000;
+  color: var(--nav-active-text);
   font-weight: 700;
-  background-color: #ffffff;
-  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.15);
-  border: 1px solid rgba(255, 255, 255, 1);
+  background-color: var(--nav-active-bg);
+  box-shadow: 0 4px 15px var(--nav-active-shadow);
+  border: 1px solid var(--card-border);
+}
+
+/* ---- Theme Toggle ---- */
+.theme-toggle {
+  background: none;
+  border: none;
+  color: var(--nav-text);
+  font-size: 18px;
+  cursor: pointer;
+  padding: 0 12px;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50px;
+  transition: all 0.2s ease;
+  flex-shrink: 0;
+}
+
+.theme-toggle:hover {
+  color: var(--phd-orange);
+  background: var(--nav-hover-bg);
 }
 
 .cta-pill {
   background: var(--phd-orange);
-  color: #000;
+  color: var(--text-on-accent);
   font-weight: 700;
   font-size: 15px;
   text-decoration: none;
@@ -196,24 +451,25 @@ body {
   gap: 6px;
   flex-shrink: 0;
   transition: transform 0.3s cubic-bezier(0.25, 0.1, 0.25, 1);
-  box-shadow: inset 0 2px 4px rgba(255, 255, 255, 0.4), 0 4px 15px rgba(255, 158, 24, 0.25);
+  box-shadow: inset 0 2px 4px var(--cta-inset), 0 4px 15px var(--cta-shadow);
 }
 
 .cta-pill:hover {
   transform: translateY(-1px);
-  box-shadow: 0 8px 25px rgba(255, 158, 24, 0.4);
+  box-shadow: 0 8px 25px var(--cta-hover-shadow);
 }
 
-/* ---- CONTENT WRAPPER ---- */
+/* ============================================
+   CONTENT WRAPPER
+   ============================================ */
 #content {
   max-width: 1000px;
   margin: auto;
   padding: 0;
-  /* Let pages handle padding */
   width: 100%;
 }
 
-/* ---- GLOBAL HEADER ALIGNMENT (Centers titles on Desktop) ---- */
+/* ---- GLOBAL HEADER ALIGNMENT ---- */
 .page-header {
   text-align: center !important;
   width: 100%;
@@ -225,38 +481,40 @@ body {
   margin-right: auto;
 }
 
-/* ---- GLOBAL GLASS CARD (Utility) ---- */
+/* ---- GLOBAL GLASS CARD ---- */
 .glass-card {
-  background: linear-gradient(125deg, rgba(255, 255, 255, 0.85) 0%, rgba(255, 255, 255, 0.55) 100%);
+  background: linear-gradient(125deg, var(--card-bg) 0%, var(--card-bg-end) 100%);
   backdrop-filter: blur(40px) saturate(120%);
   -webkit-backdrop-filter: blur(40px) saturate(120%);
-  border: 1px solid rgba(255, 255, 255, 0.8);
-  border-right: 1px solid rgba(255, 255, 255, 0.4);
-  border-bottom: 1px solid rgba(255, 255, 255, 0.4);
+  border: 1px solid var(--card-border);
+  border-right: 1px solid var(--card-border);
+  border-bottom: 1px solid var(--card-border);
   border-radius: 24px;
   padding: 40px;
   margin-bottom: 30px;
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.9), 0 20px 50px rgba(0, 0, 0, 0.05), 0 1px 0 rgba(255, 158, 24, 0.1);
-  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  box-shadow: inset 0 1px 0 var(--pill-inset-top), 0 20px 50px var(--inner-card-shadow), 0 1px 0 rgba(255, 158, 24, 0.1);
+  transition: transform 0.3s ease, box-shadow 0.3s ease, background 0.3s ease;
 }
 
 .glass-card:hover {
   transform: translateY(-5px);
-  background: linear-gradient(125deg, rgba(255, 255, 255, 0.95) 0%, rgba(255, 255, 255, 0.7) 100%);
-  box-shadow: 0 30px 60px rgba(0, 0, 0, 0.08), inset 0 1px 0 white;
+  background: linear-gradient(125deg, var(--card-hover-bg) 0%, var(--card-bg) 100%);
+  box-shadow: 0 30px 60px var(--card-hover-shadow), inset 0 1px 0 var(--pill-inset-top);
 }
 
-/* Utility Classes */
+/* ============================================
+   UTILITY CLASSES
+   ============================================ */
 .skill-tag {
   display: inline-block;
-  background: rgba(255, 255, 255, 0.6);
-  color: #333;
+  background: var(--skill-tag-bg);
+  color: var(--skill-tag-text);
   padding: 8px 16px;
   border-radius: 50px;
   font-size: 0.9rem;
   font-weight: 500;
   margin: 0 8px 8px 0;
-  border: 1px solid rgba(255, 255, 255, 0.6);
+  border: 1px solid var(--skill-tag-border);
 }
 
 .cert-item {
@@ -264,7 +522,7 @@ body {
   align-items: center;
   justify-content: space-between;
   padding: 12px 0;
-  border-bottom: 1px solid rgba(0, 0, 0, 0.06);
+  border-bottom: 1px solid var(--border-section);
 }
 
 .cert-item:last-child {
@@ -275,15 +533,15 @@ body {
   font-size: 0.95rem;
   font-weight: 600;
   margin-bottom: 2px;
-  color: #222;
+  color: var(--text-primary);
 }
 
 .cert-btn {
   font-size: 0.75rem;
   font-weight: 600;
-  color: #555;
-  background: rgba(255, 255, 255, 0.6);
-  border: 1px solid #e0e0e0;
+  color: var(--cert-btn-text);
+  background: var(--cert-btn-bg);
+  border: 1px solid var(--cert-btn-border);
   padding: 6px 14px;
   border-radius: 20px;
   text-decoration: none;
@@ -293,47 +551,295 @@ body {
 
 .cert-btn:hover {
   background: var(--phd-orange);
-  color: #000;
+  color: var(--text-on-accent);
   border-color: var(--phd-orange);
   transform: translateY(-1px);
 }
 
-/* Global Footer */
+/* ============================================
+   FOOTER
+   ============================================ */
 .global-footer {
   text-align: center;
   padding: 30px 20px 40px;
-  border-top: 1px solid rgba(0, 0, 0, 0.06);
+  border-top: 1px solid var(--footer-border);
   width: 100%;
   margin-top: auto;
 }
 
 .global-footer p {
-  color: #888;
+  color: var(--footer-text);
   font-size: 0.9rem;
   margin-bottom: 5px;
   font-weight: 500;
 }
 
-/* Mobile */
-@media (max-width: 768px) {
-  .nav-content {
-    width: calc(100% - 24px);
-    padding: 3px;
-  }
+/* ============================================
+   PAGE TITLE PILL
+   ============================================ */
+.title-pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 8px 24px;
+  background: var(--pill-bg);
+  backdrop-filter: blur(30px) saturate(150%);
+  -webkit-backdrop-filter: blur(30px) saturate(150%);
+  border: 1px solid var(--pill-border);
+  box-shadow: 0 4px 15px var(--pill-shadow);
+  border-radius: 50px;
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  margin: 0 auto 30px auto;
+  position: relative;
+  z-index: 10;
+}
 
-  .logo-pill,
-  .cta-pill {
-    padding: 0 16px;
-    font-size: 14px;
-  }
+[data-theme="dark"] .title-pill {
+  background: rgba(20, 20, 20, 0.65);
+  border-color: rgba(255, 255, 255, 0.1);
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+}
 
-  .nav-item {
-    padding: 0 12px;
-    font-size: 13px;
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .title-pill {
+    background: rgba(20, 20, 20, 0.65);
+    border-color: rgba(255, 255, 255, 0.1);
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
   }
 }
 
-/* Global Loader */
+/* ============================================
+   MOBILE
+   ============================================ */
+@media (max-width: 768px) {
+  /* Reset the desktop navbar wrapper */
+  .navbar {
+    height: 0 !important;
+    pointer-events: none !important;
+    padding: 0 !important;
+  }
+
+  .nav-content {
+    background: transparent !important;
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+    box-shadow: none !important;
+    border: none !important;
+    transform: none !important;
+    position: static !important;
+    height: 0 !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    overflow: visible !important;
+    width: 100% !important;
+    max-width: 100% !important;
+  }
+
+  .nav-elements {
+    display: block !important;
+    width: 100% !important;
+    overflow: visible !important;
+  }
+
+  /* Logo pill — hidden on mobile to avoid overlapping page titles */
+  .logo-pill {
+    display: none !important;
+  }
+
+  /* Logo pill dark mode (hidden anyway) */
+  [data-theme="dark"] .logo-pill {
+    display: none !important;
+  }
+
+  .logo-pill img.nav-logo {
+    display: none !important;
+  }
+
+  /* Nav links — bottom dock */
+  .nav-links {
+    position: fixed !important;
+    bottom: 12px !important;
+    left: 12px !important;
+    right: 76px !important;
+    height: 52px !important;
+    z-index: 1005 !important;
+    pointer-events: auto !important;
+    margin: 0 !important;
+    padding: 4px !important;
+    border-radius: 30px !important;
+    gap: 2px !important;
+    display: flex !important;
+    align-items: stretch !important;
+    justify-content: space-between !important;
+    background: var(--pill-bg) !important;
+    backdrop-filter: blur(40px) saturate(180%) !important;
+    -webkit-backdrop-filter: blur(40px) saturate(180%) !important;
+    border: 1px solid var(--pill-border) !important;
+    box-shadow: 0 4px 30px var(--pill-shadow) !important;
+  }
+
+  [data-theme="dark"] .nav-links {
+    background: rgba(20, 20, 20, 0.65) !important;
+    border: 1px solid rgba(255, 255, 255, 0.1) !important;
+    box-shadow: 0 4px 30px rgba(0, 0, 0, 0.3) !important;
+    backdrop-filter: blur(60px) saturate(180%) !important;
+    -webkit-backdrop-filter: blur(60px) saturate(180%) !important;
+  }
+
+  .nav-indicator {
+    display: none !important;
+  }
+
+  /* Nav item — vertical icon + label */
+  .nav-item {
+    flex: 1 !important;
+    padding: 0 !important;
+    border-radius: 26px !important;
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: center !important;
+    justify-content: center !important;
+    gap: 1px !important;
+    font-size: 0.6rem !important;
+    font-weight: 600 !important;
+    color: var(--text-tertiary) !important;
+    background: transparent !important;
+    box-shadow: none !important;
+    border: none !important;
+  }
+
+  .nav-item .nav-icon {
+    font-size: 1.2rem !important;
+    margin: 0 !important;
+    color: var(--text-tertiary) !important;
+    width: 1.2rem !important;
+    height: 1.2rem !important;
+    display: block !important;
+  }
+
+  .nav-item span {
+    line-height: 1 !important;
+    white-space: nowrap !important;
+    color: var(--text-tertiary) !important;
+    display: block !important;
+  }
+
+  /* Active nav item */
+  .nav-item.active {
+    background: var(--phd-orange) !important;
+    color: #ffffff !important;
+    box-shadow: 0 4px 12px rgba(255, 158, 24, 0.3) !important;
+    border: none !important;
+  }
+
+  .nav-item.active .nav-icon,
+  .nav-item.active span {
+    color: #ffffff !important;
+  }
+
+  /* CTA pill — circle bottom-right */
+  .cta-pill {
+    position: fixed !important;
+    bottom: 12px !important;
+    right: 12px !important;
+    width: 52px !important;
+    height: 52px !important;
+    z-index: 1005 !important;
+    pointer-events: auto !important;
+    border-radius: 50% !important;
+    padding: 0 !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    background: var(--pill-bg) !important;
+    backdrop-filter: blur(40px) saturate(180%) !important;
+    -webkit-backdrop-filter: blur(40px) saturate(180%) !important;
+    border: 1px solid var(--pill-border) !important;
+    box-shadow: 0 4px 30px var(--pill-shadow) !important;
+    color: var(--phd-orange) !important;
+  }
+
+  [data-theme="dark"] .cta-pill {
+    background: rgba(20, 20, 20, 0.65) !important;
+    border: 1px solid rgba(255, 255, 255, 0.1) !important;
+    box-shadow: 0 4px 30px rgba(0, 0, 0, 0.3) !important;
+    backdrop-filter: blur(60px) saturate(180%) !important;
+    -webkit-backdrop-filter: blur(60px) saturate(180%) !important;
+  }
+
+  .cta-pill span {
+    display: none !important;
+  }
+
+  .cta-pill .nav-icon {
+    display: block !important;
+    font-size: 1.4rem !important;
+    margin: 0 !important;
+    color: var(--phd-orange) !important;
+    width: 1.4rem !important;
+    height: 1.4rem !important;
+  }
+
+  .cta-pill.active {
+    background: var(--phd-orange) !important;
+    color: #ffffff !important;
+  }
+
+  .cta-pill.active .nav-icon {
+    color: #ffffff !important;
+  }
+
+  .theme-toggle {
+    display: none !important;
+  }
+
+  .global-footer {
+    padding-bottom: 100px;
+  }
+
+  /* Match mobile spacing with the embedded portfolio for the bottom dock */
+  .hero-container {
+    padding-top: 70px !important;
+    padding-bottom: 80px !important;
+  }
+
+  .about-container,
+  .skills-container,
+  .experience-container,
+  .contact-container {
+    padding-top: 70px !important;
+    padding-bottom: 80px !important;
+  }
+
+  /* Auto dark mode overrides for mobile dock */
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) .logo-pill {
+      display: none !important;
+    }
+    :root:not([data-theme="light"]) .nav-links {
+      background: rgba(20, 20, 20, 0.65) !important;
+      border: 1px solid rgba(255, 255, 255, 0.1) !important;
+      box-shadow: 0 4px 30px rgba(0, 0, 0, 0.3) !important;
+      backdrop-filter: blur(60px) saturate(180%) !important;
+      -webkit-backdrop-filter: blur(60px) saturate(180%) !important;
+    }
+    :root:not([data-theme="light"]) .cta-pill {
+      background: rgba(20, 20, 20, 0.65) !important;
+      border: 1px solid rgba(255, 255, 255, 0.1) !important;
+      box-shadow: 0 4px 30px rgba(0, 0, 0, 0.3) !important;
+      backdrop-filter: blur(60px) saturate(180%) !important;
+      -webkit-backdrop-filter: blur(60px) saturate(180%) !important;
+    }
+  }
+}
+
+/* ============================================
+   LOADERS
+   ============================================ */
 .global-loader {
   min-height: 100vh;
   width: 100%;
@@ -357,8 +863,8 @@ body {
 
 /* Skeleton Loader */
 .skeleton {
-  background: rgba(0, 0, 0, 0.05);
-  background-image: linear-gradient(90deg, rgba(255, 255, 255, 0) 0, rgba(255, 255, 255, 0.4) 50%, rgba(255, 255, 255, 0) 100%);
+  background: var(--skeleton-bg);
+  background-image: linear-gradient(90deg, rgba(255, 255, 255, 0) 0, var(--skeleton-shine) 50%, rgba(255, 255, 255, 0) 100%);
   background-size: 200% 100%;
   animation: skeleton-pulse 1.5s infinite;
   border-radius: 12px;

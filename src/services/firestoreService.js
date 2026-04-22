@@ -1,5 +1,5 @@
 import { ref, get, set } from 'firebase/database';
-import { db } from '../firebase';
+import { db } from '~/firebase';
 
 // ─── Read a section ───
 export async function getPortfolioSection(section) {
@@ -14,7 +14,7 @@ export async function updatePortfolioSection(section, data) {
 
 // ─── Seed all data from local portfolioData.js ───
 export async function seedAllData() {
-  const { portfolioData } = await import('../data/portfolioData.js');
+  const { portfolioData } = await import('~/data/portfolioData.js');
 
   // Home
   await set(ref(db, 'portfolio/home'), portfolioData.home);

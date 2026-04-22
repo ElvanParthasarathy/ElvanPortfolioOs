@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { getPortfolioSection, updatePortfolioSection } from '../../../services/firestoreService';
+import { getPortfolioSection, updatePortfolioSection } from '~/services/firestoreService';
 
 const EducationEditor = () => {
   const [data, setData] = useState(null);

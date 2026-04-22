@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
-import { seedAllData } from '../../../services/firestoreService';
+import { seedAllData } from '~/services/firestoreService';
 import { signOut } from 'firebase/auth';
-import { auth } from '../../../firebase';
+import { auth } from '~/firebase';
 
 const SettingsEditor = () => {
   const [seeding, setSeeding] = useState(false);
