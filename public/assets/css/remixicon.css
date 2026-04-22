@@ -74,3 +74,30 @@
 
 /* --- Home & Misc Icons --- */
 .ri-arrow-down-line:before { content: "\ea4c"; }
+
+/* --- Admin Panel Icons --- */
+.ri-settings-3-fill:before { content: "\f0e8"; }
+.ri-settings-3-line:before { content: "\f0e9"; }
+.ri-user-3-fill:before { content: "\f262"; }
+.ri-user-3-line:before { content: "\f263"; }
+.ri-briefcase-line:before { content: "\eaea"; }
+.ri-code-s-slash-fill:before { content: "\ebac"; }
+.ri-graduation-cap-line:before { content: "\f333"; }
+.ri-rectangle-line:before { content: "\f046"; }
+.ri-add-line:before { content: "\ea12"; }
+.ri-pencil-line:before { content: "\efca"; }
+.ri-delete-bin-line:before { content: "\ec28"; }
+.ri-folder-open-line:before { content: "\ed6a"; }
+.ri-inbox-2-line:before { content: "\ee3f"; }
+.ri-logout-circle-r-line:before { content: "\eee0"; }
+.ri-apps-2-line:before { content: "\ea5b"; }
+.ri-wifi-line:before { content: "\f2ef"; }
+.ri-battery-charge-line:before { content: "\ea99"; }
+.ri-shut-down-line:before { content: "\f0d6"; }
+.ri-error-warning-fill:before { content: "\eca0"; }
+.ri-error-warning-line:before { content: "\eca1"; }
+.ri-lock-line:before { content: "\eecd"; }
+.ri-arrow-right-line:before { content: "\ea6c"; }
+.ri-arrow-left-box-line:before { content: "\ea56"; }
+.ri-user-3-fill:before { content: "\f262"; }
+.ri-apple-fill:before { content: "\ea5a"; }
