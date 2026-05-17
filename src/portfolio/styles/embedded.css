@@ -107,10 +107,10 @@
 }
 
 /* --- PAGE CONTAINERS: enough top padding to clear floating navbar --- */
-[data-pf-embed] .about-container,
-[data-pf-embed] .skills-container,
-[data-pf-embed] .experience-container,
-[data-pf-embed] .contact-container {
+[data-pf-embed] .about-page,
+[data-pf-embed] .skills-page,
+[data-pf-embed] .experience-page,
+[data-pf-embed] .contact-page {
   padding-top: 90px !important;
 }
 
@@ -119,8 +119,8 @@
   font-size: clamp(2rem, 3.5cqw, 2.5rem) !important;
 }
 
-[data-pf-embed] .experience-container .page-header h1,
-[data-pf-embed] .contact-container .page-header h1 {
+[data-pf-embed] .experience-page .page-header h1,
+[data-pf-embed] .contact-page .page-header h1 {
   font-size: clamp(2.2rem, 4cqw, 3rem) !important;
 }
 
@@ -156,10 +156,10 @@
    EMBEDDED SMALL SCREEN CARDS & LAYOUT
    ============================================ */
 @container (max-width: 600px) {
-  [data-pf-embed] .skills-container, 
-  [data-pf-embed] .experience-container, 
-  [data-pf-embed] .about-container, 
-  [data-pf-embed] .contact-container {
+  [data-pf-embed] .skills-page, 
+  [data-pf-embed] .experience-page, 
+  [data-pf-embed] .about-page, 
+  [data-pf-embed] .contact-page {
     padding-left: 15px !important;
     padding-right: 15px !important;
   }
