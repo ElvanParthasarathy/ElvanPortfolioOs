@@ -2,6 +2,7 @@ import React, { useRef } from "react";
 import { useClickOutside } from "~/hooks";
 
 interface EditMenuProps {
+  appId: string;
   hierarchy: any;
   selection: {
     batch: string;
@@ -18,6 +19,7 @@ interface EditMenuProps {
 }
 
 export default function EditMenu({
+  appId,
   hierarchy,
   selection,
   setSelection,
@@ -35,7 +37,8 @@ export default function EditMenu({
 
   const applySwitch = () => {
     if (!selection.dept || !selection.sec) return;
-    const iframe = document.querySelector("#window-neram iframe") as HTMLIFrameElement;
+    const iframeSelector = appId === "neram-student" ? "#window-neram-student iframe" : "#window-neram iframe";
+    const iframe = document.querySelector(iframeSelector) as HTMLIFrameElement;
     if (iframe && iframe.contentWindow) {
       iframe.contentWindow.postMessage({
         type: "APPLY_ACADEMIC_SWITCH",

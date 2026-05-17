@@ -2,7 +2,7 @@ import { useEffect, useState } from "react";
 
 const ThemeToggle = ({ asMenuItem = false }) => {
   const [theme, setTheme] = useState(() => {
-    return localStorage.getItem("theme") || "auto";
+    return localStorage.getItem("neram-legacy-theme") || "auto";
   });
 
   useEffect(() => {

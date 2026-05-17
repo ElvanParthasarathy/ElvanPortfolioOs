@@ -129,9 +129,10 @@ const TopBar = (props: TopBarProps) => {
   const { audioState, controls } = useAudioContext();
   const { winWidth, winHeight } = useWindowSize();
 
-  const { volume, wifi } = useStore((state) => ({
+  const { volume, wifi, fullscreen } = useStore((state) => ({
     volume: state.volume,
-    wifi: state.wifi
+    wifi: state.wifi,
+    fullscreen: state.fullscreen
   }));
   const { toggleFullScreen, setVolume, setBrightness } = useStore((state) => ({
     toggleFullScreen: state.toggleFullScreen,
@@ -206,8 +207,9 @@ const TopBar = (props: TopBarProps) => {
     });
 
     if (nextShow) {
-      // Query the Neram V2 sub-app iframe to return the loaded Firebase hierarchy
-      const iframe = document.querySelector("#window-neram iframe") as HTMLIFrameElement;
+      // Query the active Neram sub-app iframe to return the loaded Firebase hierarchy
+      const iframeId = props.title === "Neram Student" ? "#window-neram-student iframe" : "#window-neram iframe";
+      const iframe = document.querySelector(iframeId) as HTMLIFrameElement;
       if (iframe && iframe.contentWindow) {
         iframe.contentWindow.postMessage({ type: "REQUEST_ACADEMIC_SYNC" }, "*");
       }
@@ -238,7 +240,11 @@ const TopBar = (props: TopBarProps) => {
     <div
       className={`w-full h-8 px-2 fixed top-0 hstack justify-between ${
         props.hide ? "z-0 opacity-0 pointer-events-none" : "z-20 opacity-100"
-      } text-sm text-black dark:text-white bg-gray-700/10 backdrop-blur-2xl shadow transition-opacity duration-300`}
+      } text-sm text-black dark:text-white ${
+        fullscreen 
+          ? "bg-slate-200/50 dark:bg-[#12131a]/70 border-b border-slate-300/30 dark:border-white/5" 
+          : "bg-gray-700/10"
+      } backdrop-blur-2xl shadow transition-all duration-300`}
     >
       <div className="hstack space-x-1">
         <TopBarItem
@@ -257,7 +263,7 @@ const TopBar = (props: TopBarProps) => {
         >
           {props.title}
         </TopBarItem>
-        {props.title === "Neram Legacy V2" && (
+        {(props.title === "Neram Legacy V2" || props.title === "Neram Student") && (
           <TopBarItem
             className="px-2 text-sm font-medium"
             ref={editBtnRef}
@@ -282,6 +288,7 @@ const TopBar = (props: TopBarProps) => {
 
       {showEditMenu && (
         <EditMenu
+          appId={props.title === "Neram Student" ? "neram-student" : "neram"}
           hierarchy={academicData.hierarchy}
           selection={selection}
           setSelection={setSelection}

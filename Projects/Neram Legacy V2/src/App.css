@@ -12,6 +12,11 @@
    ========================================================================== */
 :root {
   /* Sequoia Glass & Surface System */
+  --accent: var(--mac-blue);
+  --accent-rgb: 0, 122, 255;
+  --text-main: var(--mac-text);
+  --text-sub: var(--mac-text-secondary);
+
   --mac-card-bg: rgba(255, 255, 255, 0.75);
   --mac-card-border: 1px solid rgba(255, 255, 255, 0.4);
   --mac-card-shadow: 0 10px 40px rgba(0, 0, 0, 0.04), 0 0 0 1px rgba(0, 0, 0, 0.02);

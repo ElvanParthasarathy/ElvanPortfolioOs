@@ -8,6 +8,11 @@
   /* Using Inter Variable from your NPM package */
   font-family: "Inter Variable", "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
 
+  --accent: var(--mac-blue);
+  --accent-rgb: 0, 122, 255;
+  --text-main: var(--mac-text);
+  --text-sub: var(--mac-text-secondary);
+
   --mac-blue: #007AFF; 
   --mac-text: #1D1D1F;
   --mac-text-secondary: #3C3C43;

@@ -2,6 +2,8 @@ import { appBarHeight } from "~/utils";
 import type { AppsData } from "~/types";
 import LegacyPortfolio from "~/components/apps/LegacyPortfolio";
 import Neram from "~/components/apps/Neram";
+import NeramStudent from "~/components/apps/NeramStudent";
+import NeramAdmin from "~/components/apps/NeramAdmin";
 
 const apps: AppsData[] = [
   {
@@ -35,11 +37,12 @@ const apps: AppsData[] = [
     id: "portfolio",
     title: "Portfolio Legacy",
     desktop: true,
-    width: 1024,
-    height: 600,
-    minWidth: 375,
-    minHeight: 200,
+    width: 410,
+    height: 760,
+    minWidth: 320,
+    minHeight: 400,
     show: false,
+    max: true,
     img: "img/icons/legacy.png",
     content: <LegacyPortfolio />,
   },
@@ -47,13 +50,40 @@ const apps: AppsData[] = [
     id: "neram",
     title: "Neram Legacy V2",
     desktop: true,
-    width: 1100,
-    height: 700,
-    minWidth: 375,
-    minHeight: 200,
+    width: 410,
+    height: 760,
+    minWidth: 320,
+    minHeight: 400,
     show: false,
+    max: true,
     img: "img/icons/neram.png",
     content: <Neram />,
+  },
+  {
+    id: "neram-student",
+    title: "Neram Student",
+    desktop: true,
+    width: 410,
+    height: 760,
+    minWidth: 320,
+    minHeight: 400,
+    show: false,
+    max: true,
+    img: "img/icons/neram-student.png",
+    content: <NeramStudent />,
+  },
+  {
+    id: "neram-admin",
+    title: "Neram Admin",
+    desktop: true,
+    width: 410,
+    height: 760,
+    minWidth: 320,
+    minHeight: 400,
+    show: false,
+    max: true,
+    img: "img/icons/neram-admin.png",
+    content: <NeramAdmin />,
   },
   {
     id: "safari",

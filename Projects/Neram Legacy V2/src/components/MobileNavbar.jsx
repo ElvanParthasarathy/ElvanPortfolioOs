@@ -205,34 +205,50 @@ const MobileNavbar = ({ isAdmin, activeTab, onTabClick }) => {
 
   // --- NEW: INITIALIZE THEME ON MOUNT ---
   useEffect(() => {
+    const savedTheme = localStorage.getItem("neram-legacy-theme") || "auto";
+    setCurrentTheme(savedTheme); // Sync State
+
+    const root = document.documentElement;
+    const applyTheme = (mode) => {
+      root.classList.remove("light", "dark");
+      if (mode === "dark") {
+        root.classList.add("dark");
+      } else if (mode === "light") {
+        root.classList.add("light");
+      } else {
+        // Auto — follow parent theme if inside iframe, else system preference
+        if (window.parent && window.parent !== window) {
+          try {
+            const parentRoot = window.parent.document.documentElement;
+            const isParentDark = parentRoot.classList.contains("dark");
+            root.classList.add(isParentDark ? "dark" : "light");
+            return;
+          } catch (e) {
+            // Fallback
+          }
+        }
+        const systemDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
+        root.classList.add(systemDark ? "dark" : "light");
+      }
+    };
+
+    applyTheme(savedTheme);
+
+    // If inside iframe, observe parent theme changes to update the layout
     if (window.parent && window.parent !== window) {
       try {
         const parentRoot = window.parent.document.documentElement;
-        const root = document.documentElement;
         const syncTheme = () => {
-          const isDark = parentRoot.classList.contains("dark");
-          root.classList.remove("light", "dark");
-          root.classList.add(isDark ? "dark" : "light");
-          setCurrentTheme(isDark ? "dark" : "light");
+          const currentMode = localStorage.getItem("neram-legacy-theme") || "auto";
+          applyTheme(currentMode);
         };
-
-        syncTheme();
 
         const observer = new MutationObserver(() => syncTheme());
         observer.observe(parentRoot, { attributes: true });
         return () => observer.disconnect();
       } catch (e) {
-        // Same-origin check failed, fallback to standard theme init below
+        // Same-origin check failed
       }
-    }
-
-    const savedTheme = localStorage.getItem("theme") || "auto";
-    setCurrentTheme(savedTheme); // Sync State
-
-    const root = document.documentElement;
-    root.classList.remove("light", "dark");
-    if (savedTheme !== "auto") {
-      root.classList.add(savedTheme);
     }
   }, []);
 
@@ -296,13 +312,23 @@ const MobileNavbar = ({ isAdmin, activeTab, onTabClick }) => {
     setCurrentTheme(theme);
     
     // 2. Logic
-    localStorage.setItem("theme", theme);
+    localStorage.setItem("neram-legacy-theme", theme);
     const root = document.documentElement;
     root.classList.remove("light", "dark");
-    if (theme !== 'auto') root.classList.add(theme);
-
-    // Optional: Close menu? Currently keeping it open so user sees the tick
-    // setIsMenuOpen(false);
+    if (theme !== 'auto') {
+      root.classList.add(theme);
+    } else {
+      // If auto, resolve parent or system
+      if (window.parent && window.parent !== window) {
+        try {
+          const parentRoot = window.parent.document.documentElement;
+          root.classList.add(parentRoot.classList.contains("dark") ? "dark" : "light");
+          return;
+        } catch (e) {}
+      }
+      const systemDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
+      root.classList.add(systemDark ? "dark" : "light");
+    }
   };
 
   return (

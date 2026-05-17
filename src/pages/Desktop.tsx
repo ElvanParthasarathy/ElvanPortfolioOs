@@ -62,7 +62,7 @@ export default function Desktop(props: MacActions) {
       };
       maxApps = {
         ...maxApps,
-        [app.id]: false
+        [app.id]: app.max !== undefined ? app.max : false
       };
       minApps = {
         ...minApps,
@@ -183,7 +183,8 @@ export default function Desktop(props: MacActions) {
   };
 
   const closeApp = (id: string): void => {
-    setAppMax(id, false);
+    const defaultMax = apps.find((app) => app.id === id)?.max || false;
+    setAppMax(id, defaultMax);
     const showApps = { ...state.showApps };
     showApps[id] = false;
     setState({

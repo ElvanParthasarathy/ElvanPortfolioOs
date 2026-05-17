@@ -20,6 +20,8 @@ declare global {
   const MenuItem: typeof import('./components/menus/base')['MenuItem']
   const MenuItemGroup: typeof import('./components/menus/base')['MenuItemGroup']
   const Neram: typeof import('./components/apps/Neram')['default']
+  const NeramAdmin: typeof import('./components/apps/NeramAdmin')['default']
+  const NeramStudent: typeof import('./components/apps/NeramStudent')['default']
   const PortfolioWindow: typeof import('./components/apps/PortfolioWindow')['default']
   const Safari: typeof import('./components/apps/Safari')['default']
   const Siri: typeof import('./components/apps/Siri')['default']

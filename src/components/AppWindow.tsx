@@ -144,8 +144,10 @@ const Window = (props: WindowProps) => {
   const dockSize = useStore((state) => state.dockSize);
   const { winWidth, winHeight } = useWindowSize();
 
+  const maxAvailableHeight = winHeight - minMarginY - dockSize - 16;
+
   const initWidth = Math.min(winWidth, props.width || 640);
-  const initHeight = Math.min(winHeight, props.height || 400);
+  const initHeight = Math.min(maxAvailableHeight, props.height || 400);
 
   const [closing, setClosing] = useState(false);
 
@@ -159,12 +161,13 @@ const Window = (props: WindowProps) => {
   });
 
   useEffect(() => {
-    setState({
-      ...state,
-      width: Math.min(winWidth, state.width),
-      height: Math.min(winHeight, state.height)
-    });
-  }, [winWidth, winHeight]);
+    const currentMaxHeight = winHeight - minMarginY - dockSize - 16;
+    setState((prev) => ({
+      ...prev,
+      width: Math.min(winWidth, prev.width),
+      height: Math.min(currentMaxHeight, prev.height)
+    }));
+  }, [winWidth, winHeight, dockSize]);
 
   const round = "rounded-lg";
   const minimized = props.min
