@@ -45,7 +45,7 @@ export default function Dock({
   // Use customApps if provided (e.g. inside Admin Dashboard), otherwise fallback to configs apps
   const activeApps = customApps || defaultApps;
   const launcherApp = activeApps.find((app) => app.id === "launchpad");
-  const otherApps = activeApps.filter((app) => app.id !== "launchpad");
+  const otherApps = activeApps.filter((app) => app.id !== "launchpad" && app.id !== "music" && app.id !== "siri");
 
   return (
     <div

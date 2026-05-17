@@ -1,0 +1,62 @@
+[
+  {
+    "code": "22EC602R",
+    "name": "Advanced Embedded Systems (Lab Integrated)",
+    "faculty": "Dr. C. Shobana Nageswari",
+    "periods": 6
+  },
+  {
+    "code": "22EC913",
+    "name": "Artificial Intelligence and Machine Learning",
+    "faculty": "Dr. K. K. Thyagarajan",
+    "periods": 4
+  },
+  {
+    "code": "22EC919",
+    "name": "Application of IoT in Robotics (Lab Integrated)",
+    "faculty": "Mr. M. Jyothi Prasad",
+    "periods": 6
+  },
+  {
+    "code": "Placement",
+    "name": "Placement and Training",
+    "faculty": "Mr. J. Jagan Babu & Mr. S. Balasubramani",
+    "periods": 3
+  },
+  {
+    "code": "22EC611",
+    "name": "Mini Project",
+    "faculty": "Dr. S. G. Hymlin Rose",
+    "periods": 2
+  },
+  {
+    "code": "Library",
+    "name": "Library Peroid ",
+    "faculty": "Mrs. L. Devi Priya",
+    "periods": 1
+  },
+  {
+    "code": "Sports",
+    "name": "Physical Education",
+    "faculty": "Mr. J. Jagan Babu & Mrs. L. Devi Priya",
+    "periods": 1
+  },
+  {
+    "code": "22EC601",
+    "name": "Digital Signal Processing (Lab Integrated)",
+    "faculty": "Mr. J. Jagan Babu",
+    "periods": 6
+  },
+  {
+    "code": "22CB003",
+    "name": "Design Thinking",
+    "faculty": "Mrs. L. Devi Priya",
+    "periods": 6
+  },
+  {
+    "code": "22EC981",
+    "name": "Principles of Management (Management Elective)",
+    "faculty": "Dr. P. Usha Rani",
+    "periods": 3
+  }
+]

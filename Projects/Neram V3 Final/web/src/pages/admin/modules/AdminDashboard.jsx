@@ -76,25 +76,25 @@ const AdminDashboard = ({ user, userProfile }) => {
         const savedContext = JSON.parse(localStorage.getItem('admin_dashboard_context') || '{}');
 
         if (isRep) {
-            setSelectedBatch(userProfile?.batch || "");
-            setSelectedDept(userProfile?.department || "");
-            setSelectedSec(userProfile?.section || "");
+            setSelectedBatch(userProfile?.batch || "2023-2027");
+            setSelectedDept(userProfile?.department || "ECE");
+            setSelectedSec(userProfile?.section || "A");
         }
         else if (isFaculty) {
             // Fixed Batch/Dept
-            const fixedBatch = userProfile?.batch || savedContext.batch || "";
-            const fixedDept = userProfile?.department || savedContext.dept || "";
+            const fixedBatch = userProfile?.batch || savedContext.batch || "2023-2027";
+            const fixedDept = userProfile?.department || savedContext.dept || "ECE";
             setSelectedBatch(fixedBatch);
             setSelectedDept(fixedDept);
 
             // Section is selectable, try saved, else default
-            if (savedContext.sec) setSelectedSec(savedContext.sec);
+            setSelectedSec(savedContext.sec || "A");
         }
         else {
             // Super Admin - Full restoration
-            if (savedContext.batch) setSelectedBatch(savedContext.batch);
-            if (savedContext.dept) setSelectedDept(savedContext.dept);
-            if (savedContext.sec) setSelectedSec(savedContext.sec);
+            setSelectedBatch(savedContext.batch || "2023-2027");
+            setSelectedDept(savedContext.dept || "ECE");
+            setSelectedSec(savedContext.sec || "A");
         }
 
     }, [loading, isRep, isFaculty, userProfile]);

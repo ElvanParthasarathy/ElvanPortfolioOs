@@ -246,15 +246,16 @@ const TopBar = (props: TopBarProps) => {
           : "bg-gray-700/10"
       } backdrop-blur-2xl shadow transition-all duration-300`}
     >
-      <div className="hstack space-x-1">
-        <TopBarItem
-          className="px-2"
-          forceHover={state.showAppleMenu}
-          onClick={toggleAppleMenu}
+      <div className="hstack space-x-1 h-full items-center">
+        <div
           ref={appleBtnRef}
+          onClick={toggleAppleMenu}
+          className={`hstack px-2.5 h-8 cursor-default rounded hover:bg-gray-100/30 dark:hover:bg-gray-400/40 transition-colors flex items-center justify-center ${
+            state.showAppleMenu ? "bg-gray-100/30 dark:bg-gray-400/40" : ""
+          }`}
         >
-          <img src="/assets/icons/jai.svg" alt="Jai Logo" className="w-4 h-4 object-contain filter dark:invert" />
-        </TopBarItem>
+          <img src="/assets/icons/jai.svg" alt="Jai Logo" className="h-[28px] w-auto object-contain filter dark:invert" />
+        </div>
         <TopBarItem
           className="font-semibold px-2"
           onMouseEnter={() => {

@@ -1,9 +1,12 @@
 import { appBarHeight } from "~/utils";
 import type { AppsData } from "~/types";
 import LegacyPortfolio from "~/components/apps/LegacyPortfolio";
+import NeramLegacyV1 from "~/components/apps/NeramLegacyV1";
 import Neram from "~/components/apps/Neram";
 import NeramStudent from "~/components/apps/NeramStudent";
 import NeramAdmin from "~/components/apps/NeramAdmin";
+import ElvanLegacy from "~/components/apps/ElvanLegacy";
+import Elvan from "~/components/apps/Elvan";
 
 const apps: AppsData[] = [
   {
@@ -45,6 +48,45 @@ const apps: AppsData[] = [
     max: true,
     img: "img/icons/legacy.png",
     content: <LegacyPortfolio />,
+  },
+  {
+    id: "elvan-legacy",
+    title: "Elvan Legacy",
+    desktop: true,
+    width: 410,
+    height: 760,
+    minWidth: 320,
+    minHeight: 400,
+    show: false,
+    max: true,
+    img: "img/icons/elvan-legacy.png",
+    content: <ElvanLegacy />,
+  },
+  {
+    id: "elvan",
+    title: "Elvan",
+    desktop: true,
+    width: 410,
+    height: 760,
+    minWidth: 320,
+    minHeight: 400,
+    show: false,
+    max: true,
+    img: "img/icons/elvan-legacy.png",
+    content: <Elvan />,
+  },
+  {
+    id: "neram-legacy-v1",
+    title: "Neram Legacy V1",
+    desktop: true,
+    width: 410,
+    height: 760,
+    minWidth: 320,
+    minHeight: 400,
+    show: false,
+    max: true,
+    img: "img/icons/neram-legacy-v1.png?v=2",
+    content: <NeramLegacyV1 />,
   },
   {
     id: "neram",

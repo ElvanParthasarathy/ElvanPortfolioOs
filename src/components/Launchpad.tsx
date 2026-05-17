@@ -36,17 +36,19 @@ export default function Launchpad({ show, toggleLaunchpad, openApp }: LaunchpadP
   return (
     <div
       id="launchpad"
-      className={`fixed inset-0 z-40 flex items-center justify-center bg-slate-950/20 dark:bg-black/45 backdrop-blur-[2px] transition-all duration-300 ${
+      className={`fixed inset-0 z-40 bg-slate-950/15 dark:bg-black/25 transition-all duration-300 ${
         show ? "opacity-100 visible" : "opacity-0 invisible pointer-events-none"
       }`}
       onClick={() => toggleLaunchpad(false)}
     >
       <div
-        className={`w-[540px] max-w-[92%] h-[560px] bg-slate-100/90 dark:bg-[#1a1c24]/90 backdrop-blur-3xl rounded-[32px] p-6 shadow-[0_24px_60px_rgba(0,0,0,0.25)] flex flex-col border border-white/30 dark:border-white/10 transition-all duration-350 ease-out transform ${
-          show ? "scale-100 translate-y-0" : "scale-95 translate-y-8"
+        className={`fixed bottom-[56px] left-1/2 -translate-x-1/2 w-[680px] max-w-[92%] h-[740px] max-h-[calc(100vh-60px)] bg-slate-100/65 dark:bg-[#1a1c24]/70 backdrop-blur-3xl rounded-t-[28px] rounded-b-none p-6 pt-3 shadow-[0_-10px_40px_rgba(0,0,0,0.15)] flex flex-col border border-white/25 dark:border-white/10 transition-all duration-350 ease-out transform origin-bottom ${
+          show ? "opacity-100 translate-y-0 scale-100" : "opacity-0 translate-y-12 scale-[0.97] pointer-events-none"
         }`}
         onClick={(e) => e.stopPropagation()}
       >
+        {/* ChromeOS Drag Indicator Pill */}
+        <div className="w-10 h-1 bg-slate-400/30 dark:bg-white/15 rounded-full mx-auto mb-3 flex-shrink-0 cursor-grab active:cursor-grabbing" />
         {/* Modern Google Search Bar style */}
         <div
           className="w-full flex items-center bg-white dark:bg-slate-800/80 rounded-full py-2.5 px-4 shadow-[0_2px_12px_rgba(0,0,0,0.06)] border border-slate-200/30 dark:border-slate-700/50"
@@ -84,16 +86,16 @@ export default function Launchpad({ show, toggleLaunchpad, openApp }: LaunchpadP
                 onClick={() => handleAppClick(app)}
                 className="flex flex-col items-center group cursor-pointer w-20"
               >
-                {/* Circular App Drawer Icon */}
-                <div className="w-14 h-14 rounded-full bg-white dark:bg-slate-800 shadow-[0_3px_10px_rgba(0,0,0,0.06)] hover:shadow-[0_8px_20px_rgba(0,0,0,0.15)] border border-slate-200/10 dark:border-slate-700/30 p-2.5 flex items-center justify-center transition-all duration-300 ease-out hover:-translate-y-1 hover:scale-106 active:scale-95">
+                {/* Clean Free-Floating App Icon */}
+                <div className="w-12 h-12 flex items-center justify-center transition-all duration-300 ease-out hover:-translate-y-1.5 hover:scale-110 active:scale-95">
                   <img
                     src={app.img}
                     alt={app.title}
                     draggable={false}
-                    className="w-full h-full object-contain rounded-full"
+                    className="w-full h-full object-contain filter drop-shadow-[0_4px_6px_rgba(0,0,0,0.12)] dark:drop-shadow-[0_5px_8px_rgba(0,0,0,0.35)]"
                   />
                 </div>
-                <span className="text-[11.5px] font-semibold text-slate-700 dark:text-slate-200 mt-2.5 text-center leading-tight select-none line-clamp-1 group-hover:text-slate-900 dark:group-hover:text-white transition-colors">
+                <span className="text-[11px] font-semibold text-slate-700 dark:text-slate-200 mt-2 text-center leading-tight select-none line-clamp-2 group-hover:text-slate-900 dark:group-hover:text-white transition-colors h-7 w-full overflow-hidden">
                   {app.title}
                 </span>
               </div>

@@ -107,22 +107,11 @@ export default function Desktop(props: MacActions) {
   }, []);
 
   const toggleLaunchpad = (target: boolean): void => {
-    const r = document.querySelector(`#launchpad`) as HTMLElement;
-    if (r) {
-      if (target) {
-        r.style.transform = "scale(1)";
-        r.style.transition = "ease-in 0.2s";
-      } else {
-        r.style.transform = "scale(1.1)";
-        r.style.transition = "ease-out 0.2s";
-      }
-    }
-
-    setState({ ...state, showLaunchpad: target });
+    setState((prev) => ({ ...prev, showLaunchpad: target }));
   };
 
   const toggleSpotlight = (): void => {
-    setState({ ...state, spotlight: !state.spotlight });
+    setState((prev) => ({ ...prev, spotlight: !prev.spotlight }));
   };
 
   const setWindowPosition = (id: string): void => {
@@ -141,23 +130,27 @@ export default function Desktop(props: MacActions) {
   };
 
   const setAppMax = (id: string, target?: boolean): void => {
-    const maxApps = { ...state.maxApps };
-    if (target === undefined) target = !maxApps[id];
-    maxApps[id] = target;
-    setState({
-      ...state,
-      maxApps: maxApps,
-      hideDockAndTopbar: false
+    setState((prev) => {
+      const maxApps = { ...prev.maxApps };
+      const newTarget = target === undefined ? !maxApps[id] : target;
+      maxApps[id] = newTarget;
+      return {
+        ...prev,
+        maxApps: maxApps,
+        hideDockAndTopbar: false
+      };
     });
   };
 
   const setAppMin = (id: string, target?: boolean): void => {
-    const minApps = { ...state.minApps };
-    if (target === undefined) target = !minApps[id];
-    minApps[id] = target;
-    setState({
-      ...state,
-      minApps: minApps
+    setState((prev) => {
+      const minApps = { ...prev.minApps };
+      const newTarget = target === undefined ? !minApps[id] : target;
+      minApps[id] = newTarget;
+      return {
+        ...prev,
+        minApps: minApps
+      };
     });
   };
 
@@ -184,56 +177,57 @@ export default function Desktop(props: MacActions) {
 
   const closeApp = (id: string): void => {
     const defaultMax = apps.find((app) => app.id === id)?.max || false;
-    setAppMax(id, defaultMax);
-    const showApps = { ...state.showApps };
-    showApps[id] = false;
-    setState({
-      ...state,
-      showApps: showApps,
-      hideDockAndTopbar: false
+    setState((prev) => {
+      const showApps = { ...prev.showApps };
+      showApps[id] = false;
+      const maxApps = { ...prev.maxApps };
+      maxApps[id] = defaultMax;
+      return {
+        ...prev,
+        showApps,
+        maxApps,
+        hideDockAndTopbar: false
+      };
     });
   };
 
   const openApp = (id: string): void => {
     console.log("Desktop openApp triggered for ID:", id);
-    // add it to the shown app list
-    const showApps = { ...state.showApps };
-    showApps[id] = true;
-
-    // move to the top (use a maximum z-index)
-    const appsZ = { ...state.appsZ };
-    const maxZ = state.maxZ + 1;
-    appsZ[id] = maxZ;
-
-    // get the title of the currently opened app
-    const currentApp = apps.find((app) => {
-      return app.id === id;
-    });
+    const currentApp = apps.find((app) => app.id === id);
     if (currentApp === undefined) {
       throw new TypeError(`App ${id} is undefined.`);
     }
 
-    setState({
-      ...state,
-      showApps: showApps,
-      appsZ: appsZ,
-      maxZ: maxZ,
-      currentTitle: currentApp.title
-    });
+    setState((prev) => {
+      const showApps = { ...prev.showApps };
+      showApps[id] = true;
 
-    const minApps = { ...state.minApps };
-    // if the app has already been shown but minimized
-    if (minApps[id]) {
-      // move to window's last position
-      const r = document.querySelector(`#window-${id}`) as HTMLElement;
-      r.style.transform = `translate(${r.style.getPropertyValue(
-        "--window-transform-x"
-      )}, ${r.style.getPropertyValue("--window-transform-y")}) scale(1)`;
-      r.style.transition = "ease-in 0.3s";
-      // remove it from the minimized app list
-      minApps[id] = false;
-      setState({ ...state, minApps });
-    }
+      const appsZ = { ...prev.appsZ };
+      const maxZ = prev.maxZ + 1;
+      appsZ[id] = maxZ;
+
+      const minApps = { ...prev.minApps };
+      if (minApps[id]) {
+        // move to window's last position
+        const r = document.querySelector(`#window-${id}`) as HTMLElement;
+        if (r) {
+          r.style.transform = `translate(${r.style.getPropertyValue(
+            "--window-transform-x"
+          )}, ${r.style.getPropertyValue("--window-transform-y")}) scale(1)`;
+          r.style.transition = "ease-in 0.3s";
+        }
+        minApps[id] = false;
+      }
+
+      return {
+        ...prev,
+        showApps,
+        appsZ,
+        maxZ,
+        minApps,
+        currentTitle: currentApp.title
+      };
+    });
   };
 
   const renderAppWindows = () => {
