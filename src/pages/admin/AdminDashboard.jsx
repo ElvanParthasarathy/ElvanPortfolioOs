@@ -2,9 +2,9 @@ import React, { useEffect, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { onAuthStateChanged, signOut } from 'firebase/auth';
 import { auth } from '~/firebase';
-import MacMenuBar from './components/MacMenuBar';
-import MacDock from './components/MacDock';
-import MacWindow from './components/MacWindow';
+import TopBar from '~/components/menus/TopBar';
+import Dock from '~/components/dock/Dock';
+import AppWindow from '~/components/AppWindow';
 import SettingsEditor from './editors/SettingsEditor';
 import ProfileEditor from './editors/ProfileEditor';
 import ExperienceEditor from './editors/ExperienceEditor';
@@ -18,6 +18,7 @@ const AdminDesktop = () => {
   const [openApps, setOpenApps] = useState(['settings']); // Settings open by default
   const [activeAppId, setActiveAppId] = useState('settings');
   const [minimizedApps, setMinimizedApps] = useState([]);
+  const [maxApps, setMaxApps] = useState({});
   
   const navigate = useNavigate();
 
@@ -39,11 +40,11 @@ const AdminDesktop = () => {
   };
 
   const apps = [
-    { id: 'settings', name: 'System Settings', icon: 'ri-settings-3-fill', color: '#8e8e93', gradient: 'linear-gradient(135deg, #a0a0a5 0%, #636366 100%)' },
-    { id: 'experience', name: 'Experience', icon: 'ri-briefcase-4-fill', color: '#ff9500', gradient: 'linear-gradient(135deg, #ffb340 0%, #ff9500 100%)' },
-    { id: 'skills', name: 'Skills', icon: 'ri-code-s-slash-fill', color: '#34c759', gradient: 'linear-gradient(135deg, #5bd97f 0%, #30b855 100%)' },
-    { id: 'profile', name: 'Profile', icon: 'ri-user-3-fill', color: '#007aff', gradient: 'linear-gradient(135deg, #5ac8fa 0%, #007aff 100%)' },
-    { id: 'education', name: 'Education', icon: 'ri-graduation-cap-fill', color: '#af52de', gradient: 'linear-gradient(135deg, #da8fff 0%, #af52de 100%)' },
+    { id: 'settings', name: 'System Settings', icon: 'ri-settings-3-fill', img: '/img/icons/settings.png', color: '#8e8e93', gradient: 'linear-gradient(135deg, #a0a0a5 0%, #636366 100%)' },
+    { id: 'experience', name: 'Experience', icon: 'ri-briefcase-4-fill', img: '/img/icons/experience.png', color: '#ff9500', gradient: 'linear-gradient(135deg, #ffb340 0%, #ff9500 100%)' },
+    { id: 'skills', name: 'Skills', icon: 'ri-code-s-slash-fill', img: '/img/icons/skills.png', color: '#34c759', gradient: 'linear-gradient(135deg, #5bd97f 0%, #30b855 100%)' },
+    { id: 'profile', name: 'Profile', icon: 'ri-user-3-fill', img: '/img/icons/profile.png', color: '#007aff', gradient: 'linear-gradient(135deg, #5ac8fa 0%, #007aff 100%)' },
+    { id: 'education', name: 'Education', icon: 'ri-graduation-cap-fill', img: '/img/icons/education.png', color: '#af52de', gradient: 'linear-gradient(135deg, #da8fff 0%, #af52de 100%)' },
   ];
 
   const handleAppClick = (id) => {
@@ -69,6 +70,10 @@ const AdminDesktop = () => {
     if (!minimizedApps.includes(id)) {
       setMinimizedApps([...minimizedApps, id]);
     }
+  };
+
+  const handleMaximizeWindow = (id) => {
+    setMaxApps(prev => ({ ...prev, [id]: !prev[id] }));
   };
 
   const getActiveAppName = () => {
@@ -99,40 +104,52 @@ const AdminDesktop = () => {
 
   return (
     <div className="mac-desktop-root">
-      <MacMenuBar activeApp={getActiveAppName()} onLogout={handleLogout} />
+      <TopBar 
+        title={getActiveAppName() || "Finder"}
+        setLogin={(val) => { if (!val) handleLogout(); }}
+        shutMac={handleLogout}
+        restartMac={handleLogout}
+        sleepMac={handleLogout}
+        setSpotlightBtnRef={() => {}}
+        toggleSpotlight={() => {}}
+        hide={false}
+      />
 
       <div className="mac-desktop-area">
-        {openApps.map((id, index) => {
-          const app = apps.find(a => a.id === id);
-          if (!app) return null;
+        <div className="window-bound z-10 absolute" style={{ top: 8 }}>
+          {openApps.map((id, index) => {
+            const app = apps.find(a => a.id === id);
+            if (!app) return null;
 
-          return (
-            <MacWindow
-              key={id}
-              id={id}
-              title={app.name}
-              icon={app.icon}
-              isActive={activeAppId === id}
-              isMinimized={minimizedApps.includes(id)}
-              onFocus={(appId) => setActiveAppId(appId)}
-              onClose={handleCloseWindow}
-              onMinimize={handleMinimizeWindow}
-              defaultX={80 + index * 40}
-              defaultY={40 + index * 30}
-              defaultWidth={720}
-              defaultHeight={480}
-            >
-              {renderEditor(id)}
-            </MacWindow>
-          );
-        })}
+            return (
+              <AppWindow
+                key={id}
+                id={id}
+                title={app.name}
+                min={minimizedApps.includes(id)}
+                max={!!maxApps[id]}
+                width={720}
+                height={480}
+                x={80 + index * 40}
+                y={40 + index * 30}
+                z={activeAppId === id ? 100 : 10}
+                focus={handleAppClick}
+                close={handleCloseWindow}
+                setMin={handleMinimizeWindow}
+                setMax={handleMaximizeWindow}
+              >
+                {renderEditor(id)}
+              </AppWindow>
+            );
+          })}
+        </div>
       </div>
 
-      <MacDock 
-        apps={apps} 
-        openApps={openApps} 
-        activeAppId={activeAppId} 
-        onAppClick={handleAppClick} 
+      <Dock 
+        open={handleAppClick}
+        showApps={apps.reduce((acc, app) => ({ ...acc, [app.id]: openApps.includes(app.id) }), {})}
+        customApps={apps}
+        onLogout={handleLogout}
       />
     </div>
   );

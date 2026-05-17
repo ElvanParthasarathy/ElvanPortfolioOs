@@ -6,13 +6,13 @@ import type { MacActions } from "~/types";
 import { useAudioContext } from "~/context/AudioContext";
 import { useWindowSize, useInterval } from "~/hooks";
 import { useStore } from "~/stores";
-import { FaApple } from "react-icons/fa";
 import { MdWifi, MdWifiOff } from "react-icons/md";
 import { BiSearch } from "react-icons/bi";
 import Battery from "./Battery";
 import AppleMenu from "./AppleMenu";
 import WifiMenu from "./WifiMenu";
 import ControlCenterMenu from "./ControlCenterMenu";
+import EditMenu from "./EditMenu";
 
 interface TopBarItemProps {
   hideOnMobile?: boolean;
@@ -85,6 +85,47 @@ const TopBar = (props: TopBarProps) => {
     showAppleMenu: false
   });
 
+  const [academicData, setAcademicData] = useState<{
+    hierarchy: any;
+    activeProfile: any;
+  }>({
+    hierarchy: {},
+    activeProfile: null
+  });
+
+  const [selection, setSelection] = useState({
+    batch: "",
+    dept: "",
+    sec: ""
+  });
+
+  const [showEditMenu, setShowEditMenu] = useState(false);
+  const editBtnRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    const handleMessage = (event: MessageEvent) => {
+      if (event.data && event.data.type === "SYNC_ACADEMIC_DATA") {
+        console.log("[TopBar.tsx] Received SYNC_ACADEMIC_DATA:", event.data);
+        setAcademicData({
+          hierarchy: event.data.hierarchy || {},
+          activeProfile: event.data.activeProfile || null
+        });
+      }
+    };
+    window.addEventListener("message", handleMessage);
+    return () => window.removeEventListener("message", handleMessage);
+  }, []);
+
+  useEffect(() => {
+    if (academicData.activeProfile) {
+      setSelection({
+        batch: academicData.activeProfile.batch || "",
+        dept: academicData.activeProfile.department || "",
+        sec: academicData.activeProfile.section || ""
+      });
+    }
+  }, [academicData.activeProfile]);
+
   const { audioState, controls } = useAudioContext();
   const { winWidth, winHeight } = useWindowSize();
 
@@ -131,6 +172,7 @@ const TopBar = (props: TopBarProps) => {
       showAppleMenu: false,
       showWifiMenu: false
     });
+    setShowEditMenu(false);
   };
 
   const toggleAppleMenu = (): void => {
@@ -140,6 +182,7 @@ const TopBar = (props: TopBarProps) => {
       showControlCenter: false,
       showWifiMenu: false
     });
+    setShowEditMenu(false);
   };
 
   const toggleWifiMenu = (): void => {
@@ -149,6 +192,26 @@ const TopBar = (props: TopBarProps) => {
       showAppleMenu: false,
       showControlCenter: false
     });
+    setShowEditMenu(false);
+  };
+
+  const toggleEditMenu = (): void => {
+    const nextShow = !showEditMenu;
+    setShowEditMenu(nextShow);
+    setState({
+      ...state,
+      showAppleMenu: false,
+      showControlCenter: false,
+      showWifiMenu: false
+    });
+
+    if (nextShow) {
+      // Query the Neram V2 sub-app iframe to return the loaded Firebase hierarchy
+      const iframe = document.querySelector("#window-neram iframe") as HTMLIFrameElement;
+      if (iframe && iframe.contentWindow) {
+        iframe.contentWindow.postMessage({ type: "REQUEST_ACADEMIC_SYNC" }, "*");
+      }
+    }
   };
 
   const logout = (): void => {
@@ -184,7 +247,7 @@ const TopBar = (props: TopBarProps) => {
           onClick={toggleAppleMenu}
           ref={appleBtnRef}
         >
-          <FaApple size={16} />
+          <img src="/assets/icons/jai.svg" alt="Jai Logo" className="w-4 h-4 object-contain filter dark:invert" />
         </TopBarItem>
         <TopBarItem
           className="font-semibold px-2"
@@ -194,6 +257,16 @@ const TopBar = (props: TopBarProps) => {
         >
           {props.title}
         </TopBarItem>
+        {props.title === "Neram Legacy V2" && (
+          <TopBarItem
+            className="px-2 text-sm font-medium"
+            ref={editBtnRef}
+            forceHover={showEditMenu}
+            onClick={toggleEditMenu}
+          >
+            Edit
+          </TopBarItem>
+        )}
       </div>
 
       {state.showAppleMenu && (
@@ -204,6 +277,16 @@ const TopBar = (props: TopBarProps) => {
           sleep={sleep}
           toggleAppleMenu={toggleAppleMenu}
           btnRef={appleBtnRef}
+        />
+      )}
+
+      {showEditMenu && (
+        <EditMenu
+          hierarchy={academicData.hierarchy}
+          selection={selection}
+          setSelection={setSelection}
+          toggleEditMenu={() => setShowEditMenu(false)}
+          btnRef={editBtnRef}
         />
       )}
 

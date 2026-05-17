@@ -1,5 +1,7 @@
 import { appBarHeight } from "~/utils";
 import type { AppsData } from "~/types";
+import LegacyPortfolio from "~/components/apps/LegacyPortfolio";
+import Neram from "~/components/apps/Neram";
 
 const apps: AppsData[] = [
   {
@@ -31,15 +33,27 @@ const apps: AppsData[] = [
   },
   {
     id: "portfolio",
-    title: "Portfolio",
+    title: "Portfolio Legacy",
     desktop: true,
     width: 1024,
     height: 600,
     minWidth: 375,
-    minHeight: 300,
+    minHeight: 200,
     show: false,
-    img: "img/icons/launchpad.png",
-    content: <PortfolioWindow />,
+    img: "img/icons/legacy.png",
+    content: <LegacyPortfolio />,
+  },
+  {
+    id: "neram",
+    title: "Neram Legacy V2",
+    desktop: true,
+    width: 1100,
+    height: 700,
+    minWidth: 375,
+    minHeight: 200,
+    show: false,
+    img: "img/icons/neram.png",
+    content: <Neram />,
   },
   {
     id: "safari",
@@ -92,25 +106,25 @@ const apps: AppsData[] = [
     link: "https://github.com/elvanparthasarathy",
   },
   {
-    id: "spotify",
-    title: "Spotify",
+    id: "music",
+    title: "Apple Music",
     desktop: true,
     width: 860,
     height: 500,
     show: false,
     y: -40,
-    img: "img/icons/spotify.png",
-    content: <Spotify />,
+    img: "img/icons/music.png",
+    content: <AppleMusic />,
   },
   {
     id: "siri",
-    title: "Siri",
+    title: "Elvan Navil",
     desktop: true,
     width: 860,
     height: 500,
     show: false,
     y: -40,
-    img: "img/icons/siri.png",
+    img: "img/icons/navil.png",
     content: <Siri />,
   },
 ];

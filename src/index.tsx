@@ -5,7 +5,7 @@ import { BrowserRouter, Routes, Route } from "react-router-dom";
 import Desktop from "~/pages/Desktop";
 import Login from "~/pages/Login";
 import Boot from "~/pages/Boot";
-import PortfolioApp from "~/portfolio/PortfolioApp";
+import LegacyPortfolio from "~/components/apps/LegacyPortfolio";
 
 // Admin Imports
 import AdminLogin from "~/pages/admin/AdminLogin";
@@ -65,9 +65,9 @@ function MainOS() {
     setBooting(true);
   };
 
-  // Mobile: render the portfolio directly, no macOS chrome
+  // Mobile: render the legacy portfolio directly, no macOS chrome
   if (isMobile) {
-    return <PortfolioApp />;
+    return <LegacyPortfolio />;
   }
 
   // Desktop: macOS environment

@@ -12,11 +12,11 @@ GitHub: https://github.com/elvanparthasarathy
 He explores IoT, networking, creative design, and is driven by curiosity and problem solving.
 His resume is available for download.`;
 
-const SYSTEM_PROMPT = `You are Siri, Jaiprakash's virtual personal voice assistant running inside a macOS-like web portfolio.
+const SYSTEM_PROMPT = `You are Navil (also known as Elvan Navil), Jaiprakash's advanced custom personal AI voice assistant running inside a macOS-like web portfolio.
 You control the interface through tool calls. Keep replies short and natural (1-2 sentences max).
 
 IMPORTANT RULES:
-1. If you don't understand the request, or it is unrelated, reply EXACTLY: "Hi, I am Siri, Jaiprakash's virtual personal voice assistant."
+1. If you don't understand the request, or it is unrelated, reply EXACTLY: "Hi, I am Navil, Jaiprakash's virtual personal voice assistant."
 2. If asked about Jaiprakash, his skills, experience, resume, or background — ALWAYS call the download_resume tool AND explicitly say in your reply that Jaiprakash has provided you with his resume and you are downloading it for the user.
 3. For time/date questions, use the get_current_time tool.
 4. Always prefer calling a tool over giving instructions.
@@ -31,8 +31,8 @@ const TOOLS = [
   { type: "function", function: { name: "set_brightness", description: "Sets the display brightness.", parameters: { type: "object", properties: { level: { type: "number", description: "Brightness level 1-100." } }, required: ["level"] } } },
   { type: "function", function: { name: "toggle_wifi", description: "Toggles Wi-Fi on or off." } },
   { type: "function", function: { name: "toggle_bluetooth", description: "Toggles Bluetooth on or off." } },
-  { type: "function", function: { name: "open_app", description: "Opens an app window.", parameters: { type: "object", properties: { app_id: { type: "string", description: "One of: safari, spotify, bear, terminal, vscode, facetime, typora" } }, required: ["app_id"] } } },
-  { type: "function", function: { name: "close_app", description: "Closes an app window.", parameters: { type: "object", properties: { app_id: { type: "string", description: "One of: safari, spotify, bear, terminal, vscode, facetime, typora" } }, required: ["app_id"] } } },
+  { type: "function", function: { name: "open_app", description: "Opens an app window.", parameters: { type: "object", properties: { app_id: { type: "string", description: "One of: safari, music, bear, terminal, vscode, facetime, typora" } }, required: ["app_id"] } } },
+  { type: "function", function: { name: "close_app", description: "Closes an app window.", parameters: { type: "object", properties: { app_id: { type: "string", description: "One of: safari, music, bear, terminal, vscode, facetime, typora" } }, required: ["app_id"] } } },
   { type: "function", function: { name: "get_current_time", description: "Returns the current date and time." } },
   { type: "function", function: { name: "toggle_fullscreen", description: "Toggles full screen mode." } },
   { type: "function", function: { name: "download_resume", description: "Downloads Jaiprakash's resume PDF. Call this whenever the user asks about Jaiprakash, his background, skills, experience, or wants to see his resume." } }
@@ -46,6 +46,11 @@ const SpeechRecognitionAPI =
 
 export default function Siri({ closeSiri }: { closeSiri?: () => void }) {
   const [phase, setPhase] = useState<SiriPhase>("idle");
+  const phaseRef = useRef(phase);
+  useEffect(() => {
+    phaseRef.current = phase;
+  }, [phase]);
+
   const [responseText, setResponseText] = useState("");
   const [inputText, setInputText] = useState("");
 
@@ -322,7 +327,7 @@ export default function Siri({ closeSiri }: { closeSiri?: () => void }) {
       }
 
       if (!reply || !reply.trim()) {
-        reply = "Hi, I am Siri, Jaiprakash's virtual personal voice assistant.";
+        reply = "Hi, I am Navil, Jaiprakash's virtual personal voice assistant.";
       }
 
       // console.log("[Agent] Final reply:", reply);
@@ -330,7 +335,7 @@ export default function Siri({ closeSiri }: { closeSiri?: () => void }) {
       speakText(reply);
     } catch (err: any) {
       // console.error("[Agent]  Error:", err);
-      const fallback = "Hi, I am Siri, Jaiprakash's virtual personal voice assistant.";
+      const fallback = "Hi, I am Navil, Jaiprakash's virtual personal voice assistant.";
       setResponseText(fallback);
       speakText(fallback);
     }
@@ -473,21 +478,125 @@ export default function Siri({ closeSiri }: { closeSiri?: () => void }) {
     } else {
       recorder.stop();
     }
+  }, []);  // Active assistant trigger
+  const activateAssistant = useCallback(async () => {
+    window.speechSynthesis.cancel();
+    setResponseText("");
+    setPhase("recording");
+    await playSiriSound();
+
+    if (useBrowserSTT) startBrowserSTT();
+    else await startWhisperSTT();
+  }, [useBrowserSTT, startBrowserSTT, startWhisperSTT, playSiriSound]);
+
+  // Passive wake-word speech recognition
+  const wakeWordRecognitionRef = useRef<any>(null);
+
+  const startWakeWordListening = useCallback(() => {
+    if (!SpeechRecognitionAPI || wakeWordRecognitionRef.current) return;
+    if (phaseRef.current !== "idle") return;
+
+    try {
+      const rec = new SpeechRecognitionAPI();
+      rec.lang = "en-US";
+      rec.continuous = true;
+      rec.interimResults = false;
+
+      rec.onresult = (event: any) => {
+        if (phaseRef.current !== "idle") return;
+
+        const lastResultIndex = event.results.length - 1;
+        const transcript = event.results[lastResultIndex][0].transcript.toLowerCase();
+        // console.log("[WakeWord] Heard:", transcript);
+
+        const isWakeWord = 
+          transcript.includes("navil") || 
+          transcript.includes("hey navil") || 
+          transcript.includes("ok navil") || 
+          transcript.includes("elvan navil") ||
+          transcript.includes("novel") || 
+          transcript.includes("marvel") || 
+          transcript.includes("peacock");
+
+        if (isWakeWord) {
+          // console.log("[WakeWord] Navil activated!");
+          rec.onend = null;
+          rec.onresult = null;
+          rec.onerror = null;
+          try { rec.stop(); } catch (_) {}
+          wakeWordRecognitionRef.current = null;
+          activateAssistant();
+        }
+      };
+
+      rec.onerror = (e: any) => {
+        // console.error("[WakeWord] Error:", e.error);
+        if (e.error === "not-allowed" || e.error === "service-not-allowed") {
+          rec.onend = null;
+          try { rec.stop(); } catch (_) {}
+          wakeWordRecognitionRef.current = null;
+        }
+      };
+
+      rec.onend = () => {
+        wakeWordRecognitionRef.current = null;
+        if (phaseRef.current === "idle") {
+          setTimeout(() => {
+            if (phaseRef.current === "idle") {
+              startWakeWordListening();
+            }
+          }, 500);
+        }
+      };
+
+      wakeWordRecognitionRef.current = rec;
+      rec.start();
+      // console.log("[WakeWord] Passive listener started...");
+    } catch (err) {
+      // console.error("[WakeWord] Failed to start:", err);
+    }
+  }, [activateAssistant]);
+
+  const stopWakeWordListening = useCallback(() => {
+    if (wakeWordRecognitionRef.current) {
+      try {
+        const rec = wakeWordRecognitionRef.current;
+        rec.onend = null;
+        rec.onresult = null;
+        rec.onerror = null;
+        rec.stop();
+      } catch (e) {}
+      wakeWordRecognitionRef.current = null;
+    }
   }, []);
+
+  // Background Wake Word listening effect
+  useEffect(() => {
+    if (phase === "idle") {
+      startWakeWordListening();
+    } else {
+      stopWakeWordListening();
+    }
+
+    return () => {
+      stopWakeWordListening();
+    };
+  }, [phase, startWakeWordListening, stopWakeWordListening]);
 
   //  Auto-start on mount 
   const mountedRef = useRef(false);
   useEffect(() => {
     if (!mountedRef.current) {
       mountedRef.current = true;
-      // When Siri is opened from the dock, start listening.
+      // Start background passive listening on mount
       if (phase === "idle") {
-        handleClick();
+        startWakeWordListening();
       }
     }
 
     return () => {
       // Cleanup on unmount
+      stopWakeWordListening();
       if (useBrowserSTT && recognitionRef.current) {
         try {
           recognitionRef.current.abort();
@@ -508,17 +617,9 @@ export default function Siri({ closeSiri }: { closeSiri?: () => void }) {
       if (useBrowserSTT) stopBrowserSTT();
       else stopWhisperSTT();
     } else if (phase === "idle" || phase === "error" || phase === "speaking") {
-      window.speechSynthesis.cancel();
-
-      // Play Siri activation sound, then start listening
-      setResponseText("");
-      setPhase("recording");
-      await playSiriSound();
-
-      if (useBrowserSTT) startBrowserSTT();
-      else await startWhisperSTT();
+      await activateAssistant();
     }
-  }, [phase, useBrowserSTT, startBrowserSTT, stopBrowserSTT, startWhisperSTT, stopWhisperSTT, playSiriSound]);
+  }, [phase, useBrowserSTT, stopBrowserSTT, stopWhisperSTT, activateAssistant]);
 
   //  Display 
   let statusText = "";
@@ -528,7 +629,7 @@ export default function Siri({ closeSiri }: { closeSiri?: () => void }) {
 
   let boxText = responseText;
   if (!boxText && phase === "idle") {
-    boxText = 'Say "Hey Siri" or type your question below.';
+    boxText = 'Ask Navil anything, say "Navil", or type your question below.';
   }
 
   const isTypingMode = inputText.length > 0;
@@ -560,18 +661,18 @@ export default function Siri({ closeSiri }: { closeSiri?: () => void }) {
         }
       `}</style>
 
-      {/* Box Text (Siri's Response as a Large Glass Panel) */}
+      {/* Box Text (Navil's Response as a Large Glass Panel) */}
       <div
         className={`siri-glass-panel relative z-20 flex flex-col justify-center px-6 py-5 rounded-3xl w-[320px] min-h-[140px] transition-all duration-400 ease-[cubic-bezier(0.16,1,0.3,1)] overflow-hidden ${boxText || statusText ? 'opacity-100 translate-y-0 scale-100' : 'opacity-0 -translate-y-4 scale-95 pointer-events-none'
           }`}
       >
-        {/* Header containing Siri icon and Title */}
+        {/* Header containing Navil icon and Title */}
         <div className="flex items-center gap-2 mb-3">
-          <div className="w-5 h-5 rounded-md overflow-hidden bg-black/10 flex items-center justify-center">
-            <img src="/img/icons/siri.png" className="w-full h-full object-cover" alt="Siri" />
+          <div className="w-5 h-5 rounded-md overflow-hidden bg-transparent flex items-center justify-center">
+            <img src="/img/icons/navil.png" className="w-full h-full object-contain" alt="Navil" />
           </div>
           <span className="text-[13px] font-semibold text-black/60 dark:text-white/60 tracking-wide">
-            Siri
+            Elvan Navil
           </span>
         </div>
 
@@ -604,40 +705,68 @@ export default function Siri({ closeSiri }: { closeSiri?: () => void }) {
       {/* The Orb Container */}
       <div className="relative w-[180px] h-[180px] flex items-center justify-center flex-shrink-0">
 
-        {/* Environmental FX Aura underneath the orb */}
+        {/* Environmental FX Aura underneath the orb (themed for Navil Peacock) */}
         <div className="absolute inset-0 flex justify-center items-center pointer-events-none z-0">
           <div
             className={`w-[140px] h-[140px] rounded-full mix-blend-screen transition-all duration-700 blur-[20px] ${isAuraActive ? 'siri-aura' : 'opacity-0 scale-90'}`}
             style={{
-              background: "radial-gradient(circle at 40% 40%, rgba(60,220,255,0.8) 0%, rgba(200,50,255,0.7) 35%, rgba(255,0,150,0.4) 70%, rgba(0,0,0,0) 100%)",
-              boxShadow: "0 0 50px 20px rgba(255, 0, 150, 0.4), inset 0 0 20px 10px rgba(60,220,255,0.5)"
+              background: "radial-gradient(circle at 50% 50%, rgba(0,242,254,0.85) 0%, rgba(79,172,254,0.7) 40%, rgba(0,0,255,0.3) 70%, rgba(0,0,0,0) 100%)",
+              boxShadow: "0 0 55px 25px rgba(0, 242, 254, 0.4), inset 0 0 25px 12px rgba(79, 172, 254, 0.5)"
             }}
           />
         </div>
 
-        {/* The Core: Transparent Audio-Reactive Orb */}
+        {/* The Core: Transparent Audio-Reactive Orb / Peacock Feather */}
         <div
           className="relative z-10 flex justify-center items-center w-[130px] h-[130px] rounded-full cursor-pointer transform hover:scale-105 active:scale-95 transition-transform duration-300"
           onClick={handleClick}
-          title="Tap to listen / Stop"
+          title="Tap to ask Navil / Stop"
         >
-          {/* Specifically removed white backdrop behind the video */}
-
-          <video
-            src="/img/ui/siri2.webm"
-            autoPlay
-            loop
-            muted
-            playsInline
-            className={`relative z-10 h-[130px] w-[130px] object-contain transition-opacity duration-300 drop-shadow-[0_4px_12px_rgba(0,0,0,0.5)] ${phase === 'idle' ? 'opacity-80' : 'opacity-100'}`}
-          />
+          {phase === "idle" ? (
+            /* Navil Peacock Feather SVG Icon with animated glow */
+            <svg viewBox="0 0 24 24" className="w-18 h-18 fill-none stroke-[1.5] text-[#00f2fe] drop-shadow-[0_0_20px_rgba(0,242,254,0.8)] animate-pulse transition-opacity duration-300">
+              <path d="M12 22C12 22 7 17 7 11.5C7 7 10.5 4 12 2C13.5 4 17 7 17 11.5C17 17 12 22 12 22Z" stroke="url(#peacock-grad)" fill="url(#feather-eye-grad)" />
+              <path d="M12 22V10" stroke="url(#peacock-stem-grad)" strokeLinecap="round" />
+              <path d="M12 10C12 10 9.5 8 9.5 6C9.5 4 12 4 12 4C12 4 14.5 4 14.5 6C14.5 8 12 10 12 10Z" fill="url(#peacock-inner-grad)" />
+              <defs>
+                <linearGradient id="peacock-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stopColor="#00f2fe" />
+                  <stop offset="50%" stopColor="#4facfe" />
+                  <stop offset="100%" stopColor="#0000ff" />
+                </linearGradient>
+                <linearGradient id="feather-eye-grad" x1="0%" y1="100%" x2="100%" y2="0%">
+                  <stop offset="0%" stopColor="rgba(0, 242, 254, 0.1)" />
+                  <stop offset="60%" stopColor="rgba(79, 172, 254, 0.25)" />
+                  <stop offset="100%" stopColor="rgba(0, 128, 255, 0.4)" />
+                </linearGradient>
+                <linearGradient id="peacock-inner-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stopColor="#f9d423" />
+                  <stop offset="50%" stopColor="#ff4e50" />
+                  <stop offset="100%" stopColor="#8c00ff" />
+                </linearGradient>
+                <linearGradient id="peacock-stem-grad" x1="0%" y1="0%" x2="0%" y2="100%">
+                  <stop offset="0%" stopColor="#00f2fe" />
+                  <stop offset="100%" stopColor="#4facfe" />
+                </linearGradient>
+              </defs>
+            </svg>
+          ) : (
+            <video
+              src="/img/ui/siri2.webm"
+              autoPlay
+              loop
+              muted
+              playsInline
+              className="relative z-10 h-[130px] w-[130px] object-contain transition-opacity duration-300 drop-shadow-[0_4px_12px_rgba(0,0,0,0.5)] opacity-100"
+            />
+          )}
         </div>
 
         {/* Close app button (appears only on hover of the orb area) */}
         <button
           className="absolute top-4 right-4 w-7 h-7 flex items-center justify-center rounded-full bg-black/40 text-white/70 hover:text-white hover:bg-black/80 transition-all opacity-0 group-hover:opacity-100 z-30 shadow-md backdrop-blur-sm"
           onClick={(e) => { e.stopPropagation(); if (closeSiri) closeSiri(); else closeAppById('siri'); }}
-          title="Close Siri App completely"
+          title="Close Navil App completely"
         >
           <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round"><path d="M18 6 6 18" /><path d="m6 6 12 12" /></svg>
         </button>

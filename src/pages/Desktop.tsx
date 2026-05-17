@@ -36,6 +36,7 @@ export default function Desktop(props: MacActions) {
     spotlight: false
   } as DesktopState);
 
+  const desktopRef = React.useRef<HTMLDivElement>(null);
   const [spotlightBtnRef, setSpotlightBtnRef] =
     useState<React.RefObject<HTMLDivElement> | null>(null);
 
@@ -74,6 +75,35 @@ export default function Desktop(props: MacActions) {
 
   useEffect(() => {
     getAppsData();
+
+    // Reset container scrolling instantly (stops internally shifted layouts)
+    const preventContainerScroll = (e: Event) => {
+      const target = e.target as HTMLElement;
+      if (target && (target.scrollTop !== 0 || target.scrollLeft !== 0)) {
+        target.scrollTop = 0;
+        target.scrollLeft = 0;
+      }
+    };
+
+    const container = desktopRef.current;
+    if (container) {
+      container.addEventListener("scroll", preventContainerScroll, { passive: true });
+    }
+
+    // Reset window scrolling (outer browser page layout security layer)
+    const preventWindowScroll = () => {
+      if (window.scrollY !== 0 || window.scrollX !== 0) {
+        window.scrollTo(0, 0);
+      }
+    };
+    window.addEventListener("scroll", preventWindowScroll, { passive: true });
+
+    return () => {
+      if (container) {
+        container.removeEventListener("scroll", preventContainerScroll);
+      }
+      window.removeEventListener("scroll", preventWindowScroll);
+    };
   }, []);
 
   const toggleLaunchpad = (target: boolean): void => {
@@ -117,7 +147,7 @@ export default function Desktop(props: MacActions) {
     setState({
       ...state,
       maxApps: maxApps,
-      hideDockAndTopbar: target
+      hideDockAndTopbar: false
     });
   };
 
@@ -250,13 +280,15 @@ export default function Desktop(props: MacActions) {
   };
 
   return (
-    <div
-      className="size-full overflow-hidden bg-center bg-cover"
-      style={{
-        backgroundImage: `url(${dark ? wallpapers.night : wallpapers.day})`,
-        filter: `brightness( ${(brightness as number) * 0.7 + 50}% )`
-      }}
-    >
+    <div ref={desktopRef} className="size-full overflow-hidden relative">
+      {/* Background Wallpaper with brightness filter strictly isolated */}
+      <div
+        className="absolute inset-0 bg-center bg-cover -z-10"
+        style={{
+          backgroundImage: `url(${dark ? wallpapers.night : wallpapers.day})`,
+          filter: `brightness( ${(brightness as number) * 0.7 + 50}% )`
+        }}
+      />
       {/* Top Menu Bar */}
       <TopBar
         title={state.currentTitle}
