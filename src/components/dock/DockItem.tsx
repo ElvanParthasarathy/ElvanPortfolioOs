@@ -1,68 +1,5 @@
 import React from "react";
-import useRaf from "@rooks/use-raf";
-import {
-  motion,
-  useMotionValue,
-  useSpring,
-  useTransform,
-  type MotionValue
-} from "framer-motion";
-
-// Hover effect is adopted from https://github.com/PuruVJ/macos-web/blob/main/src/components/dock/DockItem.tsx
-
-const useDockHoverAnimation = (
-  mouseX: MotionValue,
-  ref: React.RefObject<HTMLImageElement>,
-  dockSize: number,
-  dockMag: number
-) => {
-  const distanceLimit = dockSize * 6;
-  const distanceInput = [
-    -distanceLimit,
-    -distanceLimit / (dockMag * 0.65),
-    -distanceLimit / (dockMag * 0.85),
-    0,
-    distanceLimit / (dockMag * 0.85),
-    distanceLimit / (dockMag * 0.65),
-    distanceLimit
-  ];
-  const widthOutput = [
-    dockSize,
-    dockSize * (dockMag * 0.55),
-    dockSize * (dockMag * 0.75),
-    dockSize * dockMag,
-    dockSize * (dockMag * 0.75),
-    dockSize * (dockMag * 0.55),
-    dockSize
-  ];
-  const beyondTheDistanceLimit = distanceLimit + 1;
-
-  const distance = useMotionValue(beyondTheDistanceLimit);
-  const widthPX = useSpring(useTransform(distance, distanceInput, widthOutput), {
-    stiffness: 1700,
-    damping: 90
-  });
-
-  const width = useTransform(widthPX, (width) => `${width / 16}rem`);
-
-  useRaf(() => {
-    const el = ref.current;
-    const mouseXVal = mouseX.get();
-    if (el && mouseXVal !== null) {
-      const rect = el.getBoundingClientRect();
-      const imgCenterX = rect.left + rect.width / 2;
-      // difference between the x coordinate value of the mouse pointer
-      // and the img center x coordinate value
-      const distanceDelta = mouseXVal - imgCenterX;
-      distance.set(distanceDelta);
-      return;
-    }
-
-    distance.set(beyondTheDistanceLimit);
-  }, true);
-
-  return { width, widthPX };
-};
+import { motion, type MotionValue } from "framer-motion";
 
 interface DockItemProps {
   id: string;
@@ -81,55 +18,69 @@ export default function DockItem({
   id,
   title,
   img,
-  mouseX,
-  desktop,
   openApp,
   isOpen,
-  link,
-  dockSize,
-  dockMag
+  link
 }: DockItemProps) {
-  const imgRef = useRef<HTMLImageElement>(null);
-  const { width } = useDockHoverAnimation(mouseX, imgRef, dockSize, dockMag);
-  const { winWidth } = useWindowSize();
+  const isFullBleed = ["bear", "typora", "facetime", "terminal", "github"].includes(id);
+  const imgClass = `w-full h-full object-contain transition-all duration-200 ${
+    isFullBleed ? "scale-[0.84]" : "scale-100"
+  }`;
 
   return (
     <li
       id={`dock-${id}`}
-      onClick={desktop || id === "launchpad" ? () => openApp(id) : () => {}}
-      className="relative flex flex-col justify-end mb-1"
+      onClick={() => {
+        console.log("DockItem element clicked! ID:", id);
+        openApp(id);
+      }}
+      className="relative flex flex-col items-center justify-center h-full w-[44px] cursor-pointer group select-none pointer-events-auto z-10"
     >
-      <p
-        className="tooltip absolute inset-x-0 mx-auto w-max rounded-md bg-c-300/80"
-        p="x-3 y-1"
-        text="sm c-black"
+      {/* Premium glassmorphic tooltip */}
+      <span
+        className="tooltip absolute -top-10 left-1/2 -translate-x-1/2 bg-slate-900/90 dark:bg-slate-800/95 text-white text-xs font-medium px-2.5 py-1.5 rounded-lg shadow-[0_4px_12px_rgba(0,0,0,0.15)] pointer-events-none transition-all duration-200 whitespace-nowrap z-[60] hidden group-hover:block"
       >
         {title}
-      </p>
+      </span>
+
+      {/* Render the icon directly on the taskbar with smooth hover effects, no nested background container! */}
       {link ? (
-        <a href={link} target="_blank" rel="noreferrer">
+        <a
+          href={link}
+          target="_blank"
+          rel="noreferrer"
+          className="w-9 h-9 flex items-center justify-center outline-none transition-all duration-200 hover:-translate-y-1 hover:scale-110 active:scale-90"
+          onClick={(e) => {
+            e.stopPropagation();
+          }}
+        >
           <motion.img
-            ref={imgRef}
             src={img}
             alt={title}
-            title={title}
             draggable={false}
-            style={winWidth < 640 ? {} : { width, willChange: "width" }}
+            className={imgClass}
           />
         </a>
       ) : (
-        <motion.img
-          ref={imgRef}
-          src={img}
-          alt={title}
-          title={title}
-          draggable={false}
-          style={winWidth < 640 ? {} : { width, willChange: "width" }}
-        />
+        <div className="w-9 h-9 flex items-center justify-center transition-all duration-200 hover:-translate-y-1 hover:scale-110 active:scale-90">
+          <motion.img
+            src={img}
+            alt={title}
+            draggable={false}
+            className={imgClass}
+          />
+        </div>
       )}
+
+      {/* Active Dot Indicator */}
       <div
-        className={`size-1 mx-auto rounded-full bg-c-800 ${isOpen ? "" : "invisible"}`}
+        className={`w-1.2 h-1.2 absolute bottom-1 rounded-full bg-slate-800 dark:bg-white transition-all duration-350 ease-out ${
+          isOpen ? "opacity-100 scale-100" : "opacity-0 scale-0"
+        }`}
       />
     </li>
   );
 }
+
+
+

@@ -78,12 +78,14 @@ export default function Desktop(props: MacActions) {
 
   const toggleLaunchpad = (target: boolean): void => {
     const r = document.querySelector(`#launchpad`) as HTMLElement;
-    if (target) {
-      r.style.transform = "scale(1)";
-      r.style.transition = "ease-in 0.2s";
-    } else {
-      r.style.transform = "scale(1.1)";
-      r.style.transition = "ease-out 0.2s";
+    if (r) {
+      if (target) {
+        r.style.transform = "scale(1)";
+        r.style.transition = "ease-in 0.2s";
+      } else {
+        r.style.transform = "scale(1.1)";
+        r.style.transition = "ease-out 0.2s";
+      }
     }
 
     setState({ ...state, showLaunchpad: target });
@@ -109,7 +111,7 @@ export default function Desktop(props: MacActions) {
   };
 
   const setAppMax = (id: string, target?: boolean): void => {
-    const maxApps = state.maxApps;
+    const maxApps = { ...state.maxApps };
     if (target === undefined) target = !maxApps[id];
     maxApps[id] = target;
     setState({
@@ -120,7 +122,7 @@ export default function Desktop(props: MacActions) {
   };
 
   const setAppMin = (id: string, target?: boolean): void => {
-    const minApps = state.minApps;
+    const minApps = { ...state.minApps };
     if (target === undefined) target = !minApps[id];
     minApps[id] = target;
     setState({
@@ -152,7 +154,7 @@ export default function Desktop(props: MacActions) {
 
   const closeApp = (id: string): void => {
     setAppMax(id, false);
-    const showApps = state.showApps;
+    const showApps = { ...state.showApps };
     showApps[id] = false;
     setState({
       ...state,
@@ -162,12 +164,13 @@ export default function Desktop(props: MacActions) {
   };
 
   const openApp = (id: string): void => {
+    console.log("Desktop openApp triggered for ID:", id);
     // add it to the shown app list
-    const showApps = state.showApps;
+    const showApps = { ...state.showApps };
     showApps[id] = true;
 
     // move to the top (use a maximum z-index)
-    const appsZ = state.appsZ;
+    const appsZ = { ...state.appsZ };
     const maxZ = state.maxZ + 1;
     appsZ[id] = maxZ;
 
@@ -187,7 +190,7 @@ export default function Desktop(props: MacActions) {
       currentTitle: currentApp.title
     });
 
-    const minApps = state.minApps;
+    const minApps = { ...state.minApps };
     // if the app has already been shown but minimized
     if (minApps[id]) {
       // move to window's last position
@@ -282,7 +285,7 @@ export default function Desktop(props: MacActions) {
       )}
 
       {/* Launchpad */}
-      <Launchpad show={state.showLaunchpad} toggleLaunchpad={toggleLaunchpad} />
+      <Launchpad show={state.showLaunchpad} toggleLaunchpad={toggleLaunchpad} openApp={openApp} />
 
       {/* Dock */}
       <Dock
