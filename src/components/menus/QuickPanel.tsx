@@ -23,10 +23,13 @@ import {
   BsBatteryHalf,
   BsMicFill,
   BsCameraVideoFill,
-  BsChatSquareText
+  BsChatSquareText,
+  BsPlayFill,
+  BsPauseFill
 } from "react-icons/bs";
 import { FiEdit2, FiSettings, FiPower, FiChevronDown, FiMinus, FiLock } from "react-icons/fi";
 import { TbCastOff } from "react-icons/tb";
+import { music } from "~/configs";
 import styles from "./QuickPanel.module.scss";
 
 interface SliderProps {
@@ -274,6 +277,22 @@ export default function QuickPanel({
           Icon={MdOutlineScreenShare} 
           title="Quick Share" 
         />
+      </div>
+
+      {/* Music Player */}
+      <div className={styles.musicPlayer}>
+        <img className={styles.musicCover} src={music.cover} alt="cover art" />
+        <div className={styles.musicInfo}>
+          <div className={styles.musicTitle}>{music.title}</div>
+          <div className={styles.musicArtist}>{music.artist}</div>
+        </div>
+        <div className={styles.musicControls}>
+          {playing ? (
+            <BsPauseFill className={styles.musicBtn} onClick={() => toggleAudio(false)} />
+          ) : (
+            <BsPlayFill className={styles.musicBtn} onClick={() => toggleAudio(true)} />
+          )}
+        </div>
       </div>
 
       {/* Bottom circular toggles */}

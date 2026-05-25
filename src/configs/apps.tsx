@@ -105,8 +105,7 @@ const apps: AppsData[] = [
     show: false,
     max: true,
     img: "img/icons/neram.png",
-    bgClassName: "bg-[#F5F5F7]",
-    forceLightMode: true,
+    bgClassName: "bg-[#F5F5F7] dark:bg-[#121212]",
     content: <Neram />,
   },
   {

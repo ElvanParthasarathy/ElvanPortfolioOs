@@ -257,6 +257,85 @@
   overflow: hidden;
 }
 
+/* Music Player */
+.musicPlayer {
+  display: flex;
+  align-items: center;
+  padding: 0.75rem;
+  margin-top: 1rem;
+  border-radius: 16px;
+  background-color: #eff3f8;
+  gap: 0.75rem;
+
+  :global(.dark) & {
+    background-color: #3b444b;
+  }
+}
+
+.musicCover {
+  width: 48px;
+  height: 48px;
+  border-radius: 8px;
+  object-fit: cover;
+}
+
+.musicInfo {
+  display: flex;
+  flex-direction: column;
+  flex-grow: 1;
+  min-width: 0;
+  justify-content: center;
+}
+
+.musicTitle {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: #1a1a1a;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+
+  :global(.dark) & {
+    color: white;
+  }
+}
+
+.musicArtist {
+  font-size: 0.75rem;
+  color: #666;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+
+  :global(.dark) & {
+    color: #aeb5bc;
+  }
+}
+
+.musicControls {
+  display: flex;
+  align-items: center;
+}
+
+.musicBtn {
+  font-size: 1.75rem;
+  color: #1a1a1a;
+  cursor: pointer;
+  transition: all 0.15s ease;
+
+  :global(.dark) & {
+    color: white;
+  }
+
+  &:hover {
+    opacity: 0.8;
+  }
+
+  &:active {
+    transform: scale(0.9);
+  }
+}
+
 /* Bottom Row */
 .bottomRow {
   display: flex;

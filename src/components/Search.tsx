@@ -255,18 +255,17 @@ export default function Search({
       ref={spotlightRef}
     >
       <div
-        className="w-full h-12 sm:h-14 rounded-lg bg-transparent"
+        className="w-full h-12 sm:h-14 rounded-[28px] bg-transparent"
         grid="~ cols-8 sm:cols-11"
       >
         <div className="col-start-1 col-span-1 flex-center">
-          <span className="i-bx:search ml-1 text-c-600 text-[28px]" />
+          <span className="i-bx:search ml-1 text-slate-500 dark:text-slate-400 text-[28px]" />
         </div>
         <input
           ref={inputRef}
           className={`col-start-2 col-span-7 ${
             curDetails ? "sm:col-span-9" : "sm:col-span-10"
-          } bg-transparent no-outline px-1`}
-          text="c-black xl sm:2xl"
+          } bg-transparent no-outline px-1 text-xl sm:text-2xl text-slate-800 dark:text-slate-100 placeholder:text-slate-500 dark:placeholder:text-slate-400`}
           placeholder="Search Search"
           value={searchText}
           onChange={handleInputChange}

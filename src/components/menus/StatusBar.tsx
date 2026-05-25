@@ -13,7 +13,7 @@ import Battery from "./Battery";
 import WifiMenu from "./WifiMenu";
 import QuickPanel from "./QuickPanel";
 import EditMenu from "./EditMenu";
-import ControlCenterMenu from "./ControlCenterMenu";
+
 import styles from "./StatusBar.module.scss";
 
 interface StatusBarItemProps {
@@ -281,17 +281,7 @@ const StatusBar = (props: StatusBarProps) => {
         )}
       </div>
 
-      {/* Center Icon */}
-      <div className="absolute left-1/2 -translate-x-1/2 h-full flex items-center justify-center">
-        <StatusBarItem 
-          ref={controlCenterBtnRef}
-          forceHover={state.showControlCenter}
-          onClick={toggleControlCenter}
-          className="px-2"
-        >
-          <CCMIcon size={16} /> 
-        </StatusBarItem>
-      </div>
+
 
       {showEditMenu && (
         <EditMenu
@@ -304,16 +294,6 @@ const StatusBar = (props: StatusBarProps) => {
         />
       )}
 
-      {state.showControlCenter && (
-        <ControlCenterMenu
-          toggleControlCenter={toggleControlCenter}
-          toggleAudio={(target: boolean) => target ? controls.play() : controls.pause()}
-          setBrightness={setSiteBrightness}
-          setVolume={setAudioVolume}
-          playing={audioState.playing}
-          btnRef={controlCenterBtnRef}
-        />
-      )}
 
       <div className="hstack flex-row justify-end space-x-0.5">
         <StatusBarItem ref={spotlightBtnRef} onClick={props.toggleSearch} className="!px-2">
