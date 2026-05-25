@@ -22,7 +22,7 @@ import { AudioProvider } from "~/context/AudioContext";
 function MainOS() {
   const [isMobile, setIsMobile] = useState<boolean>(window.innerWidth <= 768);
   const [login, setLogin] = useState<boolean>(true);
-  const [booting, setBooting] = useState<boolean>(false);
+  const [booting, setBooting] = useState<boolean>(true);
   const [restart, setRestart] = useState<boolean>(false);
   const [sleep, setSleep] = useState<boolean>(false);
 

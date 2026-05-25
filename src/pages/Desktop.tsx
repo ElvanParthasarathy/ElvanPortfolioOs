@@ -325,7 +325,7 @@ export default function Desktop(props: MacActions) {
     : false;
 
   return (
-    <div ref={desktopRef} className="size-full overflow-hidden relative">
+    <div ref={desktopRef} className="size-full overflow-hidden relative animate-in fade-in duration-1000 ease-out">
       {/* Background Wallpaper with brightness filter strictly isolated */}
       <div
         className="absolute inset-0 bg-center bg-cover -z-10"

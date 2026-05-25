@@ -58,7 +58,7 @@ export default function Taskbar({
 
   return (
     <div
-      className={`dock fixed bottom-0 left-0 right-0 w-full h-[52px] flex items-center justify-center transition-all duration-300 ${
+      className={`dock fixed bottom-0 left-0 right-0 w-full h-[52px] flex items-center justify-center transition-all duration-300 animate-in slide-in-from-bottom-full duration-1000 ease-out ${
         hide ? "translate-y-full opacity-0 pointer-events-none z-0" : "translate-y-0 opacity-100 pointer-events-auto z-[9999]"
       } bg-slate-200/50 dark:bg-[#12131a]/70 border-t border-slate-300/30 dark:border-white/5 backdrop-blur-2xl shadow-[0_-4px_30px_rgba(0,0,0,0.06)] dark:shadow-[0_-4px_30px_rgba(0,0,0,0.25)]`}
     >
