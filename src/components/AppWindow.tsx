@@ -38,6 +38,7 @@ interface TrafficProps {
   id: string;
   max: boolean;
   aspectRatio?: number;
+  onCloseStart?: (id: string) => void;
   setMax: (id: string, target?: boolean) => void;
   setMin: (id: string) => void;
   close: (id: string) => void;
@@ -46,6 +47,8 @@ interface TrafficProps {
 interface WindowProps extends TrafficProps {
   title: string;
   min: boolean;
+  bgClassName?: string;
+  forceLightMode?: boolean;
   width?: number;
   height?: number;
   minWidth?: number;
@@ -64,22 +67,28 @@ interface WindowState {
   y: number;
 }
 
-const WindowsControls = ({ id, close, aspectRatio, max, setMax, setMin, setClosing }: TrafficProps & { setClosing: (b: boolean) => void }) => {
+const WindowsControls = ({ id, close, aspectRatio, max, setMax, setMin, setClosing, forceLightMode, onCloseStart }: TrafficProps & { setClosing: (b: boolean) => void, forceLightMode?: boolean, onCloseStart?: (id: string) => void }) => {
   const disableMax = aspectRatio !== undefined;
+  
+  const textColor = forceLightMode ? 'text-gray-700' : 'text-c-700';
+  const hoverEffect = forceLightMode 
+    ? 'hover:bg-black/10 active:bg-black/20' 
+    : 'hover:bg-black/10 active:bg-black/20 dark:hover:bg-white/10 dark:active:bg-white/20';
 
   const closeWindow = (e: React.MouseEvent | React.TouchEvent): void => {
     e.stopPropagation();
     setClosing(true);
+    if (onCloseStart) onCloseStart(id);
     setTimeout(() => close(id), 200);
   };
 
   return (
-    <div className="absolute right-0 top-0 h-6 flex flex-row items-stretch select-none z-30">
+    <div className="absolute right-0 top-0 h-full flex flex-row items-stretch select-none z-30">
 
 
       {/* Minimize Button */}
       <button
-        className="flex items-center justify-center w-9 h-full hover:bg-slate-300/35 active:bg-slate-350/50 dark:hover:bg-slate-700/50 dark:active:bg-slate-600/70 transition-colors text-c-700 outline-none"
+        className={`flex items-center justify-center w-11 h-full ${hoverEffect} transition-colors ${textColor} outline-none`}
         onClick={(e) => {
           e.stopPropagation();
           setMin(id);
@@ -97,10 +106,10 @@ const WindowsControls = ({ id, close, aspectRatio, max, setMax, setMin, setClosi
 
       {/* Maximize / Restore Button */}
       <button
-        className={`flex items-center justify-center w-9 h-full transition-colors text-c-700 outline-none ${
+        className={`flex items-center justify-center w-11 h-full transition-colors ${textColor} outline-none ${
           disableMax
             ? "opacity-40 cursor-not-allowed"
-            : "hover:bg-slate-300/35 active:bg-slate-350/50 dark:hover:bg-slate-700/50 dark:active:bg-slate-600/70"
+            : hoverEffect
         }`}
         onClick={(e) => {
           e.stopPropagation();
@@ -127,7 +136,7 @@ const WindowsControls = ({ id, close, aspectRatio, max, setMax, setMin, setClosi
 
       {/* Close Button */}
       <button
-        className="flex items-center justify-center w-11 h-full hover:bg-[#e81123] hover:text-white active:bg-[#f1707a] transition-colors text-c-700 outline-none rounded-tr-lg"
+        className={`flex items-center justify-center w-11 h-full hover:bg-[#e81123] hover:text-white active:bg-[#f1707a] transition-colors ${textColor} outline-none ${max ? '' : 'rounded-tr-lg'}`}
         onClick={closeWindow}
         onTouchEnd={closeWindow}
         title="Close"
@@ -141,15 +150,17 @@ const WindowsControls = ({ id, close, aspectRatio, max, setMax, setMin, setClosi
 };
 
 const Window = (props: WindowProps) => {
-  const dockSize = useStore((state) => state.dockSize);
+  const taskbarSize = useStore((state) => state.taskbarSize);
   const { winWidth, winHeight } = useWindowSize();
 
-  const maxAvailableHeight = winHeight - minMarginY - dockSize - 16;
+  const maxAvailableHeight = winHeight - minMarginY - taskbarSize - 16;
 
   const initWidth = Math.min(winWidth, props.width || 640);
   const initHeight = Math.min(maxAvailableHeight, props.height || 400);
 
   const [closing, setClosing] = useState(false);
+  const [isDragging, setIsDragging] = useState(false);
+  const [isResizing, setIsResizing] = useState(false);
 
   const [state, setState] = useState<WindowState>({
     width: initWidth,
@@ -157,25 +168,30 @@ const Window = (props: WindowProps) => {
     // "+ winWidth" because of the boundary for windows
     x: winWidth + (winWidth - initWidth) / 2 + (props.x || 0),
     // "- minMarginY" because of the boundary for windows
-    y: (winHeight - initHeight - dockSize - minMarginY) / 2 + (props.y || 0)
+    y: (winHeight - initHeight - taskbarSize - minMarginY) / 2 + (props.y || 0)
   });
 
   useEffect(() => {
-    const currentMaxHeight = winHeight - minMarginY - dockSize - 16;
+    const currentMaxHeight = winHeight - minMarginY - taskbarSize - 16;
     setState((prev) => ({
       ...prev,
       width: Math.min(winWidth, prev.width),
       height: Math.min(currentMaxHeight, prev.height)
     }));
-  }, [winWidth, winHeight, dockSize]);
+  }, [winWidth, winHeight, taskbarSize]);
 
-  const round = "rounded-lg";
+  const round = props.max ? "rounded-none" : "rounded-lg";
   const minimized = props.min
-    ? "opacity-0 invisible transition-opacity duration-300"
-    : "";
-  const border = "border border-slate-300/30 dark:border-white/5";
+    ? "opacity-0 pointer-events-none transition-all duration-200 ease-out"
+    : "opacity-100 transition-all duration-200 ease-out";
+  const border = props.max ? "" : "border border-slate-300/30 dark:border-white/5";
   const width = props.max ? winWidth : state.width;
-  const height = props.max ? winHeight - minMarginY - dockSize - 12 : state.height;
+  
+  // The taskbar is exactly 52px tall. 
+  // For Desktop, window-bound is top: minMarginY. 
+  // For AdminDashboard, it's top: 8 but the top bar is 25px (25+8=33, very close to 32).
+  // So winHeight - minMarginY - 52 perfectly hits the top of the taskbar.
+  const height = props.max ? winHeight - minMarginY - 52 : state.height;
   const disableMax = props.aspectRatio !== undefined;
 
   const children = React.cloneElement(props.children as React.ReactElement, {
@@ -205,14 +221,43 @@ const Window = (props: WindowProps) => {
           ? 0 // 0 inside boundary = minMarginY (32px) absolutely on screen
           : Math.min(
               // "- minMarginY" because of the boundary for windows
-              winHeight - minMarginY - (dockSize + 15 + minMarginY),
+              winHeight - minMarginY - (taskbarSize + 15 + minMarginY),
               Math.max(0, state.y)
             )
       }}
-      onDragStop={(e, d) => {
-        setState({ ...state, x: d.x, y: d.y });
+      onDragStart={() => setIsDragging(true)}
+      onDrag={(e, d) => {
+        // If maximized and dragged down, detach and restore
+        if (props.max && d.y > 5) {
+          props.setMax(props.id);
+          
+          // Center the restored window under the mouse cursor
+          const mouseEvent = e as MouseEvent;
+          const touchEvent = e as TouchEvent;
+          const clientX = mouseEvent.clientX || touchEvent.touches?.[0]?.clientX || 0;
+          
+          // winWidth is the offset because of the window-bound -100% left property
+          const newX = clientX + winWidth - (state.width / 2);
+          setState({ ...state, x: newX, y: 0 });
+        }
       }}
+      onDragStop={(e, d) => {
+        setIsDragging(false);
+        
+        // Only save position if the window is NOT maximized.
+        // Otherwise, clicking the restore button misregisters as a drag at (0,0) and overwrites the saved position!
+        if (!props.max) {
+          setState({ ...state, x: d.x, y: Math.max(0, d.y) });
+        }
+        
+        // Windows-style snap to top to maximize
+        if (d.y <= 0 && !disableMax && !props.max) {
+          props.setMax(props.id);
+        }
+      }}
+      onResizeStart={() => setIsResizing(true)}
       onResizeStop={(e, direction, ref, delta, position) => {
+        setIsResizing(false);
         setState({
           ...state,
           width: parseInt(ref.style.width),
@@ -223,18 +268,22 @@ const Window = (props: WindowProps) => {
       minWidth={props.minWidth ? props.minWidth : 200}
       minHeight={props.minHeight ? props.minHeight : 150}
       dragHandleClassName="window-bar"
-      disableDragging={props.max}
+      disableDragging={false}
       enableResizing={!props.max}
       lockAspectRatio={props.aspectRatio}
       lockAspectRatioExtraHeight={props.aspectRatio ? appBarHeight : undefined}
-      style={{ zIndex: props.z }}
+      style={{ 
+        zIndex: props.z,
+        transition: (!isDragging && !isResizing) ? "all 0.3s cubic-bezier(0.2, 0, 0, 1)" : "none",
+        willChange: "width, height, transform"
+      }}
       onMouseDown={() => props.focus(props.id)}
       className={minimized}
       id={`window-${props.id}`}
     >
-      <div className={`w-full h-full flex flex-col overflow-hidden ${round} ${border} shadow-lg shadow-black/30 bg-slate-100 dark:bg-[#1a1b26] ${closing ? 'mac-win-closing' : 'mac-win-opening'}`}>
+      <div className={`w-full h-full flex flex-col overflow-hidden ${round} ${border} shadow-lg shadow-black/30 ${props.bgClassName || 'bg-slate-100 dark:bg-[#1a1b26]'} ${closing ? 'mac-win-closing' : 'mac-win-opening'}`}>
         <div
-          className="window-bar relative h-6 text-center bg-c-200"
+          className="window-bar relative h-8 flex items-center px-3 bg-transparent select-none"
           onDoubleClick={() => !disableMax && props.setMax(props.id)}
         >
           <WindowsControls
@@ -245,10 +294,20 @@ const Window = (props: WindowProps) => {
             setMin={props.setMin}
             close={props.close}
             setClosing={setClosing}
+            forceLightMode={props.forceLightMode}
+            onCloseStart={props.onCloseStart}
           />
-          <span className="font-semibold text-c-700">{props.title}</span>
+          <span className={`font-medium text-sm select-none flex-1 overflow-hidden text-ellipsis whitespace-nowrap pr-24 ${props.forceLightMode ? 'text-gray-700' : 'text-c-700'}`}>{props.title}</span>
         </div>
-        <div className="innner-window w-full flex-1 overflow-y-hidden">{children}</div>
+        <div 
+          className="innner-window w-full flex-1 overflow-y-hidden"
+          style={{ 
+            willChange: "width, height",
+            pointerEvents: (isDragging || isResizing) ? "none" : "auto" 
+          }}
+        >
+          {children}
+        </div>
       </div>
     </Rnd>
   );

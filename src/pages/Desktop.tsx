@@ -7,6 +7,9 @@ interface DesktopState {
   showApps: {
     [key: string]: boolean;
   };
+  closingApps: {
+    [key: string]: boolean;
+  };
   appsZ: {
     [key: string]: number;
   };
@@ -17,27 +20,28 @@ interface DesktopState {
     [key: string]: boolean;
   };
   maxZ: number;
-  showLaunchpad: boolean;
+  showAppDrawer: boolean;
   currentTitle: string;
-  hideDockAndTopbar: boolean;
+  hideTaskbarAndTopbar: boolean;
   spotlight: boolean;
 }
 
 export default function Desktop(props: MacActions) {
   const [state, setState] = useState({
     showApps: {},
+    closingApps: {},
     appsZ: {},
     maxApps: {},
     minApps: {},
     maxZ: 2,
-    showLaunchpad: false,
+    showAppDrawer: false,
     currentTitle: "Finder",
-    hideDockAndTopbar: false,
+    hideTaskbarAndTopbar: false,
     spotlight: false
   } as DesktopState);
 
   const desktopRef = React.useRef<HTMLDivElement>(null);
-  const [spotlightBtnRef, setSpotlightBtnRef] =
+  const [spotlightBtnRef, setSearchBtnRef] =
     useState<React.RefObject<HTMLDivElement> | null>(null);
 
   const { dark, brightness } = useStore((state) => ({
@@ -106,11 +110,11 @@ export default function Desktop(props: MacActions) {
     };
   }, []);
 
-  const toggleLaunchpad = (target: boolean): void => {
-    setState((prev) => ({ ...prev, showLaunchpad: target }));
+  const toggleAppDrawer = (target: boolean): void => {
+    setState((prev) => ({ ...prev, showAppDrawer: target }));
   };
 
-  const toggleSpotlight = (): void => {
+  const toggleSearch = (): void => {
     setState((prev) => ({ ...prev, spotlight: !prev.spotlight }));
   };
 
@@ -137,7 +141,7 @@ export default function Desktop(props: MacActions) {
       return {
         ...prev,
         maxApps: maxApps,
-        hideDockAndTopbar: false
+        hideTaskbarAndTopbar: false
       };
     });
   };
@@ -157,19 +161,33 @@ export default function Desktop(props: MacActions) {
   const minimizeApp = (id: string): void => {
     setWindowPosition(id);
 
-    // get the corrosponding dock icon's position
-    let r = document.querySelector(`#dock-${id}`) as HTMLElement;
-    const dockAppRect = r.getBoundingClientRect();
+    // get the corresponding taskbar icon's position
+    let icon = document.querySelector(`#dock-${id}`) as HTMLElement;
+    const dockAppRect = icon ? icon.getBoundingClientRect() : { x: window.innerWidth / 2, y: window.innerHeight - 50, width: 40, height: 40 };
 
-    r = document.querySelector(`#window-${id}`) as HTMLElement;
-    // const appRect = r.getBoundingClientRect();
-    const posY = window.innerHeight - r.offsetHeight / 2 - minMarginY;
-    // "+ window.innerWidth" because of the boundary for windows
-    const posX = window.innerWidth + dockAppRect.x - r.offsetWidth / 2 + 25;
+    const r = document.querySelector(`#window-${id}`) as HTMLElement;
+    const winRect = r.getBoundingClientRect();
 
-    // translate the window to that position
-    r.style.transform = `translate(${posX}px, ${posY}px) scale(0.2)`;
-    r.style.transition = "ease-out 0.3s";
+    const iconCenterX = dockAppRect.x + dockAppRect.width / 2;
+    
+    const winCenterX = winRect.x + winRect.width / 2;
+    const winCenterY = winRect.y + winRect.height / 2;
+    
+    const deltaX = iconCenterX - winCenterX;
+    
+    // We want the visual bottom edge of the scaled window to exactly touch the taskbar,
+    // applying the same mathematically perfect 52px gap fix we used for maximized windows.
+    // The scaled window height will be winRect.height * 0.4.
+    const targetBottomEdge = window.innerHeight - 52;
+    const targetCenterY = targetBottomEdge - (winRect.height * 0.4) / 2;
+    const deltaY = targetCenterY - winCenterY;
+    
+    const currentTransformX = parseFloat(r.style.getPropertyValue("--window-transform-x") || "0");
+    const currentTransformY = parseFloat(r.style.getPropertyValue("--window-transform-y") || "0");
+
+    // Windows 11 style minimize: move exactly towards the taskbar icon, but stop near it and scale to 40%
+    r.style.transform = `translate(${currentTransformX + deltaX}px, ${currentTransformY + deltaY}px) scale(0.4)`;
+    r.style.transition = "all 0.3s cubic-bezier(0.3, 0, 0.8, 0.15)";
 
     // add it to the minimized app list
     setAppMin(id, true);
@@ -182,13 +200,22 @@ export default function Desktop(props: MacActions) {
       showApps[id] = false;
       const maxApps = { ...prev.maxApps };
       maxApps[id] = defaultMax;
+      const closingApps = { ...prev.closingApps };
+      closingApps[id] = false;
       return {
         ...prev,
         showApps,
         maxApps,
-        hideDockAndTopbar: false
+        closingApps
       };
     });
+  };
+
+  const handleCloseStart = (id: string): void => {
+    setState((prev) => ({
+      ...prev,
+      closingApps: { ...prev.closingApps, [id]: true }
+    }));
   };
 
   const openApp = (id: string): void => {
@@ -214,7 +241,7 @@ export default function Desktop(props: MacActions) {
           r.style.transform = `translate(${r.style.getPropertyValue(
             "--window-transform-x"
           )}, ${r.style.getPropertyValue("--window-transform-y")}) scale(1)`;
-          r.style.transition = "ease-in 0.3s";
+          r.style.transition = "all 0.3s cubic-bezier(0.1, 0.9, 0.2, 1)";
         }
         minApps[id] = false;
       }
@@ -252,6 +279,8 @@ export default function Desktop(props: MacActions) {
           minWidth: app.minWidth,
           minHeight: app.minHeight,
           aspectRatio: app.aspectRatio,
+          bgClassName: app.bgClassName,
+          forceLightMode: app.forceLightMode,
           x: app.x,
           y: app.y,
           z: state.appsZ[app.id],
@@ -264,7 +293,11 @@ export default function Desktop(props: MacActions) {
         };
 
         return (
-          <AppWindow key={`desktop-app-${app.id}`} {...props}>
+          <AppWindow 
+            key={`desktop-app-${app.id}`} 
+            {...props}
+            onCloseStart={handleCloseStart}
+          >
             {app.content}
           </AppWindow>
         );
@@ -273,6 +306,23 @@ export default function Desktop(props: MacActions) {
       }
     });
   };
+
+  const activeAppId = Object.keys(state.showApps).reduce((activeId, id) => {
+    if (state.showApps[id] && !state.minApps[id] && !state.closingApps[id]) {
+      if (!activeId || state.appsZ[id] > state.appsZ[activeId]) {
+        return id;
+      }
+    }
+    return activeId;
+  }, "");
+
+  const activeAppTitle = activeAppId 
+    ? apps.find((app) => app.id === activeAppId)?.title || ""
+    : "";
+    
+  const activeAppForceLightMode = activeAppId 
+    ? apps.find((app) => app.id === activeAppId)?.forceLightMode || false
+    : false;
 
   return (
     <div ref={desktopRef} className="size-full overflow-hidden relative">
@@ -285,15 +335,17 @@ export default function Desktop(props: MacActions) {
         }}
       />
       {/* Top Menu Bar */}
-      <TopBar
-        title={state.currentTitle}
+      <StatusBar
+        title={activeAppTitle}
+        isMaximized={activeAppId ? state.maxApps[activeAppId] : false}
+        forceLightMode={activeAppForceLightMode}
         setLogin={props.setLogin}
         shutMac={props.shutMac}
         sleepMac={props.sleepMac}
         restartMac={props.restartMac}
-        toggleSpotlight={toggleSpotlight}
-        hide={state.hideDockAndTopbar}
-        setSpotlightBtnRef={setSpotlightBtnRef}
+        toggleSearch={toggleSearch}
+        hide={state.hideTaskbarAndTopbar}
+        setSearchBtnRef={setSearchBtnRef}
       />
 
       {/* Desktop Apps */}
@@ -301,26 +353,35 @@ export default function Desktop(props: MacActions) {
         {renderAppWindows()}
       </div>
 
-      {/* Spotlight */}
+      {/* Search */}
       {state.spotlight && (
-        <Spotlight
+        <Search
           openApp={openApp}
-          toggleLaunchpad={toggleLaunchpad}
-          toggleSpotlight={toggleSpotlight}
+          toggleAppDrawer={toggleAppDrawer}
+          toggleSearch={toggleSearch}
           btnRef={spotlightBtnRef as React.RefObject<HTMLDivElement>}
         />
       )}
 
-      {/* Launchpad */}
-      <Launchpad show={state.showLaunchpad} toggleLaunchpad={toggleLaunchpad} openApp={openApp} />
+      {/* AppDrawer */}
+      <AppDrawer 
+        show={state.showAppDrawer} 
+        toggleAppDrawer={toggleAppDrawer} 
+        openApp={openApp} 
+        shutMac={props.shutMac}
+        sleepMac={props.sleepMac}
+        restartMac={props.restartMac}
+      />
 
-      {/* Dock */}
-      <Dock
+      {/* Taskbar */}
+      <Taskbar
         open={openApp}
+        minimize={minimizeApp}
         showApps={state.showApps}
-        showLaunchpad={state.showLaunchpad}
-        toggleLaunchpad={toggleLaunchpad}
-        hide={state.hideDockAndTopbar}
+        showAppDrawer={state.showAppDrawer}
+        toggleAppDrawer={toggleAppDrawer}
+        hide={state.hideTaskbarAndTopbar}
+        activeAppId={activeAppId}
       />
     </div>
   );

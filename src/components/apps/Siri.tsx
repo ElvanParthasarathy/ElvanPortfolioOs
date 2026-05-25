@@ -62,7 +62,7 @@ export default function Siri({ closeSiri }: { closeSiri?: () => void }) {
   const apiKey = (import.meta.env.VITE_GROQ_API_KEY as string) || "";
   const useBrowserSTT = !!SpeechRecognitionAPI;
 
-  // Store & audio context (use controls.play/pause to keep state in sync with TopBar)
+  // Store & audio context (use controls.play/pause to keep state in sync with StatusBar)
   const { controls } = useAudioContext();
   const store = useStore();
 
@@ -151,7 +151,7 @@ export default function Siri({ closeSiri }: { closeSiri?: () => void }) {
 
       case "play_music": {
         try {
-          // Use controls.play() so audioState syncs with TopBar control center
+          // Use controls.play() so audioState syncs with StatusBar control center
           await controls.play();
           // console.log("[Tool]  Music playing (synced with controls)");
         } catch (err) {

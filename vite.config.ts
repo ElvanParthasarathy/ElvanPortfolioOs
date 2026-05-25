@@ -19,5 +19,8 @@ export default defineConfig({
     alias: {
       "~/": `${path.resolve(__dirname, "src")}/`
     }
+  },
+  optimizeDeps: {
+    exclude: ['firebase/app', 'firebase/database', 'firebase/auth', 'firebase/analytics']
   }
 });

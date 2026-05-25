@@ -10,10 +10,10 @@ import Elvan from "~/components/apps/Elvan";
 
 const apps: AppsData[] = [
   {
-    id: "launchpad",
-    title: "Launchpad",
+    id: "appdrawer",
+    title: "AppDrawer",
     desktop: false,
-    img: "img/icons/launchpad.png",
+    img: "img/icons/appdrawer.png",
   },
   {
     id: "bear",
@@ -24,6 +24,7 @@ const apps: AppsData[] = [
     show: false,
     y: -40,
     img: "img/icons/bear.png",
+    bgClassName: "bg-gray-700",
     content: <Bear />,
   },
   {
@@ -34,6 +35,7 @@ const apps: AppsData[] = [
     height: 580,
     y: -20,
     img: "img/icons/typora.png",
+    bgClassName: "bg-white dark:bg-[#1e1e1e]",
     content: <Typora />,
   },
   {
@@ -47,6 +49,8 @@ const apps: AppsData[] = [
     show: false,
     max: true,
     img: "img/icons/legacy.png",
+    bgClassName: "bg-[#F5F5F7]",
+    forceLightMode: true,
     content: <LegacyPortfolio />,
   },
   {
@@ -58,20 +62,20 @@ const apps: AppsData[] = [
     minWidth: 320,
     minHeight: 400,
     show: false,
-    max: true,
     img: "img/icons/elvan-legacy.png",
+    bgClassName: "bg-[#F5F5F7]",
+    forceLightMode: true,
     content: <ElvanLegacy />,
   },
   {
     id: "elvan",
-    title: "Elvan",
+    title: "Navil",
     desktop: true,
     width: 410,
     height: 760,
     minWidth: 320,
     minHeight: 400,
     show: false,
-    max: true,
     img: "img/icons/elvan-legacy.png",
     content: <Elvan />,
   },
@@ -86,6 +90,8 @@ const apps: AppsData[] = [
     show: false,
     max: true,
     img: "img/icons/neram-legacy-v1.png?v=2",
+    bgClassName: "bg-[#F5F5F7]",
+    forceLightMode: true,
     content: <NeramLegacyV1 />,
   },
   {
@@ -99,6 +105,8 @@ const apps: AppsData[] = [
     show: false,
     max: true,
     img: "img/icons/neram.png",
+    bgClassName: "bg-[#F5F5F7]",
+    forceLightMode: true,
     content: <Neram />,
   },
   {
@@ -112,6 +120,7 @@ const apps: AppsData[] = [
     show: false,
     max: true,
     img: "img/icons/neram-student.png",
+    bgClassName: "bg-[#F5F5F7] dark:bg-[#121212]",
     content: <NeramStudent />,
   },
   {
@@ -125,6 +134,7 @@ const apps: AppsData[] = [
     show: false,
     max: true,
     img: "img/icons/neram-admin.png",
+    bgClassName: "bg-[#F5F5F7] dark:bg-[#121212]",
     content: <NeramAdmin />,
   },
   {
@@ -136,6 +146,7 @@ const apps: AppsData[] = [
     minHeight: 200,
     x: -20,
     img: "img/icons/safari.png",
+    bgClassName: "bg-white dark:bg-[#1e1e1e]",
     content: <Safari />,
   },
   {
@@ -147,6 +158,7 @@ const apps: AppsData[] = [
     x: 80,
     y: -30,
     img: "img/icons/vscode.png",
+    bgClassName: "bg-[#1d1d1d]",
     content: <VSCode />,
   },
   {
@@ -161,6 +173,7 @@ const apps: AppsData[] = [
     aspectRatio: 1.7,
     x: -80,
     y: 20,
+    bgClassName: "bg-black",
     content: <FaceTime />,
   },
   {
@@ -168,6 +181,7 @@ const apps: AppsData[] = [
     title: "Terminal",
     desktop: true,
     img: "img/icons/terminal.png",
+    bgClassName: "bg-gray-800",
     content: <Terminal />,
   },
   {
@@ -186,6 +200,7 @@ const apps: AppsData[] = [
     show: false,
     y: -40,
     img: "img/icons/music.png",
+    bgClassName: "bg-white dark:bg-[#1e1e1e]",
     content: <AppleMusic />,
   },
   {
@@ -197,6 +212,7 @@ const apps: AppsData[] = [
     show: false,
     y: -40,
     img: "img/icons/navil.png",
+    bgClassName: "bg-white dark:bg-[#1e1e1e]",
     content: <Siri />,
   },
 ];

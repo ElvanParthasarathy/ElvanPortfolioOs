@@ -116,7 +116,7 @@
   pointer-events: none;
 }
 
-/* MagicUI Dock container — the glass bar */
+/* MagicUI Taskbar container — the glass bar */
 .magicui-dock {
   display: flex;
   height: 58px;
@@ -134,7 +134,7 @@
   pointer-events: auto;
 }
 
-/* MagicUI DockIcon — the spring-animated wrapper */
+/* MagicUI TaskbarIcon — the spring-animated wrapper */
 .magicui-dock-icon {
   display: flex;
   aspect-ratio: 1;
@@ -144,7 +144,7 @@
   border-radius: 12px;
 }
 
-/* Our app wrapper inside DockIcon */
+/* Our app wrapper inside TaskbarIcon */
 .dock-app-wrapper {
   position: relative;
   display: flex;

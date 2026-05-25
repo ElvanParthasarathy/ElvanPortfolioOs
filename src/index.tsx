@@ -13,6 +13,7 @@ import AdminDashboard from "~/pages/admin/AdminDashboard";
 
 import "@unocss/reset/tailwind.css";
 import "virtual:uno.css";
+import "~/styles/tailwind.css";
 import "katex/dist/katex.min.css";
 import "remixicon/fonts/remixicon.css";
 import "~/styles/index.css";

@@ -11,7 +11,7 @@ export {
   AppsData,
   BearMdData,
   BearData,
-  LaunchpadData,
+  AppDrawerData,
   MusicData,
   TerminalData,
   UserData,

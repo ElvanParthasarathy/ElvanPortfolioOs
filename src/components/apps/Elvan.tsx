@@ -64,7 +64,7 @@ export default function Elvan() {
       </div>
 
       <iframe
-        src="https://elvanparthasarathy.vercel.app"
+        src="https://elvannavil.vercel.app"
         title="Elvan Parthasarathy Live"
         onLoad={() => setLoading(false)}
         style={{

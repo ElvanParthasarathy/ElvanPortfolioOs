@@ -116,7 +116,7 @@
   color: #4d4d4d;
 }
 
-/* ---- Dock Item (for restore from minimize) ---- */
+/* ---- Taskbar Item (for restore from minimize) ---- */
 .mac-dock-item {
   position: fixed;
   bottom: 16px;

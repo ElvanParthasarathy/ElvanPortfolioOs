@@ -2,8 +2,8 @@ import React, { useEffect, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { onAuthStateChanged, signOut } from 'firebase/auth';
 import { auth } from '~/firebase';
-import TopBar from '~/components/menus/TopBar';
-import Dock from '~/components/dock/Dock';
+import StatusBar from '~/components/menus/StatusBar';
+import Taskbar from '~/components/dock/Taskbar';
 import AppWindow from '~/components/AppWindow';
 import SettingsEditor from './editors/SettingsEditor';
 import ProfileEditor from './editors/ProfileEditor';
@@ -72,6 +72,14 @@ const AdminDesktop = () => {
     }
   };
 
+  const handleMinimizeWindowClick = (id) => {
+    if (!minimizedApps.includes(id)) {
+      setMinimizedApps([...minimizedApps, id]);
+      const remaining = openApps.filter(appId => appId !== id && !minimizedApps.includes(appId));
+      setActiveAppId(remaining.length > 0 ? remaining[remaining.length - 1] : null);
+    }
+  };
+
   const handleMaximizeWindow = (id) => {
     setMaxApps(prev => ({ ...prev, [id]: !prev[id] }));
   };
@@ -104,14 +112,14 @@ const AdminDesktop = () => {
 
   return (
     <div className="mac-desktop-root">
-      <TopBar 
+      <StatusBar 
         title={getActiveAppName() || "Finder"}
         setLogin={(val) => { if (!val) handleLogout(); }}
         shutMac={handleLogout}
         restartMac={handleLogout}
         sleepMac={handleLogout}
-        setSpotlightBtnRef={() => {}}
-        toggleSpotlight={() => {}}
+        setSearchBtnRef={() => {}}
+        toggleSearch={() => {}}
         hide={false}
       />
 
@@ -145,11 +153,13 @@ const AdminDesktop = () => {
         </div>
       </div>
 
-      <Dock 
+      <Taskbar 
         open={handleAppClick}
+        minimize={handleMinimizeWindowClick}
         showApps={apps.reduce((acc, app) => ({ ...acc, [app.id]: openApps.includes(app.id) }), {})}
         customApps={apps}
         onLogout={handleLogout}
+        activeAppId={activeAppId}
       />
     </div>
   );

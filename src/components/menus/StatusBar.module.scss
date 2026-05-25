@@ -1,0 +1,61 @@
+/* src/components/menus/StatusBar.module.scss */
+
+.topbarContainer {
+  /* Removed pill shape and margins as requested to stick to the top */
+  width: 100%;
+}
+
+/* Material You Active/Hover States for Items */
+.topbarItem {
+  border-radius: 9999px; /* Pill shape for items */
+  transition: all 0.15s cubic-bezier(0.4, 0, 0.2, 1);
+  position: relative;
+  overflow: hidden;
+
+  &:hover, &.forceHover {
+    background-color: rgba(0, 0, 0, 0.06);
+    
+    :global(.dark) & {
+      background-color: rgba(255, 255, 255, 0.1);
+    }
+  }
+
+  &:active {
+    transform: scale(0.93);
+    opacity: 0.8;
+  }
+}
+
+.batteryStatusItem {
+  height: 28px !important;
+  min-width: 58px;
+  padding-left: 5px !important;
+  padding-right: 5px !important;
+  border-radius: 13px;
+  line-height: 0;
+
+  svg {
+    position: relative;
+    z-index: 1;
+  }
+}
+
+.startBtn {
+  border-radius: 9999px;
+  transition: all 0.15s cubic-bezier(0.4, 0, 0.2, 1);
+  position: relative;
+  overflow: hidden;
+
+  &:hover, &.forceHover {
+    background-color: rgba(0, 0, 0, 0.06);
+    
+    :global(.dark) & {
+      background-color: rgba(255, 255, 255, 0.1);
+    }
+  }
+
+  &:active {
+    transform: scale(0.93);
+    opacity: 0.8;
+  }
+}

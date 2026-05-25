@@ -1,11 +1,11 @@
 import React from "react";
 import { format } from "date-fns";
-import { apps, launchpadApps } from "~/configs";
-import type { LaunchpadData, AppsData } from "~/types";
+import { apps, appdrawerApps } from "~/configs";
+import type { AppDrawerData, AppsData } from "~/types";
 
-const APPS: { [key: string]: (LaunchpadData | AppsData)[] } = {
+const APPS: { [key: string]: (AppDrawerData | AppsData)[] } = {
   app: apps,
-  portfolio: launchpadApps
+  portfolio: appdrawerApps
 };
 
 const getRandom = (min: number, max: number) => {
@@ -21,19 +21,19 @@ const getRandomDate = () => {
   return date;
 };
 
-interface SpotlightProps {
-  toggleSpotlight: () => void;
+interface SearchProps {
+  toggleSearch: () => void;
   openApp: (id: string) => void;
-  toggleLaunchpad: (target: boolean) => void;
+  toggleAppDrawer: (target: boolean) => void;
   btnRef: React.RefObject<HTMLDivElement>;
 }
 
-export default function Spotlight({
-  toggleSpotlight,
+export default function Search({
+  toggleSearch,
   openApp,
-  toggleLaunchpad,
+  toggleAppDrawer,
   btnRef
-}: SpotlightProps) {
+}: SearchProps) {
   const spotlightRef = useRef<HTMLDivElement>(null);
   const inputRef = useRef<HTMLInputElement>(null);
 
@@ -51,7 +51,7 @@ export default function Spotlight({
   const textBlack = "text-c-black";
   const textSelected = "bg-blue-500";
 
-  useClickOutside(spotlightRef, toggleSpotlight, [btnRef]);
+  useClickOutside(spotlightRef, toggleSearch, [btnRef]);
 
   useEffect(() => {
     updateAppList();
@@ -84,7 +84,7 @@ export default function Spotlight({
 
     const text = searchText.toLowerCase();
     return APPS[type].filter(
-      (item: LaunchpadData | AppsData) =>
+      (item: AppDrawerData | AppsData) =>
         item.title.toLowerCase().includes(text) || item.id.toLowerCase().includes(text)
     );
   };
@@ -101,12 +101,12 @@ export default function Spotlight({
   const launchSelectedApp = () => {
     if (curDetails.type === "app" && !curDetails.link) {
       const id = curDetails.id;
-      if (id === "launchpad") toggleLaunchpad(true);
+      if (id === "appdrawer") toggleAppDrawer(true);
       else openApp(id);
-      toggleSpotlight();
+      toggleSearch();
     } else {
       window.open(curDetails.link);
-      toggleSpotlight();
+      toggleSearch();
     }
   };
 
@@ -194,7 +194,7 @@ export default function Spotlight({
     const appId = appIdList[selectedIndex];
     const element = document.querySelector(`#spotlight-${appId}`) as HTMLElement;
     const type = element.dataset.appType as string;
-    const app = APPS[type].find((item: LaunchpadData | AppsData) => item.id === appId);
+    const app = APPS[type].find((item: AppDrawerData | AppsData) => item.id === appId);
 
     setCurrentDetailsWithType(app, type);
   };
@@ -267,7 +267,7 @@ export default function Spotlight({
             curDetails ? "sm:col-span-9" : "sm:col-span-10"
           } bg-transparent no-outline px-1`}
           text="c-black xl sm:2xl"
-          placeholder="Spotlight Search"
+          placeholder="Search Search"
           value={searchText}
           onChange={handleInputChange}
           autoFocus={true}

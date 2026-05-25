@@ -14,4 +14,6 @@ export interface AppsData {
   content?: JSX.Element;
   link?: string;
   max?: boolean;
+  bgClassName?: string;
+  forceLightMode?: boolean;
 }
