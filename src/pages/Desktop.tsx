@@ -2,6 +2,8 @@ import React from "react";
 import { apps, wallpapers } from "~/configs";
 import { minMarginY } from "~/utils";
 import type { MacActions } from "~/types";
+import DesktopContextMenu from "~/components/menus/DesktopContextMenu";
+import DesktopIcons from "~/components/DesktopIcons";
 
 interface DesktopState {
   showApps: {
@@ -24,6 +26,11 @@ interface DesktopState {
   currentTitle: string;
   hideTaskbarAndTopbar: boolean;
   spotlight: boolean;
+  contextMenu: {
+    show: boolean;
+    x: number;
+    y: number;
+  };
 }
 
 export default function Desktop(props: MacActions) {
@@ -37,7 +44,8 @@ export default function Desktop(props: MacActions) {
     showAppDrawer: false,
     currentTitle: "Finder",
     hideTaskbarAndTopbar: false,
-    spotlight: false
+    spotlight: false,
+    contextMenu: { show: false, x: 0, y: 0 }
   } as DesktopState);
 
   const desktopRef = React.useRef<HTMLDivElement>(null);
@@ -260,16 +268,7 @@ export default function Desktop(props: MacActions) {
   const renderAppWindows = () => {
     return apps.map((app) => {
       if (app.desktop && state.showApps[app.id]) {
-        if (app.id === "siri") {
-          return (
-            <div
-              key={`desktop-app-${app.id}`}
-              className="fixed top-8 right-4 z-[1000] drop-shadow-2xl flex items-start justify-end"
-            >
-              {React.cloneElement(app.content as React.ReactElement, { closeSiri: () => closeApp('siri') })}
-            </div>
-          );
-        }
+
 
         const props = {
           id: app.id,
@@ -281,6 +280,8 @@ export default function Desktop(props: MacActions) {
           aspectRatio: app.aspectRatio,
           bgClassName: app.bgClassName,
           forceLightMode: app.forceLightMode,
+          mobileDarkOnly: app.mobileDarkOnly,
+          img: app.img,
           x: app.x,
           y: app.y,
           z: state.appsZ[app.id],
@@ -316,18 +317,77 @@ export default function Desktop(props: MacActions) {
     return activeId;
   }, "");
 
-  const activeAppTitle = activeAppId 
-    ? apps.find((app) => app.id === activeAppId)?.title || ""
-    : "";
+  const activeApp = activeAppId ? apps.find((app) => app.id === activeAppId) : null;
+  const activeAppTitle = activeApp?.title || "";
+
+  // Track iframe theme changes for Neram apps
+  const [iframeDarkMap, setIframeDarkMap] = useState<Record<string, boolean>>({});
+
+  useEffect(() => {
+    const handleMessage = (event: MessageEvent) => {
+      if (event.data?.type === 'IFRAME_THEME_CHANGE' && event.data.appId) {
+        setIframeDarkMap(prev => ({ ...prev, [event.data.appId]: event.data.isDark }));
+      }
+    };
+    window.addEventListener('message', handleMessage);
+    return () => window.removeEventListener('message', handleMessage);
+  }, []);
+
+  let activeAppForceLightMode = false;
+
+  const isMaximized = activeAppId ? state.maxApps[activeAppId] : false;
+
+  if (isMaximized) {
+    // Only affect the Mac top bar color if the active app is maximized (full-screen)
+    activeAppForceLightMode = activeApp?.forceLightMode || false;
     
-  const activeAppForceLightMode = activeAppId 
-    ? apps.find((app) => app.id === activeAppId)?.forceLightMode || false
-    : false;
+    const iframeDark = activeAppId in iframeDarkMap ? iframeDarkMap[activeAppId] : null;
+    const isMobileMode = (activeApp.width || 640) <= 640;
+
+    // 1. If this app is mobileDarkOnly and we are on desktop width, force light mode (ignore iframe theme)
+    if (activeApp?.mobileDarkOnly && !isMobileMode) {
+      activeAppForceLightMode = true;
+    }
+    // 2. Otherwise, if the iframe explicitly reported its theme, follow it
+    else if (iframeDark !== null) {
+      activeAppForceLightMode = !iframeDark;
+    }
+  }
+
+  const handleContextMenu = (e: React.MouseEvent) => {
+    // Only show custom context menu if clicking directly on the desktop background or the window bounds container
+    const target = e.target as HTMLElement;
+    if (
+      target === desktopRef.current || 
+      target.id === "desktop-background" || 
+      target.id === "desktop-icons-container" ||
+      target.classList.contains("window-bound")
+    ) {
+      e.preventDefault();
+      setState(prev => ({
+        ...prev,
+        contextMenu: { show: true, x: e.pageX, y: e.pageY }
+      }));
+    }
+  };
+
+  const closeContextMenu = () => {
+    setState(prev => ({
+      ...prev,
+      contextMenu: { ...prev.contextMenu, show: false }
+    }));
+  };
 
   return (
-    <div ref={desktopRef} className="size-full overflow-hidden relative animate-in fade-in duration-1000 ease-out">
+    <div 
+      ref={desktopRef} 
+      className="size-full overflow-hidden relative animate-in fade-in duration-1000 ease-out"
+      onContextMenu={handleContextMenu}
+      onClick={closeContextMenu}
+    >
       {/* Background Wallpaper with brightness filter strictly isolated */}
       <div
+        id="desktop-background"
         className="absolute inset-0 bg-center bg-cover -z-10"
         style={{
           backgroundImage: `url(${dark ? wallpapers.night : wallpapers.day})`,
@@ -347,6 +407,9 @@ export default function Desktop(props: MacActions) {
         hide={state.hideTaskbarAndTopbar}
         setSearchBtnRef={setSearchBtnRef}
       />
+
+      {/* Desktop Icons & Drag Selection */}
+      <DesktopIcons openApp={openApp} />
 
       {/* Desktop Apps */}
       <div className="window-bound z-10 absolute" style={{ top: minMarginY }}>
@@ -382,6 +445,31 @@ export default function Desktop(props: MacActions) {
         toggleAppDrawer={toggleAppDrawer}
         hide={state.hideTaskbarAndTopbar}
         activeAppId={activeAppId}
+      />
+      
+      {/* Context Menu */}
+      <DesktopContextMenu 
+        show={state.contextMenu.show}
+        x={state.contextMenu.x}
+        y={state.contextMenu.y}
+        closeMenu={closeContextMenu}
+        openApp={openApp}
+      />
+
+      {/* Global Brightness Overlay */}
+      <div 
+        id="global-brightness-overlay"
+        style={{
+          position: 'fixed',
+          top: 0,
+          left: 0,
+          right: 0,
+          bottom: 0,
+          backgroundColor: 'black',
+          opacity: Math.max(0, Math.min(0.8, (100 - (brightness as number)) / 100 * 0.8)),
+          pointerEvents: 'none',
+          zIndex: 999999
+        }}
       />
     </div>
   );

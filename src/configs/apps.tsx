@@ -7,6 +7,10 @@ import NeramStudent from "~/components/apps/NeramStudent";
 import NeramAdmin from "~/components/apps/NeramAdmin";
 import ElvanLegacy from "~/components/apps/ElvanLegacy";
 import Elvan from "~/components/apps/Elvan";
+import FileManager from "~/components/apps/FileManager";
+import Notepad from "~/components/apps/Notepad";
+import Whiteboard from "~/components/apps/Whiteboard";
+import Settings from "~/components/apps/Settings";
 
 const apps: AppsData[] = [
   {
@@ -16,17 +20,44 @@ const apps: AppsData[] = [
     img: "img/icons/appdrawer.png",
   },
   {
-    id: "bear",
-    title: "Bear",
+    id: "files",
+    title: "Explorer",
     desktop: true,
     width: 860,
-    height: 500,
+    height: 550,
     show: false,
     y: -40,
-    img: "img/icons/bear.png",
-    bgClassName: "bg-gray-700",
-    content: <Bear />,
+    img: "img/icons/win/explorer.png",
+    bgClassName: "bg-white dark:bg-gray-900",
+    content: <FileManager />,
   },
+  {
+    id: "notepad",
+    title: "Notepad",
+    desktop: true,
+    width: 600,
+    height: 400,
+    show: false,
+    y: -20,
+    img: "img/icons/notepad.png",
+    bgClassName: "bg-white dark:bg-[#1e1e1e]",
+    content: <Notepad />,
+  },
+
+  {
+    id: "settings",
+    title: "Settings",
+    desktop: true,
+    width: 700,
+    height: 500,
+    show: false,
+    y: 20,
+    x: 20,
+    img: "img/icons/win/settings.png",
+    bgClassName: "bg-white dark:bg-gray-900",
+    content: <Settings />,
+  },
+
   {
     id: "typora",
     title: "Typora",
@@ -106,6 +137,7 @@ const apps: AppsData[] = [
     max: true,
     img: "img/icons/neram.png",
     bgClassName: "bg-[#F5F5F7] dark:bg-[#121212]",
+    mobileDarkOnly: true,
     content: <Neram />,
   },
   {
@@ -149,70 +181,12 @@ const apps: AppsData[] = [
     content: <Safari />,
   },
   {
-    id: "vscode",
-    title: "VSCode",
-    desktop: true,
-    width: 900,
-    height: 600,
-    x: 80,
-    y: -30,
-    img: "img/icons/vscode.png",
-    bgClassName: "bg-[#1d1d1d]",
-    content: <VSCode />,
-  },
-  {
-    id: "facetime",
-    title: "FaceTime",
-    desktop: true,
-    img: "img/icons/facetime.png",
-    width: 500 * 1.7,
-    height: 500 + appBarHeight,
-    minWidth: 350 * 1.7,
-    minHeight: 350 + appBarHeight,
-    aspectRatio: 1.7,
-    x: -80,
-    y: 20,
-    bgClassName: "bg-black",
-    content: <FaceTime />,
-  },
-  {
     id: "terminal",
     title: "Terminal",
     desktop: true,
     img: "img/icons/terminal.png",
     bgClassName: "bg-gray-800",
     content: <Terminal />,
-  },
-  {
-    id: "github",
-    title: "Github",
-    desktop: false,
-    img: "img/icons/github.png",
-    link: "https://github.com/elvanparthasarathy",
-  },
-  {
-    id: "music",
-    title: "Apple Music",
-    desktop: true,
-    width: 860,
-    height: 500,
-    show: false,
-    y: -40,
-    img: "img/icons/music.png",
-    bgClassName: "bg-white dark:bg-[#1e1e1e]",
-    content: <AppleMusic />,
-  },
-  {
-    id: "siri",
-    title: "Elvan Navil",
-    desktop: true,
-    width: 860,
-    height: 500,
-    show: false,
-    y: -40,
-    img: "img/icons/navil.png",
-    bgClassName: "bg-white dark:bg-[#1e1e1e]",
-    content: <Siri />,
   },
 ];
 

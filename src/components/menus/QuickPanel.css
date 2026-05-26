@@ -1,0 +1,297 @@
+/* src/components/menus/QuickPanel.css */
+
+@keyframes fadeInSlide {
+  from { opacity: 0; transform: translateY(-20px) scale(0.98); }
+  to { opacity: 1; transform: none; }
+}
+
+.quickPanel {
+  background-color: transparent;
+  display: flex;
+  flex-direction: column;
+  padding: 1rem;
+  width: 290px; 
+  gap: 0.75rem; /* Consistent spacing between all pill widgets */
+}
+
+.dark .quickPanel {
+  background-color: transparent;
+}
+
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  color: white;
+  animation: fadeInSlide 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.dark .header {
+  color: white;
+}
+
+.headerIconBtn {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background-color 0.15s ease;
+  cursor: pointer;
+  background-color: rgba(255, 255, 255, 0.1);
+}
+
+.headerIconBtn:hover {
+  background-color: rgba(255, 255, 255, 0.2);
+}
+
+.dark .headerIconBtn:hover {
+  background-color: rgba(255, 255, 255, 0.2);
+}
+
+.headerIconBtn:active {
+  background-color: rgba(255, 255, 255, 0.3);
+}
+
+.dark .headerIconBtn:active {
+  background-color: rgba(255, 255, 255, 0.3);
+}
+
+.sliderGroupWrapper {
+  display: flex;
+  flex-direction: column;
+  border-radius: 34px;
+  background: rgba(120, 120, 128, 0.4);
+  backdrop-filter: blur(10px) saturate(200%);
+  -webkit-backdrop-filter: blur(10px) saturate(200%);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.15);
+  padding: 16px;
+  gap: 12px;
+  animation: fadeInSlide 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.dark .sliderGroupWrapper {
+  background: rgba(60, 60, 67, 0.45);
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.3);
+}
+
+.sliderRowInner {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  gap: 12px;
+}
+
+.sliderTrackWrapper {
+  flex-grow: 1;
+  height: 36px;
+  border-radius: 18px;
+  overflow: hidden;
+  position: relative;
+}
+
+.sliderActionBtn {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: all 0.2s ease;
+}
+
+.sliderActionBtn svg,
+.sliderActionBtn i {
+  transition: transform 0.15s ease;
+}
+
+.sliderActionBtn:active svg,
+.sliderActionBtn:active i {
+  transform: scale(0.8);
+}
+
+.sliderActionBtn.darkActive {
+  background: rgba(0, 0, 0, 0.35);
+  color: white;
+}
+
+.sliderActionBtn.lightActive {
+  background: white;
+  color: black;
+}
+
+
+
+/* Grid Buttons */
+.gridContainer {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.75rem;
+}
+
+.quickBtn {
+  display: flex;
+  align-items: center;
+  border-radius: 26px;
+  background: rgba(120, 120, 128, 0.4) !important;
+  backdrop-filter: blur(40px) saturate(200%) !important;
+  -webkit-backdrop-filter: blur(40px) saturate(200%) !important;
+  border: 1px solid rgba(255, 255, 255, 0.1) !important;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.15) !important;
+  padding: 8px; /* Reduced padding */
+  gap: 0.3rem; /* Reduced gap */
+  cursor: pointer;
+  transition: all 0.15s ease;
+  user-select: none;
+  height: 52px; /* Compact widget height */
+  min-width: 0;
+  animation: fadeInSlide 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.dark .quickBtn {
+  background: rgba(60, 60, 67, 0.45) !important;
+  border: 1px solid rgba(255, 255, 255, 0.05) !important;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.3) !important;
+}
+
+.quickBtn:hover:not(.disabled) {
+  background: rgba(140, 140, 148, 0.5) !important;
+}
+
+.dark .quickBtn:hover:not(.disabled) {
+  background: rgba(80, 80, 87, 0.55) !important;
+}
+
+.quickBtn:active:not(.disabled) {
+  background: rgba(160, 160, 168, 0.6) !important;
+  transform: scale(0.97);
+}
+
+.dark .quickBtn:active:not(.disabled) {
+  background: rgba(100, 100, 107, 0.65) !important;
+  transform: scale(0.97);
+}
+
+.quickBtn.disabled {
+  opacity: 0.6;
+  pointer-events: none;
+}
+
+.quickIconContainer {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background-color: rgba(0, 0, 0, 0.35); /* Grey background for OFF */
+  color: white; /* White icon for OFF */
+  transition: all 0.2s ease;
+  flex-shrink: 0;
+}
+
+.dark .quickIconContainer {
+  background-color: rgba(0, 0, 0, 0.45);
+  color: white;
+}
+
+/* Active state turns the circle white and icon black */
+.quickBtnActive .quickIconContainer {
+  background-color: white !important;
+  color: black !important;
+}
+
+.dark .quickBtnActive .quickIconContainer {
+  background-color: white !important;
+  color: black !important;
+}
+
+.quickTextContainer {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  line-height: 1.2;
+  overflow: hidden;
+  min-width: 0;
+}
+
+.quickTitle {
+  font-size: 0.78rem;
+  font-weight: 500;
+  color: white;
+  white-space: normal;
+  line-height: 1.1;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.dark .quickTitle {
+  color: white;
+}
+
+.quickSubtitle {
+  font-size: 0.68rem;
+  opacity: 0.8;
+  color: rgba(255,255,255,0.8);
+  text-overflow: ellipsis;
+  overflow: hidden;
+  white-space: nowrap;
+  margin-top: 2px;
+}
+
+/* Bottom Row */
+.bottomRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.bottomIconLeft {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: rgba(120, 120, 128, 0.4);
+  backdrop-filter: blur(40px) saturate(200%);
+  -webkit-backdrop-filter: blur(40px) saturate(200%);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.15);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  transition: all 0.15s ease;
+  cursor: pointer;
+  animation: fadeInSlide 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.dark .bottomIconLeft {
+  background: rgba(60, 60, 67, 0.45);
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.3);
+  color: white;
+}
+
+.bottomIconLeft:hover {
+  background: rgba(140, 140, 148, 0.5);
+}
+
+.dark .bottomIconLeft:hover {
+  background: rgba(80, 80, 87, 0.55);
+}
+
+.bottomIconLeft:active {
+  background: rgba(160, 160, 168, 0.6);
+  transform: scale(0.95);
+}
+
+.dark .bottomIconLeft:active {
+  background: rgba(100, 100, 107, 0.65);
+  transform: scale(0.95);
+}

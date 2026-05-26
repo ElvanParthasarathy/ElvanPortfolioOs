@@ -44,8 +44,8 @@ export default function Battery() {
     >
       <svg
         xmlns="http://www.w3.org/2000/svg"
-        viewBox="0 0 60 36"
-        width="42"
+        viewBox="0 0 50 36"
+        width="29"
         height="21"
         className="block shrink-0"
         role="img"

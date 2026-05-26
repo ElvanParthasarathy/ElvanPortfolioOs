@@ -16,4 +16,5 @@ export interface AppsData {
   max?: boolean;
   bgClassName?: string;
   forceLightMode?: boolean;
+  mobileDarkOnly?: boolean;
 }

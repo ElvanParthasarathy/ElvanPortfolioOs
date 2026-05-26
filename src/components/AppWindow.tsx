@@ -49,6 +49,7 @@ interface WindowProps extends TrafficProps {
   min: boolean;
   bgClassName?: string;
   forceLightMode?: boolean;
+  mobileDarkOnly?: boolean;
   width?: number;
   height?: number;
   minWidth?: number;
@@ -56,6 +57,7 @@ interface WindowProps extends TrafficProps {
   x?: number;
   y?: number;
   z: number;
+  img?: string;
   focus: (id: string) => void;
   children: React.ReactNode;
 }
@@ -194,6 +196,40 @@ const Window = (props: WindowProps) => {
   const height = props.max ? winHeight - minMarginY - 52 : state.height;
   const disableMax = props.aspectRatio !== undefined;
 
+  // Track the iframe's internal theme (for Neram apps that have their own theme toggle)
+  const [iframeDark, setIframeDark] = useState<boolean | null>(null);
+
+  useEffect(() => {
+    const handleMessage = (event: MessageEvent) => {
+      if (event.data?.type === 'IFRAME_THEME_CHANGE' && event.data.appId === props.id) {
+        setIframeDark(event.data.isDark);
+      }
+    };
+    window.addEventListener('message', handleMessage);
+    return () => window.removeEventListener('message', handleMessage);
+  }, [props.id]);
+
+  const isMobileMode = width <= 640;
+  
+  let actualBgClass = props.bgClassName || 'bg-slate-100 dark:bg-[#1a1b26]';
+  let actualForceLightMode = props.forceLightMode;
+
+  // 1. If this app is mobileDarkOnly and we are on desktop, force light mode (ignore iframe theme)
+  if (props.mobileDarkOnly && !isMobileMode) {
+    actualBgClass = 'bg-[#F5F5F7]';
+    actualForceLightMode = true;
+  } 
+  // 2. Otherwise, if the iframe explicitly reported its theme, follow it
+  else if (iframeDark !== null) {
+    if (iframeDark) {
+      actualBgClass = 'bg-[#121212]';
+      actualForceLightMode = false;
+    } else {
+      actualBgClass = 'bg-[#F5F5F7]';
+      actualForceLightMode = true;
+    }
+  }
+
   const children = React.cloneElement(props.children as React.ReactElement, {
     width: width
   });
@@ -278,10 +314,10 @@ const Window = (props: WindowProps) => {
         willChange: "width, height, transform"
       }}
       onMouseDown={() => props.focus(props.id)}
-      className={minimized}
+      className={`${minimized} pointer-events-auto`}
       id={`window-${props.id}`}
     >
-      <div className={`w-full h-full flex flex-col overflow-hidden ${round} ${border} shadow-lg shadow-black/30 ${props.bgClassName || 'bg-slate-100 dark:bg-[#1a1b26]'} ${closing ? 'mac-win-closing' : 'mac-win-opening'}`}>
+      <div className={`w-full h-full flex flex-col overflow-hidden ${round} ${border} shadow-lg shadow-black/30 ${actualBgClass} ${closing ? 'mac-win-closing' : 'mac-win-opening'}`}>
         <div
           className="window-bar relative h-8 flex items-center px-3 bg-transparent select-none"
           onDoubleClick={() => !disableMax && props.setMax(props.id)}
@@ -294,10 +330,17 @@ const Window = (props: WindowProps) => {
             setMin={props.setMin}
             close={props.close}
             setClosing={setClosing}
-            forceLightMode={props.forceLightMode}
+            forceLightMode={actualForceLightMode}
             onCloseStart={props.onCloseStart}
           />
-          <span className={`font-medium text-sm select-none flex-1 overflow-hidden text-ellipsis whitespace-nowrap pr-24 ${props.forceLightMode ? 'text-gray-700' : 'text-c-700'}`}>{props.title}</span>
+          <div className="flex items-center gap-2 flex-1 overflow-hidden pr-24 pointer-events-none">
+            {props.img && (
+              <img src={props.img} alt={props.title} className="w-4 h-4 object-contain opacity-90" />
+            )}
+            <span className={`font-medium text-sm select-none overflow-hidden text-ellipsis whitespace-nowrap ${actualForceLightMode ? 'text-gray-700' : 'text-c-700'}`}>
+              {props.title}
+            </span>
+          </div>
         </div>
         <div 
           className="innner-window w-full flex-1 overflow-y-hidden"

@@ -1,15 +1,23 @@
 import React, { useRef, useState } from "react";
 import { motion } from "framer-motion";
-import Slider from "react-rangeslider";
-import "react-rangeslider/lib/index.css";
+import { Slider as MuiSlider, Box, ButtonBase, SvgIcon } from "@mui/material";
 import { useStore } from "~/stores";
 import { useClickOutside } from "~/hooks";
 import { 
-  MdWifi, 
-  MdBluetooth,
-  MdOutlineScreenShare,
-  MdMoreVert
-} from "react-icons/md";
+  Wifi as WifiIcon, 
+  Bluetooth as BluetoothIcon, 
+  Lock as LockIcon, 
+  Fullscreen as FullscreenIcon, 
+  FullscreenExit as FullscreenExitIcon, 
+  PowerSettingsNew as PowerSettingsNewIcon, 
+  ExpandMore as ExpandMoreIcon, 
+  DarkMode as DarkModeIcon, 
+  LightMode as LightModeIcon,
+  NightsStay as NightsStayIcon,
+  RestartAlt as RestartAltIcon,
+  Close as CloseIcon,
+  MusicNote as MusicIcon 
+} from '@mui/icons-material';
 import { 
   IoMoon, 
   IoSunny, 
@@ -27,10 +35,25 @@ import {
   BsPlayFill,
   BsPauseFill
 } from "react-icons/bs";
-import { FiEdit2, FiSettings, FiPower, FiChevronDown, FiMinus, FiLock } from "react-icons/fi";
+import { FiEdit2, FiPower, FiChevronDown, FiMinus, FiLock } from "react-icons/fi";
+import SettingsIcon from "@mui/icons-material/Settings";
 import { TbCastOff } from "react-icons/tb";
 import { music } from "~/configs";
-import styles from "./QuickPanel.module.scss";
+import "./QuickPanel.css";
+
+const WifiOnIcon = (props: any) => (
+  <SvgIcon viewBox="0 -960 960 960" {...props}>
+    <path d="M409-149q-29-29-29-71t29-71q29-29 71-29t71 29q29 29 29 71t-29 71q-29 29-71 29t-71-29ZM254-346l-84-86q59-59 138.5-93.5T480-560q92 0 171.5 35T790-430l-84 84q-44-44-102-69t-124-25q-66 0-124 25t-102 69ZM84-516 0-600q92-94 215-147t265-53q142 0 265 53t215 147l-84 84q-77-77-178.5-120.5T480-680q-116 0-217.5 43.5T84-516Z" />
+  </SvgIcon>
+);
+
+const BluetoothCustomIcon = (props: any) => (
+  <SvgIcon viewBox="0 0 512.089 512.089" {...props}>
+    <g transform="translate(0 -1)">
+      <path d="M398.943,355.53l-118.182-98.485l118.182-98.485c11.165-9.304,11.165-26.453,0-35.757L259.307,6.439 c-15.158-12.632-38.172-1.853-38.172,17.879v176.542l-76.635-76.635c-9.089-9.089-23.824-9.089-32.913,0s-9.089,23.824,0,32.913 l99.907,99.907l-99.907,99.907c-9.089,9.089-9.089,23.824,0,32.913s23.824,9.089,32.913,0l76.635-76.635v176.542 c0,19.732,23.013,30.51,38.172,17.879l139.636-116.364C410.109,381.982,410.109,364.834,398.943,355.53z M267.681,74.005 l80.01,66.675l-80.01,66.675V74.005z M267.681,440.083V306.733l80.01,66.675L267.681,440.083z" />
+    </g>
+  </SvgIcon>
+);
 
 interface SliderProps {
   Icon: React.ElementType;
@@ -40,17 +63,115 @@ interface SliderProps {
 }
 
 const SliderComponent = ({ Icon, value, setValue, muted }: SliderProps) => (
-  <div className={styles.sliderWrapper}>
-    <Slider
+  <Box 
+    sx={{ 
+      position: 'relative', 
+      display: 'flex', 
+      alignItems: 'center', 
+      flexGrow: 1, 
+      height: '36px',
+      cursor: 'pointer',
+    }}
+  >
+    <MuiSlider
+      className="slider-bg"
       min={1}
       max={100}
       value={value}
-      tooltip={false}
-      orientation="horizontal"
-      onChange={(v: number) => setValue(v)}
+      onChange={(_, v) => setValue(v as number)}
+      sx={{
+        position: 'absolute',
+        top: '0',
+        left: 0,
+        right: 0,
+        bottom: 0,
+        padding: 0,
+        margin: 0,
+        height: '36px',
+        width: '100%',
+        color: 'white', // Solid white fill
+        borderRadius: '18px',
+        overflow: 'hidden',
+        transition: 'transform 0.15s cubic-bezier(0.4, 0, 0.2, 1)',
+        '&:active': {
+          transform: 'scale(1.02)',
+        },
+        '& .MuiSlider-thumb': { 
+          opacity: 0, 
+          width: '40px', 
+          height: '100%', 
+          cursor: 'pointer',
+          '&:hover, &.Mui-focusVisible, &.Mui-active': {
+            boxShadow: 'none',
+          }
+        },
+        '& .MuiSlider-track': {
+          border: 'none',
+          boxShadow: 'none',
+          borderRadius: '18px !important',
+          height: '100%',
+        },
+        '& .MuiSlider-rail': {
+          opacity: 1,
+          backgroundColor: 'rgba(0, 0, 0, 0.15) !important', // Dark translucent track
+          borderRadius: '18px !important',
+          height: '100%',
+        },
+      }}
     />
-    <Icon className={styles.sliderIconRight} size={18} />
-  </div>
+    {/* Base Left Icon (White, visible on the grey frosted background) */}
+    <div style={{ position: 'absolute', left: 0, top: 0, bottom: 0, pointerEvents: 'none', display: 'flex', alignItems: 'center', paddingLeft: '12px' }}>
+      <Icon style={{ fontSize: 16, color: 'white' }} />
+    </div>
+
+    {/* Active Left Icon (Black, visible when the white fill covers it) */}
+    <div style={{ 
+      position: 'absolute', left: 0, top: 0, bottom: 0, right: 0, pointerEvents: 'none', 
+      display: 'flex', alignItems: 'center', paddingLeft: '12px',
+      clipPath: `inset(0 ${100 - value}% 0 0)`
+    }}>
+      <Icon style={{ fontSize: 16, color: 'black' }} />
+    </div>
+
+  </Box>
+);
+
+const QuickBtn = ({ 
+  active, 
+  onClick, 
+  Icon, 
+  title, 
+  subtitle,
+  disabled = false,
+  iconHasBg = false
+}: { 
+  active: boolean, 
+  onClick: () => void, 
+  Icon: React.ElementType, 
+  title: React.ReactNode, 
+  subtitle?: string,
+  disabled?: boolean,
+  iconHasBg?: boolean
+}) => (
+  <ButtonBase 
+    className={`quickBtn ${active ? 'quickBtnActive' : ''} ${disabled ? 'disabled' : ''}`} 
+    onClick={disabled ? undefined : onClick}
+    disabled={disabled}
+    sx={{ 
+      borderRadius: '9999px', 
+      fontFamily: 'inherit', 
+      justifyContent: 'flex-start',
+      padding: '8px 8px 8px 8px'
+    }}
+  >
+    <div className={`quickIconContainer ${iconHasBg ? 'hasBg' : ''}`}>
+      <Icon sx={{ fontSize: iconHasBg ? 14 : 18 }} />
+    </div>
+    <div className="quickTextContainer" style={{ textAlign: 'left' }}>
+      <span className="quickTitle">{title}</span>
+      {subtitle && <span className="quickSubtitle">{subtitle}</span>}
+    </div>
+  </ButtonBase>
 );
 
 interface QPProps {
@@ -102,217 +223,138 @@ export default function QuickPanel({
 
   useClickOutside(quickPanelRef, toggleQuickPanel, [btnRef]);
 
-  const QuickBtn = ({ 
-    active, 
-    onClick, 
-    Icon, 
-    title, 
-    subtitle,
-    disabled = false,
-    iconHasBg = false
-  }: { 
-    active: boolean, 
-    onClick: () => void, 
-    Icon: React.ElementType, 
-    title: string, 
-    subtitle?: string,
-    disabled?: boolean,
-    iconHasBg?: boolean
-  }) => (
-    <div 
-      className={`${styles.quickBtn} ${active ? styles.quickBtnActive : ''} ${disabled ? styles.disabled : ''}`} 
-      onClick={disabled ? undefined : onClick}
-    >
-      <div className={`${styles.quickIconContainer} ${iconHasBg ? styles.hasBg : ''}`}>
-        <Icon size={iconHasBg ? 14 : 18} />
-      </div>
-      <div className={styles.quickTextContainer}>
-        <span className={styles.quickTitle}>{title}</span>
-        {subtitle && <span className={styles.quickSubtitle}>{subtitle}</span>}
-      </div>
-    </div>
-  );
 
   return (
-    <motion.div
-      initial={{ opacity: 0, y: -20, scale: 0.98 }}
-      animate={{ opacity: 1, y: 0, scale: 1 }}
-      exit={{ opacity: 0, y: -20, scale: 0.98 }}
-      transition={{ duration: 0.2, ease: "easeInOut" }}
-      className={`shadow-2xl text-slate-800 dark:text-white ${styles.quickPanel}`}
-      style={{ position: 'fixed', top: '2.5rem', right: '0.5rem' }}
+    <div
+      className="text-slate-800 dark:text-white quickPanel"
+      style={{ 
+        position: 'fixed', 
+        top: '2.5rem', 
+        right: '0.5rem',
+        zIndex: 9999
+      }}
       ref={quickPanelRef}
     >
-      {/* Header Tools */}
-      <div className={styles.header}>
-        <div className="flex space-x-1">
-          <div className={styles.headerIconBtn}><FiEdit2 size={16} /></div>
-          <div className={styles.headerIconBtn}><FiSettings size={18} /></div>
-        </div>
-        
-        <div className="flex items-center space-x-2">
-          {/* Lock Menu Button */}
-          <div className="relative">
-            <div 
-              className="flex space-x-1 items-center cursor-pointer hover:opacity-70 transition-opacity p-1 rounded-md"
-              onClick={(e) => {
-                e.stopPropagation();
-                setShowPowerMenu(false);
-                setShowLockMenu(!showLockMenu);
-              }}
-            >
-              <FiLock size={16} />
-            </div>
+      {showPowerMenu ? (
+        /* Power Menu Active State: individual pill buttons */
+        <>
+          <QuickBtn 
+            active={false} 
+            onClick={() => {
+              if (setLogin) setLogin(false);
+              toggleQuickPanel();
+              setShowPowerMenu(false);
+            }} 
+            Icon={LockIcon} 
+            title="Lock Screen" 
+            subtitle="Lock the screen"
+          />
+          <QuickBtn 
+            active={false} 
+            onClick={(e) => { setShowPowerMenu(false); if (sleepMac) sleepMac(e); }} 
+            Icon={NightsStayIcon} 
+            title="Sleep" 
+            subtitle="Put the system to sleep"
+          />
 
-            {/* Lock Menu Popup */}
-            {showLockMenu && (
-              <div className="absolute right-0 top-full mt-2 w-44 bg-white/95 dark:bg-[#1a1c24]/95 backdrop-blur-3xl border border-slate-200/60 dark:border-white/10 shadow-[0_8px_30px_rgba(0,0,0,0.12)] dark:shadow-[0_8px_30px_rgba(0,0,0,0.4)] rounded-lg py-1.5 flex flex-col z-[100] transform origin-top animate-in slide-in-from-top-2 fade-in duration-200">
-                <button 
-                  className="text-left px-4 py-2 text-sm text-slate-700 dark:text-slate-200 hover:bg-black/5 dark:hover:bg-white/5 transition-colors flex items-center gap-3 w-full" 
-                  onClick={() => { setShowLockMenu(false); if (setLogin) setLogin(false); }}
-                >
-                  <i className="ri-lock-line text-lg" /> Lock screen
-                </button>
-                <button 
-                  className="text-left px-4 py-2 text-sm text-slate-700 dark:text-slate-200 hover:bg-black/5 dark:hover:bg-white/5 transition-colors flex items-center gap-3 w-full" 
-                  onClick={() => { setShowLockMenu(false); if (setLogin) setLogin(false); }}
-                >
-                  <i className="ri-logout-circle-line text-lg" /> Sign out
-                </button>
+          <QuickBtn 
+            active={false} 
+            onClick={(e) => { setShowPowerMenu(false); if (restartMac) restartMac(e); }} 
+            Icon={RestartAltIcon} 
+            title="Restart" 
+            subtitle="Reboot the system"
+          />
+          <QuickBtn 
+            active={false} 
+            onClick={() => setShowPowerMenu(false)} 
+            Icon={CloseIcon} 
+            title="Cancel" 
+            subtitle="Go back"
+          />
+        </>
+      ) : (
+        <>
+          {/* Top Connectivity Grid */}
+          <div className="gridContainer">
+            <QuickBtn 
+              active={wifi} 
+              onClick={toggleWIFI} 
+              Icon={WifiOnIcon} 
+              title="Wi-Fi" 
+              subtitle={wifi ? "Elvan" : "Off"} 
+            />
+            <QuickBtn 
+              active={bluetooth} 
+              onClick={toggleBluetooth} 
+              Icon={BluetoothCustomIcon} 
+              title="Bluetooth" 
+              subtitle={bluetooth ? "On" : "Off"} 
+            />
+          </div>
+
+          {/* Sliders Group */}
+          <div className="sliderGroupWrapper">
+            {/* Brightness Row */}
+            <div className="sliderRowInner">
+              <div className="sliderTrackWrapper">
+                <SliderComponent Icon={IoSunny} value={brightness} setValue={setBrightness} />
               </div>
-            )}
-          </div>
-
-          {/* Power Menu Button */}
-          <div className="relative">
-            <div 
-              className="flex space-x-1 items-center cursor-pointer hover:opacity-70 transition-opacity p-1 rounded-md"
-              onClick={(e) => {
-                e.stopPropagation();
-                setShowLockMenu(false);
-                setShowPowerMenu(!showPowerMenu);
-              }}
-            >
-            <FiPower size={18} />
-            <FiChevronDown size={14} />
-          </div>
-
-          {/* Power Menu Popup */}
-          {showPowerMenu && (
-            <div className="absolute right-0 top-full mt-2 w-44 bg-white/95 dark:bg-[#1a1c24]/95 backdrop-blur-3xl border border-slate-200/60 dark:border-white/10 shadow-[0_8px_30px_rgba(0,0,0,0.12)] dark:shadow-[0_8px_30px_rgba(0,0,0,0.4)] rounded-lg py-1.5 flex flex-col z-[100] transform origin-top animate-in slide-in-from-top-2 fade-in duration-200">
-              <button 
-                className="text-left px-4 py-2 text-sm text-slate-700 dark:text-slate-200 hover:bg-black/5 dark:hover:bg-white/5 transition-colors flex items-center gap-3 w-full" 
-                onClick={(e) => { setShowPowerMenu(false); if (sleepMac) sleepMac(e); }}
+              <div 
+                className={`sliderActionBtn ${dark ? 'darkActive' : 'lightActive'}`} 
+                onClick={toggleDark}
               >
-                <i className="ri-moon-line text-lg" /> Sleep
-              </button>
-              <button 
-                className="text-left px-4 py-2 text-sm text-slate-700 dark:text-slate-200 hover:bg-black/5 dark:hover:bg-white/5 transition-colors flex items-center gap-3 w-full" 
-                onClick={(e) => { setShowPowerMenu(false); if (shutMac) shutMac(e); }}
-              >
-                <i className="ri-shut-down-line text-lg" /> Shut down
-              </button>
-              <button 
-                className="text-left px-4 py-2 text-sm text-slate-700 dark:text-slate-200 hover:bg-black/5 dark:hover:bg-white/5 transition-colors flex items-center gap-3 w-full" 
-                onClick={(e) => { setShowPowerMenu(false); if (restartMac) restartMac(e); }}
-              >
-                <i className="ri-restart-line text-lg" /> Restart
-              </button>
+                <IoMoon className="text-lg" />
+              </div>
             </div>
-          )}
-        </div>
-      </div>
+            
+            {/* Volume Row */}
+            <div className="sliderRowInner">
+              <div className="sliderTrackWrapper">
+                <SliderComponent Icon={MusicIcon} value={volume} setValue={setVolume} />
+              </div>
+              <div 
+                className={`sliderActionBtn ${volume === 0 ? 'darkActive' : 'lightActive'}`} 
+                onClick={() => setVolume(volume === 0 ? 50 : 0)}
+              >
+                {volume > 0 ? <IoVolumeHigh className="text-lg" /> : <IoVolumeMute className="text-lg" />}
+              </div>
+            </div>
+          </div>
+
+          {/* System Controls Grid */}
+          <div className="gridContainer">
+            <QuickBtn 
+              active={fullscreen} 
+              onClick={() => toggleFullScreen(!fullscreen)} 
+              Icon={fullscreen ? FullscreenExitIcon : FullscreenIcon} 
+              title={<>Full<br/>Screen</>}
+            />
+            <div className="relative">
+              <ButtonBase 
+                className="quickBtn" 
+                onClick={(e) => {
+                  e.stopPropagation();
+                  setShowPowerMenu(!showPowerMenu);
+                }}
+                sx={{ 
+                  borderRadius: '9999px', 
+                  fontFamily: 'inherit', 
+                  justifyContent: 'flex-start',
+                  padding: '8px 8px 8px 8px',
+                  width: '100%'
+                }}
+              >
+                <div className="quickIconContainer">
+                  <PowerSettingsNewIcon sx={{ fontSize: 18 }} />
+                </div>
+                <div className="quickTextContainer" style={{ textAlign: 'left' }}>
+                  <span className="quickTitle">Power</span>
+                </div>
+              </ButtonBase>
+            </div>
+          </div>
+        </>
+      )}
     </div>
-
-      {/* Sliders */}
-      <div className={styles.sliderRow}>
-        <SliderComponent Icon={BsBrightnessAltHigh} value={brightness} setValue={setBrightness} />
-      </div>
-      <div className={styles.sliderRow}>
-        <SliderComponent 
-          Icon={volume === 0 ? IoVolumeMute : IoVolumeHigh} 
-          value={volume} 
-          setValue={setVolume} 
-        />
-        <div className={styles.optionsBtn}>
-          <MdMoreVert size={20} />
-        </div>
-      </div>
-
-      {/* Quick Settings Grid */}
-      <div className={styles.gridContainer}>
-        <QuickBtn 
-          active={wifi} 
-          onClick={toggleWIFI} 
-          Icon={MdWifi} 
-          title="Wi-Fi" 
-          subtitle={wifi ? "Networks available" : "Off"} 
-        />
-        <QuickBtn 
-          active={bluetooth} 
-          onClick={toggleBluetooth} 
-          Icon={MdBluetooth} 
-          title="Bluetooth" 
-          subtitle={bluetooth ? "On" : "Off"} 
-        />
-        <QuickBtn 
-          active={false} 
-          onClick={() => {}} 
-          Icon={TbCastOff} 
-          title="Cast" 
-          subtitle="No Wi-Fi or Eth..." 
-          disabled={true}
-        />
-        <QuickBtn 
-          active={fullscreen} 
-          onClick={() => toggleFullScreen(!fullscreen)} 
-          Icon={fullscreen ? BsFullscreenExit : BsFullscreen} 
-          title="Full Screen" 
-          subtitle={fullscreen ? "Exit" : "Enter"} 
-        />
-
-        <QuickBtn 
-          active={false} 
-          onClick={() => {}} 
-          Icon={MdOutlineScreenShare} 
-          title="Quick Share" 
-        />
-      </div>
-
-      {/* Music Player */}
-      <div className={styles.musicPlayer}>
-        <img className={styles.musicCover} src={music.cover} alt="cover art" />
-        <div className={styles.musicInfo}>
-          <div className={styles.musicTitle}>{music.title}</div>
-          <div className={styles.musicArtist}>{music.artist}</div>
-        </div>
-        <div className={styles.musicControls}>
-          {playing ? (
-            <BsPauseFill className={styles.musicBtn} onClick={() => toggleAudio(false)} />
-          ) : (
-            <BsPlayFill className={styles.musicBtn} onClick={() => toggleAudio(true)} />
-          )}
-        </div>
-      </div>
-
-      {/* Bottom circular toggles */}
-      <div className={styles.bottomRow}>
-        <div className={styles.bottomIconLeft} onClick={toggleDark}>
-          {dark ? <IoMoon size={18} /> : <IoSunny size={18} />}
-        </div>
-        <div className={styles.bottomCenterGroup}>
-          <BsBatteryHalf className={styles.bottomBattery} size={18} />
-          <div className={styles.bottomPillActive}>
-            <BsMicFill size={16} />
-          </div>
-          <div className={styles.bottomPillActive}>
-            <BsCameraVideoFill size={16} />
-          </div>
-          <div className={styles.bottomPillRight}>
-            <BsChatSquareText size={16} />
-          </div>
-        </div>
-      </div>
-    </motion.div>
   );
 }

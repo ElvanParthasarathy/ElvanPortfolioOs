@@ -14,7 +14,7 @@ import WifiMenu from "./WifiMenu";
 import QuickPanel from "./QuickPanel";
 import EditMenu from "./EditMenu";
 
-import styles from "./StatusBar.module.scss";
+import "./StatusBar.css";
 
 interface StatusBarItemProps {
   hideOnMobile?: boolean;
@@ -28,12 +28,12 @@ interface StatusBarItemProps {
 const StatusBarItem = forwardRef(
   (props: StatusBarItemProps, ref: React.ForwardedRef<HTMLDivElement>) => {
     const hide = props.hideOnMobile ? "hidden sm:inline-flex" : "inline-flex";
-    const forceHoverClass = props.forceHover ? styles.forceHover : "";
+    const forceHoverClass = props.forceHover ? "forceHover" : "";
 
     return (
       <div
         ref={ref}
-        className={`hstack space-x-1 h-8 px-3 cursor-default items-center justify-center ${hide} ${styles.topbarItem} ${forceHoverClass} ${props.className || ""
+        className={`hstack space-x-1 h-8 px-3 cursor-default items-center justify-center ${hide} topbarItem ${forceHoverClass} ${props.className || ""
           }`}
         onClick={props.onClick}
         onMouseEnter={props.onMouseEnter}
@@ -253,8 +253,9 @@ const StatusBar = (props: StatusBarProps) => {
   };
 
   return (
-    <div
-      className={`w-full h-[32px] px-2 fixed top-0 left-0 right-0 hstack justify-between border-b select-none ${
+    <>
+      <div
+        className={`w-full h-[32px] px-2 fixed top-0 left-0 right-0 hstack justify-between border-b select-none ${
         props.hide ? "z-0 opacity-0 pointer-events-none" : "z-20 opacity-100"
       } text-sm ${props.forceLightMode ? "text-black" : "text-black dark:text-white"} transition-all duration-300 animate-in slide-in-from-top-full duration-1000 ease-out ${
         props.isMaximized 
@@ -304,38 +305,39 @@ const StatusBar = (props: StatusBarProps) => {
           forceHover={state.showQuickPanel}
           onClick={toggleQuickPanel}
           ref={controlCenterBtnRef}
-          className={`!px-2 space-x-2 ${styles.batteryStatusItem}`}
+          className={`space-x-2 batteryStatusItem`}
         >
           {wifi ? (
             <WifiIcon size={18} />
           ) : (
-            <MdWifiOff size={18} />
+            <svg xmlns="http://www.w3.org/2000/svg" height="18" viewBox="0 -960 960 960" width="18" fill="currentColor"><path d="M790-56 414-434q-47 11-87.5 33T254-346l-84-86q32-32 69-56t79-42l-90-90q-41 21-76.5 46.5T84-516L0-602q32-32 66.5-57.5T140-708l-84-84 56-56 736 736-58 56Zm-381-93.5Q380-179 380-220q0-42 29-71t71-29q42 0 71 29t29 71q0 41-29 70.5T480-120q-42 0-71-29.5ZM716-358l-29-29-29-29-144-144q81 8 151.5 41T790-432l-74 74Zm160-158q-77-77-178.5-120.5T480-680q-21 0-40.5 1.5T400-674L298-776q44-12 89.5-18t92.5-6q142 0 265 53t215 145l-84 86Z"/></svg>
           )}
           <Battery />
         </StatusBarItem>
-
-        {state.showWifiMenu && (
-          <WifiMenu toggleWifiMenu={toggleWifiMenu} btnRef={wifiBtnRef} />
-        )}
-
-        <AnimatePresence>
-          {state.showQuickPanel && (
-            <QuickPanel
-              playing={audioState.playing}
-              toggleAudio={controls.toggle}
-              setVolume={setAudioVolume}
-              setBrightness={setSiteBrightness}
-              toggleQuickPanel={toggleQuickPanel}
-              btnRef={controlCenterBtnRef}
-              shutMac={props.shutMac}
-              sleepMac={props.sleepMac}
-              restartMac={props.restartMac}
-              setLogin={props.setLogin}
-            />
-          )}
-        </AnimatePresence>
       </div>
     </div>
+
+    {state.showWifiMenu && (
+      <WifiMenu toggleWifiMenu={toggleWifiMenu} btnRef={wifiBtnRef} />
+    )}
+
+    <AnimatePresence>
+      {state.showQuickPanel && (
+        <QuickPanel
+          playing={audioState.playing}
+          toggleAudio={controls.toggle}
+          setVolume={setAudioVolume}
+          setBrightness={setSiteBrightness}
+          toggleQuickPanel={toggleQuickPanel}
+          btnRef={controlCenterBtnRef}
+          shutMac={props.shutMac}
+          sleepMac={props.sleepMac}
+          restartMac={props.restartMac}
+          setLogin={props.setLogin}
+        />
+      )}
+    </AnimatePresence>
+    </>
   );
 };
 

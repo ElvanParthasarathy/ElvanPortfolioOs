@@ -1,8 +1,8 @@
 import type { WallpaperData } from "~/types";
 
 const wallpapers: WallpaperData = {
-  day: "img/ui/wallpaper-day.jpg",
-  night: "img/ui/wallpaper-night.jpg"
+  day: "img/ui/thiruvalluvarday.jpg",
+  night: "img/ui/Thiruvalluvarnight.jpg"
 };
 
 export default wallpapers;

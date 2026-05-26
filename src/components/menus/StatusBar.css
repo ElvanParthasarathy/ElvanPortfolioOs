@@ -1,0 +1,70 @@
+/* src/components/menus/StatusBar.css */
+
+.topbarContainer {
+  width: 100%;
+}
+
+/* Material You Active/Hover States for Items */
+.topbarItem {
+  border-radius: 9999px;
+  transition: all 0.15s cubic-bezier(0.4, 0, 0.2, 1);
+  position: relative;
+  overflow: hidden;
+}
+
+.topbarItem:hover,
+.topbarItem.forceHover {
+  background-color: rgba(0, 0, 0, 0.06);
+}
+
+.dark .topbarItem:hover,
+.dark .topbarItem.forceHover {
+  background-color: rgba(255, 255, 255, 0.1);
+}
+
+.topbarItem:active {
+  background-color: rgba(0, 0, 0, 0.16);
+}
+
+.dark .topbarItem:active {
+  background-color: rgba(255, 255, 255, 0.2);
+}
+
+.batteryStatusItem {
+  height: 28px !important;
+  min-width: 58px;
+  padding-left: 12px !important;
+  padding-right: 8px !important;
+  border-radius: 14px;
+  line-height: 0;
+}
+
+.batteryStatusItem svg {
+  position: relative;
+  z-index: 1;
+}
+
+.startBtn {
+  border-radius: 9999px;
+  transition: all 0.15s cubic-bezier(0.4, 0, 0.2, 1);
+  position: relative;
+  overflow: hidden;
+}
+
+.startBtn:hover,
+.startBtn.forceHover {
+  background-color: rgba(0, 0, 0, 0.06);
+}
+
+.dark .startBtn:hover,
+.dark .startBtn.forceHover {
+  background-color: rgba(255, 255, 255, 0.1);
+}
+
+.startBtn:active {
+  background-color: rgba(0, 0, 0, 0.16);
+}
+
+.dark .startBtn:active {
+  background-color: rgba(255, 255, 255, 0.2);
+}

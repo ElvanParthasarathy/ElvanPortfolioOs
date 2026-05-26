@@ -7,22 +7,27 @@
 
 /* Material You Active/Hover States for Items */
 .topbarItem {
-  border-radius: 9999px; /* Pill shape for items */
+  border-radius: 9999px;
+  /* Pill shape for items */
   transition: all 0.15s cubic-bezier(0.4, 0, 0.2, 1);
   position: relative;
   overflow: hidden;
 
-  &:hover, &.forceHover {
+  &:hover,
+  &.forceHover {
     background-color: rgba(0, 0, 0, 0.06);
-    
+
     :global(.dark) & {
       background-color: rgba(255, 255, 255, 0.1);
     }
   }
 
   &:active {
-    transform: scale(0.93);
-    opacity: 0.8;
+    background-color: rgba(0, 0, 0, 0.16);
+
+    :global(.dark) & {
+      background-color: rgba(255, 255, 255, 0.2);
+    }
   }
 }
 
@@ -46,16 +51,20 @@
   position: relative;
   overflow: hidden;
 
-  &:hover, &.forceHover {
+  &:hover,
+  &.forceHover {
     background-color: rgba(0, 0, 0, 0.06);
-    
+
     :global(.dark) & {
       background-color: rgba(255, 255, 255, 0.1);
     }
   }
 
   &:active {
-    transform: scale(0.93);
-    opacity: 0.8;
+    background-color: rgba(0, 0, 0, 0.16);
+
+    :global(.dark) & {
+      background-color: rgba(255, 255, 255, 0.2);
+    }
   }
 }

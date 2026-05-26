@@ -9,11 +9,15 @@ export interface SystemSlice {
   bluetooth: boolean;
   airdrop: boolean;
   fullscreen: boolean;
+  autoArrangeIcons: boolean;
+  alignToGrid: boolean;
   toggleDark: () => void;
   toggleWIFI: () => void;
   toggleBluetooth: () => void;
   toggleAirdrop: () => void;
   toggleFullScreen: (v: boolean) => void;
+  toggleAutoArrange: () => void;
+  toggleAlignToGrid: () => void;
   setVolume: (v: number) => void;
   setBrightness: (v: number) => void;
 }
@@ -26,6 +30,8 @@ export const createSystemSlice: StateCreator<SystemSlice> = (set) => ({
   bluetooth: true,
   airdrop: true,
   fullscreen: false,
+  autoArrangeIcons: false,
+  alignToGrid: true,
   toggleDark: () =>
     set((state) => {
       if (!state.dark) document.documentElement.classList.add("dark");
@@ -40,6 +46,8 @@ export const createSystemSlice: StateCreator<SystemSlice> = (set) => ({
       v ? enterFullScreen() : exitFullScreen();
       return { fullscreen: v };
     }),
+  toggleAutoArrange: () => set((state) => ({ autoArrangeIcons: !state.autoArrangeIcons })),
+  toggleAlignToGrid: () => set((state) => ({ alignToGrid: !state.alignToGrid })),
   setVolume: (v) => set(() => ({ volume: v })),
   setBrightness: (v) => set(() => ({ brightness: v }))
 });

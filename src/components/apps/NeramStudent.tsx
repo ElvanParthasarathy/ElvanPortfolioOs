@@ -2,6 +2,7 @@ import React, { useState, useEffect, useRef } from "react";
 
 export default function NeramStudent() {
   const containerRef = useRef<HTMLDivElement>(null);
+  const iframeRef = useRef<HTMLIFrameElement>(null);
   const [scale, setScale] = useState(1);
   const [loading, setLoading] = useState(true);
 
@@ -27,6 +28,29 @@ export default function NeramStudent() {
     resizeObserver.observe(containerRef.current);
     return () => resizeObserver.disconnect();
   }, []);
+
+  // Watch iframe's <html> for dark class changes and notify parent AppWindow
+  const handleIframeLoad = () => {
+    setLoading(false);
+    try {
+      const iframe = iframeRef.current;
+      if (!iframe?.contentDocument) return;
+      const iframeRoot = iframe.contentDocument.documentElement;
+      
+      // Send initial state
+      const isDark = iframeRoot.classList.contains('dark');
+      window.postMessage({ type: 'IFRAME_THEME_CHANGE', appId: 'neram-student', isDark }, '*');
+
+      // Watch for changes
+      const observer = new MutationObserver(() => {
+        const nowDark = iframeRoot.classList.contains('dark');
+        window.postMessage({ type: 'IFRAME_THEME_CHANGE', appId: 'neram-student', isDark: nowDark }, '*');
+      });
+      observer.observe(iframeRoot, { attributes: true, attributeFilter: ['class'] });
+    } catch (e) {
+      // Cross-origin: can't observe
+    }
+  };
 
   return (
     <div ref={containerRef} className="w-full h-full overflow-hidden bg-[#F5F5F7] dark:bg-[#121212] relative">
@@ -64,9 +88,10 @@ export default function NeramStudent() {
       </div>
 
       <iframe
+        ref={iframeRef}
         src="/neram-v3/index.html"
         title="Neram Student V3"
-        onLoad={() => setLoading(false)}
+        onLoad={handleIframeLoad}
         style={{
           width: scale === 1 ? "100%" : `${100 / scale}%`,
           height: scale === 1 ? "100%" : `${100 / scale}%`,
@@ -83,3 +108,4 @@ export default function NeramStudent() {
     </div>
   );
 }
+

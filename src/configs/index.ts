@@ -6,5 +6,6 @@ import terminal from "./terminal";
 import user from "./user";
 import wallpapers from "./wallpapers";
 import websites from "./websites";
+import { mockFiles } from "./files";
 
-export { apps, bear, appdrawerApps, music, terminal, user, wallpapers, websites };
+export { apps, bear, appdrawerApps, music, terminal, user, wallpapers, websites, mockFiles };

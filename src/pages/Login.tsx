@@ -123,7 +123,7 @@ export default function Login(props: MacActions) {
         <div
           className="size-full flex flex-col justify-between items-center p-5"
           style={{
-            fontFamily: "'Matemasie', sans-serif",
+            fontFamily: '"Product Sans", "Google Sans", "Segoe UI", -apple-system, sans-serif',
             fontWeight: "400",
             fontStyle: "normal",
           }}
