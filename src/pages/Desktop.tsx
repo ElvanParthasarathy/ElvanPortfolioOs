@@ -271,7 +271,16 @@ export default function Desktop(props: MacActions) {
       }, 100);
     };
     window.addEventListener("OPEN_IN_CHROME", handleOpenInChrome as EventListener);
-    return () => window.removeEventListener("OPEN_IN_CHROME", handleOpenInChrome as EventListener);
+    
+    const handleOpenApp = (e: CustomEvent<{ id: string }>) => {
+      openApp(e.detail.id);
+    };
+    window.addEventListener("OPEN_APP", handleOpenApp as EventListener);
+    
+    return () => {
+      window.removeEventListener("OPEN_IN_CHROME", handleOpenInChrome as EventListener);
+      window.removeEventListener("OPEN_APP", handleOpenApp as EventListener);
+    };
   });
 
   const renderAppWindows = () => {

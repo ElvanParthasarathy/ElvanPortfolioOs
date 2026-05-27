@@ -21,7 +21,26 @@
     <link rel="manifest" href="/manifest.json" />
 
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap">
-    <title>macOS Portfolio</title>
+    <title>Portfolio - Elvan</title>
+    <style>
+      body {
+        overscroll-behavior: none;
+      }
+    </style>
+    
+    <script>
+      // Prevent trackpad pinch-to-zoom and gesture zooming on the global OS interface
+      // so it feels like a native OS, while still allowing internal iframe plugins to handle it if they can.
+      document.addEventListener('wheel', function(e) {
+        if (e.ctrlKey) {
+          e.preventDefault();
+        }
+      }, { passive: false });
+      
+      document.addEventListener('gesturestart', function(e) {
+        e.preventDefault();
+      });
+    </script>
     <script>
       // Check if the site is running inside an iframe (like inside your OS)
       if (window.self !== window.top) {

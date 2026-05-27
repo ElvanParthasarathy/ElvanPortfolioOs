@@ -5,9 +5,11 @@ import { useStore } from "~/stores";
 export default function Settings() {
   const [activeTab, setActiveTab] = useState("about");
 
-  const { dark, toggleDark } = useStore((state) => ({
+  const { dark, toggleDark, resumeLink, setResumeLink } = useStore((state) => ({
     dark: state.dark,
-    toggleDark: state.toggleDark
+    toggleDark: state.toggleDark,
+    resumeLink: state.resumeLink,
+    setResumeLink: state.setResumeLink
   }));
 
   const SidebarItem = ({ title, icon, active, onClick }: any) => (
@@ -39,6 +41,7 @@ export default function Settings() {
           
           <div className="text-[11px] font-semibold text-gray-400 dark:text-gray-500 px-5 mt-6 mb-1 uppercase tracking-wider">Preferences</div>
           <SidebarItem title="Personalization" icon="palette-outline" active={activeTab === 'personalization'} onClick={() => setActiveTab('personalization')} />
+
         </div>
       </div>
 
@@ -216,6 +219,7 @@ export default function Settings() {
 
             </div>
           )}
+          
           
         </div>
       </div>

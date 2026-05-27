@@ -1,14 +1,26 @@
 import React, { useState } from "react";
+import { apps } from "~/configs";
+import { useStore } from "~/stores";
 
 const mockFiles = {
-  "Macintosh HD": [
-    { id: "apps", name: "Applications", type: "folder", icon: "appfolder" },
-    { id: "biblio", name: "Bibliothèque", type: "folder", icon: "folder" },
-    { id: "sys", name: "Système", type: "folder", icon: "sysfolder" },
-    { id: "users", name: "Utilisateurs", type: "folder", icon: "userfolder" },
-  ],
   "Applications": [
     { id: "portfolio", name: "Portfolio", type: "file", icon: "app" },
+  ],
+  "Neram": [
+    { id: "neram-student", appId: "neram-student", name: "Neram Student", type: "app" },
+    { id: "neram-admin", appId: "neram-admin", name: "Neram Admin", type: "app" },
+    { id: "older-versions", name: "Older versions", type: "folder", icon: "folder" },
+  ],
+  "Older versions": [
+    { id: "neram-legacy-v1", appId: "neram-legacy-v1", name: "Neram Legacy V1", type: "app" },
+    { id: "neram", appId: "neram", name: "Neram Legacy V2", type: "app" },
+  ],
+  "Elvan Navil": [
+    { id: "navil-app", appId: "elvan", name: "Navil", type: "app" },
+    { id: "elvan-old-version", name: "Old version", type: "folder", icon: "folder" }
+  ],
+  "Old version": [
+    { id: "elvan-legacy", appId: "elvan-legacy", name: "Navil Legacy", type: "app" }
   ],
   "Bureau": [],
   "Documents": [],
@@ -19,6 +31,27 @@ const mockFiles = {
   "Bibliothèque": [],
   "Système": [],
   "Utilisateurs": [],
+  "Work": [
+    { id: "neram-folder", name: "Neram", type: "folder", icon: "folder" },
+    { id: "navil-folder", name: "Elvan Navil", type: "folder", icon: "folder" },
+    { id: "old-portfolio-folder", name: "Old Portfolio", type: "folder", icon: "folder" }
+  ],
+  "About me": [
+    { id: "my-me-image", name: "me.jpg", type: "me-image", icon: "image" },
+    { id: "my-about-me", name: "about-me.txt", type: "about-me", icon: "image" }
+  ],
+  "Resume": [
+    { id: "my-resume", name: "Resume.pdf", type: "resume", icon: "pdf" }
+  ],
+  "Old Portfolio": [
+    { id: "portfolio-legacy", appId: "portfolio", name: "Portfolio Legacy", type: "app" }
+  ],
+  "Trash": [
+    { id: "portfolio-legacy-trash", appId: "portfolio", name: "Portfolio Legacy", type: "app" },
+    { id: "neram-legacy-v1-trash", appId: "neram-legacy-v1", name: "Neram Legacy V1", type: "app" },
+    { id: "neram-trash", appId: "neram", name: "Neram Legacy V2", type: "app" },
+    { id: "elvan-legacy-trash", appId: "elvan-legacy", name: "Navil Legacy", type: "app" }
+  ],
 };
 
 const MacFolderIcon = ({ type = "folder" }: { type?: string }) => {
@@ -92,21 +125,32 @@ const FileIcon = ({ type = "file" }: { type?: string }) => {
   );
 };
 
-const SidebarItem = ({ title, icon, active, onClick }: any) => (
+const SidebarItem = ({ title, icon, active, onClick }: { title: string, icon: string, active: boolean, onClick: () => void }) => (
   <div
-    className={`flex items-center px-3 py-1.5 mx-2 my-1 rounded-full cursor-pointer text-[13px] ${active ? 'bg-black/10 dark:bg-white/10 text-black dark:text-white font-medium' : 'text-gray-700 dark:text-gray-300 hover:bg-black/5 dark:hover:bg-white/5'}`}
+    className={`flex items-center px-3 py-1.5 mx-2 my-1 rounded-lg cursor-pointer text-[13px] ${active ? 'bg-blue-100 dark:bg-blue-900/30 text-blue-700 dark:text-blue-400 font-medium' : 'text-slate-700 dark:text-gray-300 hover:bg-black/5 dark:hover:bg-white/5'}`}
     onClick={onClick}
   >
-    <span className={`i-mdi:${icon} text-lg mr-2 ${active ? 'text-blue-500' : 'text-gray-500 dark:text-gray-400'}`}></span>
+    <span className={`${icon} text-lg mr-3 text-blue-500`}></span>
     <span>{title}</span>
   </div>
 );
 
 export default function FileManager() {
-  const [cdir, setCdir] = useState("Macintosh HD");
+  const [cdir, setCdir] = useState("About me");
   const [searchtxt, setShText] = useState("");
 
   const data = (mockFiles as any)[cdir] || [];
+
+  const getParentDir = (currentDir: string) => {
+    for (const [parent, items] of Object.entries(mockFiles)) {
+      if (items.some((item) => item.type === 'folder' && item.name === currentDir)) {
+        return parent;
+      }
+    }
+    return null;
+  };
+
+  const parentDir = getParentDir(cdir);
 
   return (
     <div className="flex flex-row h-full w-full select-none font-sans rounded-b-lg overflow-hidden bg-transparent">
@@ -121,17 +165,18 @@ export default function FileManager() {
         </div>
 
         <div className="flex flex-col pt-4">
-          <div className="text-[11px] font-semibold text-gray-400 dark:text-gray-500 px-5 mb-1 uppercase tracking-wider">Favoris</div>
-          <SidebarItem title="Applications" icon="apple-keyboard-command" active={cdir === 'Applications'} onClick={() => setCdir('Applications')} />
-          <SidebarItem title="Bureau" icon="monitor" active={cdir === 'Bureau'} onClick={() => setCdir('Bureau')} />
-          <SidebarItem title="Vidéos" icon="film" active={cdir === 'Vidéos'} onClick={() => setCdir('Vidéos')} />
-          <SidebarItem title="Documents" icon="file-document-outline" active={cdir === 'Documents'} onClick={() => setCdir('Documents')} />
-          <SidebarItem title="Téléchargements" icon="arrow-down-circle-outline" active={cdir === 'Téléchargements'} onClick={() => setCdir('Téléchargements')} />
+          <div className="text-[11px] font-semibold text-gray-400 dark:text-gray-500 px-5 mb-1 tracking-wide">Favourites</div>
+          <SidebarItem title="Work" icon="i-mdi:briefcase-outline" active={cdir === 'Work'} onClick={() => setCdir('Work')} />
+          <SidebarItem title="About me" icon="i-mdi:information-outline" active={cdir === 'About me'} onClick={() => setCdir('About me')} />
+          <SidebarItem title="Resume" icon="i-mdi:file-document-outline" active={cdir === 'Resume'} onClick={() => setCdir('Resume')} />
+          <SidebarItem title="Trash" icon="i-mdi:trash-can-outline" active={cdir === 'Trash'} onClick={() => setCdir('Trash')} />
           
-          <div className="text-[11px] font-semibold text-gray-400 dark:text-gray-500 px-5 mt-6 mb-1 uppercase tracking-wider">Emplacements</div>
-          <SidebarItem title="iCloud Drive" icon="cloud-outline" active={cdir === 'iCloud Drive'} onClick={() => setCdir('iCloud Drive')} />
-          <SidebarItem title="Macintosh HD" icon="harddisk" active={cdir === 'Macintosh HD'} onClick={() => setCdir('Macintosh HD')} />
-          <SidebarItem title="AirDrop" icon="wifi" active={cdir === 'AirDrop'} onClick={() => setCdir('AirDrop')} />
+          <div className="text-[11px] font-semibold text-gray-400 dark:text-gray-500 px-5 mt-6 mb-1 tracking-wide">My Projects</div>
+          <SidebarItem title="Neram" icon="i-mdi:folder" active={cdir === 'Neram'} onClick={() => setCdir('Neram')} />
+
+          <div className="text-[11px] font-semibold text-gray-400 dark:text-gray-500 px-5 mt-6 mb-1 tracking-wide">Creations</div>
+          <SidebarItem title="Elvan Navil" icon="i-mdi:folder-star-outline" active={cdir === 'Elvan Navil'} onClick={() => setCdir('Elvan Navil')} />
+          <SidebarItem title="Old Portfolio" icon="i-mdi:folder-clock-outline" active={cdir === 'Old Portfolio'} onClick={() => setCdir('Old Portfolio')} />
         </div>
       </div>
 
@@ -149,11 +194,14 @@ export default function FileManager() {
             <div className="flex items-center space-x-4">
             {/* Back / Forward */}
             <div className="flex items-center text-gray-500 dark:text-gray-400 bg-gray-100 dark:bg-[#2c2c2c] rounded-full overflow-hidden">
-              <button className="px-2 py-1 hover:bg-black/5 dark:hover:bg-white/5 transition-colors" onClick={() => setCdir("Macintosh HD")}>
+              <button 
+                className={`px-2 py-1 transition-colors ${parentDir ? 'hover:bg-black/5 dark:hover:bg-white/5 cursor-pointer' : 'opacity-40 cursor-default'}`} 
+                onClick={() => parentDir && setCdir(parentDir)}
+              >
                 <span className="i-mdi:chevron-left text-2xl block"></span>
               </button>
               <div className="w-[1px] h-4 bg-gray-300 dark:bg-gray-600"></div>
-              <button className="px-2 py-1 opacity-40 cursor-not-allowed hover:bg-black/5 dark:hover:bg-white/5 transition-colors">
+              <button className="px-2 py-1 opacity-40 cursor-default transition-colors">
                 <span className="i-mdi:chevron-right text-2xl block"></span>
               </button>
             </div>
@@ -186,16 +234,36 @@ export default function FileManager() {
               <div
                 key={item.id}
                 className="flex flex-col items-center justify-start cursor-default p-2 rounded-lg hover:bg-black/5 dark:hover:bg-white/10 transition-colors w-[100px]"
-                onDoubleClick={() => item.type === 'folder' && setCdir(item.name)}
+                onDoubleClick={() => {
+                  if (item.type === 'folder') {
+                    setCdir(item.name);
+                  } else if (item.type === 'app') {
+                    window.dispatchEvent(new CustomEvent("OPEN_APP", { detail: { id: item.appId } }));
+                  } else if (item.type === 'resume') {
+                    window.dispatchEvent(new CustomEvent("OPEN_APP", { detail: { id: "resume" } }));
+                  } else if (item.type === 'about-me') {
+                    window.dispatchEvent(new CustomEvent("OPEN_APP", { detail: { id: "about-me" } }));
+                  } else if (item.type === 'me-image') {
+                    window.dispatchEvent(new CustomEvent("OPEN_APP", { detail: { id: "me-image" } }));
+                  }
+                }}
               >
-                <div className="p-1 mb-1">
+                <div className="p-1 mb-1 flex items-center justify-center w-[64px] h-[64px]">
                   {item.type === 'folder' ? (
                     <MacFolderIcon type={item.icon} />
+                  ) : item.type === 'app' ? (
+                    <img src={apps.find((a) => a.id === item.appId)?.img} alt={item.name} className="w-[52px] h-[52px] object-contain drop-shadow-md" />
+                  ) : item.type === 'about-me' ? (
+                    <img src="img/icons/about_me_doc.svg" alt="About Me" className="w-[48px] h-[48px] object-contain drop-shadow-md" />
+                  ) : item.type === 'me-image' ? (
+                    <img src="img/icons/me_image.svg" alt="Me" className="w-[48px] h-[48px] object-contain drop-shadow-md" />
+                  ) : item.type === 'resume' ? (
+                    <img src="img/icons/resume_doc.svg" alt="Resume" className="w-[48px] h-[48px] object-contain drop-shadow-md" />
                   ) : (
                     <FileIcon />
                   )}
                 </div>
-                <span className="text-[13px] text-gray-800 dark:text-gray-200 text-center leading-tight px-1 rounded line-clamp-2">
+                <span className="text-[13px] text-gray-800 dark:text-gray-200 text-center leading-snug px-1 pb-[2px] rounded line-clamp-2">
                   {item.name}
                 </span>
               </div>

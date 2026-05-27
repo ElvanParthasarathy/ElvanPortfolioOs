@@ -1,4 +1,4 @@
-import { ref, get, set } from 'firebase/database';
+import { ref, get, set, update } from 'firebase/database';
 import { db } from '~/firebase';
 
 // ─── Read a section ───
@@ -9,7 +9,7 @@ export async function getPortfolioSection(section) {
 
 // ─── Write/merge a section ───
 export async function updatePortfolioSection(section, data) {
-  await set(ref(db, `portfolio/${section}`), data);
+  await update(ref(db, `portfolio/${section}`), data);
 }
 
 // ─── Seed all data from local portfolioData.js ───

@@ -11,8 +11,50 @@ import FileManager from "~/components/apps/FileManager";
 import Settings from "~/components/apps/Settings";
 import Zoomer from "~/components/apps/Zoomer";
 import Chrome from "~/components/apps/Chrome";
+import ResumeApp from "~/components/apps/Resume";
+import AboutMeApp from "~/components/apps/AboutMe";
+import MeImageApp from "~/components/apps/MeImage";
 
 const apps: AppsData[] = [
+  {
+    id: "me-image",
+    title: "me.jpg",
+    desktop: false,
+    width: 450,
+    height: 600,
+    minWidth: 350,
+    minHeight: 466,
+    show: false,
+    img: "img/icons/me_image.svg",
+    bgClassName: "bg-[#efefef] dark:bg-[#1e1e1e]",
+    content: <MeImageApp />,
+  },
+  {
+    id: "about-me",
+    title: "about-me.txt",
+    desktop: false,
+    width: 450,
+    height: 600,
+    minWidth: 350,
+    minHeight: 466,
+    show: false,
+    img: "img/icons/about_me_doc.svg",
+    bgClassName: "bg-white dark:bg-[#1e1e1e]",
+    content: <AboutMeApp />,
+  },
+  {
+    id: "resume",
+    title: "Resume.pdf",
+    desktop: false,
+    width: 550,
+    height: 780,
+    minWidth: 400,
+    minHeight: 566,
+    show: false,
+    img: "img/icons/resume_doc.svg",
+    bgClassName: "bg-white dark:bg-[#1e1e1e]",
+    content: <ResumeApp />,
+  },
   {
     id: "zoomer",
     title: "Icon Zoomer",

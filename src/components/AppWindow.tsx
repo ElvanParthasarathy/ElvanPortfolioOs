@@ -406,7 +406,37 @@ const Window = (props: WindowProps) => {
               forceDarkMode={actualForceDarkMode}
               onCloseStart={props.onCloseStart}
             />
-            <div className="flex items-center gap-2 flex-1 overflow-hidden pr-32 pointer-events-none">
+            {props.id === 'resume' && (
+              <div className="absolute right-[136px] top-0 h-full flex items-center pointer-events-auto">
+                <button
+                  className={`flex items-center justify-center w-8 h-8 rounded hover:bg-black/10 active:bg-black/20 dark:hover:bg-white/10 dark:active:bg-white/20 transition-colors outline-none ${actualForceDarkMode ? 'text-white' : (actualForceLightMode ? 'text-gray-700' : 'text-c-700')}`}
+                  title="Download Resume"
+                  onClick={(e) => {
+                    e.stopPropagation();
+                    const link = useStore.getState().resumeLink;
+                    if (!link) return;
+                    const match = link.match(/\/d\/([a-zA-Z0-9_-]+)/);
+                    if (match && match[1]) {
+                      const iframe = document.createElement('iframe');
+                      iframe.style.display = 'none';
+                      iframe.src = `https://drive.google.com/uc?export=download&id=${match[1]}`;
+                      document.body.appendChild(iframe);
+                      setTimeout(() => document.body.removeChild(iframe), 5000);
+                    } else {
+                      window.open(link, "_blank");
+                    }
+                  }}
+                  onTouchEnd={(e) => { e.stopPropagation(); }}
+                >
+                  <svg viewBox="0 0 24 24" width="16" height="16" stroke="currentColor" strokeWidth="2" fill="none" strokeLinecap="round" strokeLinejoin="round">
+                    <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                    <polyline points="7 10 12 15 17 10"></polyline>
+                    <line x1="12" y1="15" x2="12" y2="3"></line>
+                  </svg>
+                </button>
+              </div>
+            )}
+            <div className={`flex items-center gap-2 flex-1 overflow-hidden pointer-events-none ${props.id === 'resume' ? 'pr-44' : 'pr-32'}`}>
               {props.img && (
                 <img src={props.img} alt={props.title} className="w-4 h-4 object-contain opacity-90" />
               )}

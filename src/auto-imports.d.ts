@@ -6,6 +6,7 @@
 export {}
 declare global {
   const About: typeof import('./components/apps/LegacyPortfolio/pages/About')['default']
+  const AboutMe: typeof import('./components/apps/AboutMe')['default']
   const AppDrawer: typeof import('./components/AppDrawer')['default']
   const AppWindow: typeof import('./components/AppWindow')['default']
   const AppleMusic: typeof import('./components/apps/AppleMusic')['default']
@@ -27,6 +28,7 @@ declare global {
   const Home: typeof import('./components/apps/LegacyPortfolio/pages/Home')['default']
   const LegacyApp: typeof import('./components/apps/LegacyPortfolio/LegacyApp')['default']
   const LegacyPortfolio: typeof import('./components/apps/LegacyPortfolio')['default']
+  const MeImage: typeof import('./components/apps/MeImage')['default']
   const MenuItem: typeof import('./components/menus/base')['MenuItem']
   const MenuItemGroup: typeof import('./components/menus/base')['MenuItemGroup']
   const Mozhika: typeof import('./components/apps/Mozhika')['default']
@@ -37,6 +39,7 @@ declare global {
   const Notepad: typeof import('./components/apps/Notepad')['default']
   const PortfolioWindow: typeof import('./components/apps/PortfolioWindow')['default']
   const QuickPanel: typeof import('./components/menus/QuickPanel')['default']
+  const Resume: typeof import('./components/apps/Resume')['default']
   const Safari: typeof import('./components/apps/Safari')['default']
   const Search: typeof import('./components/Search')['default']
   const Settings: typeof import('./components/apps/Settings')['default']
