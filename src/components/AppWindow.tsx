@@ -49,6 +49,7 @@ interface WindowProps extends TrafficProps {
   min: boolean;
   bgClassName?: string;
   forceLightMode?: boolean;
+  forceDarkMode?: boolean;
   mobileDarkOnly?: boolean;
   width?: number;
   height?: number;
@@ -69,13 +70,15 @@ interface WindowState {
   y: number;
 }
 
-const WindowsControls = ({ id, close, aspectRatio, max, setMax, setMin, setClosing, forceLightMode, onCloseStart }: TrafficProps & { setClosing: (b: boolean) => void, forceLightMode?: boolean, onCloseStart?: (id: string) => void }) => {
+const WindowsControls = ({ id, close, aspectRatio, max, setMax, setMin, setClosing, forceLightMode, forceDarkMode, onCloseStart }: TrafficProps & { setClosing: (b: boolean) => void, forceLightMode?: boolean, forceDarkMode?: boolean, onCloseStart?: (id: string) => void }) => {
   const disableMax = aspectRatio !== undefined;
   
-  const textColor = forceLightMode ? 'text-gray-700' : 'text-c-700';
-  const hoverEffect = forceLightMode 
-    ? 'hover:bg-black/10 active:bg-black/20' 
-    : 'hover:bg-black/10 active:bg-black/20 dark:hover:bg-white/10 dark:active:bg-white/20';
+  const textColor = forceDarkMode ? 'text-white' : (forceLightMode ? 'text-gray-700' : 'text-c-700');
+  const hoverEffect = forceDarkMode 
+    ? 'hover:bg-white/10 active:bg-white/20' 
+    : (forceLightMode 
+      ? 'hover:bg-black/10 active:bg-black/20' 
+      : 'hover:bg-black/10 active:bg-black/20 dark:hover:bg-white/10 dark:active:bg-white/20');
 
   const closeWindow = (e: React.MouseEvent | React.TouchEvent): void => {
     e.stopPropagation();
@@ -249,6 +252,7 @@ const Window = (props: WindowProps) => {
   
   let actualBgClass = props.bgClassName || 'bg-slate-100 dark:bg-[#1a1b26]';
   let actualForceLightMode = props.forceLightMode;
+  let actualForceDarkMode = props.forceDarkMode;
 
   // 1. If this app is mobileDarkOnly and we are on desktop, force light mode (ignore iframe theme)
   if (props.mobileDarkOnly && !isMobileMode) {
@@ -365,6 +369,7 @@ const Window = (props: WindowProps) => {
               close={props.close}
               setClosing={setClosing}
               forceLightMode={actualForceLightMode}
+              forceDarkMode={actualForceDarkMode}
               onCloseStart={props.onCloseStart}
             />
           </div>
@@ -380,6 +385,7 @@ const Window = (props: WindowProps) => {
               close={props.close}
               setClosing={setClosing}
               forceLightMode={actualForceLightMode}
+              forceDarkMode={actualForceDarkMode}
               onCloseStart={props.onCloseStart}
             />
           </div>
@@ -397,13 +403,14 @@ const Window = (props: WindowProps) => {
               close={props.close}
               setClosing={setClosing}
               forceLightMode={actualForceLightMode}
+              forceDarkMode={actualForceDarkMode}
               onCloseStart={props.onCloseStart}
             />
             <div className="flex items-center gap-2 flex-1 overflow-hidden pr-32 pointer-events-none">
               {props.img && (
                 <img src={props.img} alt={props.title} className="w-4 h-4 object-contain opacity-90" />
               )}
-              <span className={`font-medium text-sm select-none overflow-hidden text-ellipsis whitespace-nowrap ${actualForceLightMode ? 'text-gray-700' : 'text-c-700'}`}>
+              <span className={`font-medium text-sm select-none overflow-hidden text-ellipsis whitespace-nowrap ${actualForceDarkMode ? 'text-white' : (actualForceLightMode ? 'text-gray-700' : 'text-c-700')}`}>
                 {props.title}
               </span>
             </div>

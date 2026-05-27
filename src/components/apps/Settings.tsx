@@ -1,361 +1,222 @@
 import React, { useState } from "react";
-import data from "~/configs/settingsData.json";
 import { wallpapers } from "~/configs";
 import { useStore } from "~/stores";
 
 export default function Settings() {
-  const [page, setPage] = useState("System"); // default System
-  const [nav, setNav] = useState("");
-  const [updating, setUpdating] = useState(false);
-  const [upmodalOpen, setUpmodalOpen] = useState(false);
+  const [activeTab, setActiveTab] = useState("about");
 
   const { dark, toggleDark } = useStore((state) => ({
     dark: state.dark,
     toggleDark: state.toggleDark
   }));
 
-  const userName = "User";
+  const SidebarItem = ({ title, icon, active, onClick }: any) => (
+    <div
+      className={`flex items-center px-3 py-1.5 mx-2 my-1 rounded-full cursor-pointer text-[13px] ${active ? 'bg-black/10 dark:bg-white/10 text-black dark:text-white font-medium' : 'text-gray-700 dark:text-gray-300 hover:bg-black/5 dark:hover:bg-white/5'}`}
+      onClick={onClick}
+    >
+      <span className={`i-mdi:${icon} text-lg mr-2 ${active ? 'text-blue-500' : 'text-gray-500 dark:text-gray-400'}`}></span>
+      <span>{title}</span>
+    </div>
+  );
 
   return (
-    <div className="settingsApp flex flex-col h-full w-full select-none font-sans rounded-b-lg overflow-hidden bg-[var(--fakeMica)] text-[var(--txt-col)]">
-      <div className="windowScreen flex flex-col flex-grow">
-        <div className="restWindow flex-grow flex flex-col bg-[var(--bg1)] h-full relative">
-          <nav className={nav}>
-            <div className="nav_top">
-              <div className="account" onClick={() => setPage("Accounts")}>
-                <img
-                  src="/img/settings/defAccount.webp"
-                  alt=""
-                  height={60}
-                  width={60}
-                  onError={(e:any) => e.target.style.display='none'}
-                />
-                <div>
-                  <p>{userName}</p>
-                  <p>Local Account</p>
+    <div className="flex flex-row h-full w-full bg-transparent text-gray-800 dark:text-gray-100 font-sans select-none overflow-hidden rounded-b-lg">
+      
+      {/* Full-height Sidebar (Mac Style) */}
+      <div className="w-[220px] bg-gray-100 dark:bg-[#282829] border-r-[0.5px] border-black/[0.03] dark:border-white/[0.02] flex flex-col shrink-0">
+        
+        {/* Sidebar Title Bar */}
+        <div className="window-bar h-[34px] shrink-0 flex items-center px-3 gap-2 select-none">
+          <img src="img/icons/settings.png" alt="Settings" className="w-4 h-4 object-contain" />
+          <span className="text-xs font-medium text-gray-800 dark:text-gray-200">Settings</span>
+        </div>
+
+        <div className="flex flex-col pt-4">
+          <div className="text-[11px] font-semibold text-gray-400 dark:text-gray-500 px-5 mb-1 uppercase tracking-wider">System</div>
+          <SidebarItem title="About this OS" icon="information-outline" active={activeTab === 'about'} onClick={() => setActiveTab('about')} />
+          <SidebarItem title="Tech Stack" icon="code-tags" active={activeTab === 'tech'} onClick={() => setActiveTab('tech')} />
+          
+          <div className="text-[11px] font-semibold text-gray-400 dark:text-gray-500 px-5 mt-6 mb-1 uppercase tracking-wider">Preferences</div>
+          <SidebarItem title="Personalization" icon="palette-outline" active={activeTab === 'personalization'} onClick={() => setActiveTab('personalization')} />
+        </div>
+      </div>
+
+      {/* Main Content Area */}
+      <div className="flex-1 flex flex-col min-w-0 bg-white dark:bg-[#1e1e1e] h-full overflow-y-auto custom-scrollbar relative">
+        <div className="p-10 max-w-3xl w-full mx-auto">
+          
+          {/* About Tab */}
+          {activeTab === "about" && (
+            <div className="animate-entry flex flex-col gap-8">
+              <div>
+                <h1 className="text-3xl font-bold mb-2 text-gray-900 dark:text-white">About this OS</h1>
+                <p className="text-gray-500 dark:text-gray-400">Elvan Parthasarathy's Interactive Portfolio</p>
+              </div>
+
+              <div className="bg-gray-50 dark:bg-[#2d2d32] p-6 rounded-xl border border-gray-200 dark:border-gray-700/50">
+                <div className="flex items-center gap-4">
+                  <div className="w-16 h-16 rounded-full bg-blue-100 dark:bg-blue-900/40 flex items-center justify-center overflow-hidden shrink-0 shadow-sm">
+                     <img src="img/ui/jaiprofile.webp" alt="Elvan" className="w-full h-full object-cover" />
+                  </div>
+                  <div>
+                    <h3 className="text-xl font-semibold text-gray-900 dark:text-white">Elvan Parthasarathy</h3>
+                  </div>
                 </div>
               </div>
-              <input
-                type="text"
-                className="search"
-                placeholder="Find a setting "
-                name="search"
-              />
-            </div>
-            <div className="nav_bottom win11Scroll">
-              {Object.keys(data).map((e) => {
-                return (
-                  <div
-                    key={e}
-                    className={`navLink ${e === page ? "selected" : ""}`}
-                    onClick={() => setPage(e)}
-                  >
-                    <img
-                      src={`/img/settings/${e}.webp`}
-                      alt=""
-                      height={16}
-                      width={16}
-                      onError={(e:any) => e.target.style.display='none'}
-                    />
-                    {e}
+
+              <div>
+                <h3 className="text-lg font-semibold mb-3 text-gray-900 dark:text-white">System Information</h3>
+                <div className="bg-gray-50 dark:bg-[#2d2d32] rounded-xl border border-gray-200 dark:border-gray-700/50 divide-y divide-gray-200 dark:divide-gray-700/50">
+                  <div className="flex justify-between px-6 py-4">
+                    <span className="text-gray-500 dark:text-gray-400">Version</span>
+                    <span className="font-medium">2.0.0 (Web OS)</span>
                   </div>
-                );
-              })}
-              <div className="marker"></div>
-            </div>
-          </nav>
-
-          {Object.keys(data).map((e) => {
-            return (
-              page === e && (
-                <main key={e}>
-                  <h1>{e}</h1>
-                  <div className="tilesCont win11Scroll">
-                    {(data as any)[e].map((item: any, i: number) => {
-                      switch (item.type) {
-                        case "sysTop":
-                          return (
-                            <div key={i} className={item.type}>
-                              <div className="left">
-                                <img
-                                  src={dark ? wallpapers.night : wallpapers.day}
-                                  alt=""
-                                  className="device_img"
-                                />
-                                <div className="column_device">
-                                  <p className="device_name">Computer</p>
-                                  <p className="device_model">Portfolio</p>
-                                  <p className="device_rename">Rename</p>
-                                </div>
-                              </div>
-                              <div className="right">
-                                <div className="column">
-                                  <img
-                                    src="https://upload.wikimedia.org/wikipedia/commons/2/25/Microsoft_icon.svg"
-                                    height={20}
-                                    alt=""
-                                  />
-                                  <p>
-                                    Microsoft 365
-                                    <br />
-                                    <span className="column_lower">
-                                      View benefits
-                                    </span>
-                                  </p>
-                                </div>
-                                <div
-                                  className="column"
-                                  onClick={() => setPage("Windows Update")}
-                                >
-                                  <img
-                                    src="/img/settings/Windows Update.webp"
-                                    alt=""
-                                    height={20}
-                                    onError={(e:any) => e.target.style.display='none'}
-                                  />
-                                  <p>
-                                    Windows Update
-                                    <br />
-                                    <span className="column_lower">
-                                      You're up to date
-                                    </span>
-                                  </p>
-                                </div>
-                              </div>
-                            </div>
-                          );
-                        case "netTop":
-                          return (
-                            <div key={i} className="netTop">
-                              <div>
-                                <img
-                                  src="/img/settings/wifi.png"
-                                  alt=""
-                                  height={100}
-                                  onError={(e:any) => e.target.style.display='none'}
-                                />
-                                <div>
-                                  <h2 className="font-medium text-lg">WiFi</h2>
-                                  <p>Connected, secured</p>
-                                </div>
-                              </div>
-                              <div className="box">
-                                <span className="settingsIcon"></span>
-                                <div>
-                                  <h3>Properties</h3>
-                                  <p>Public network 5 Ghz</p>
-                                </div>
-                              </div>
-                              <div className="box">
-                                <span className="settingsIcon"></span>
-                                <div>
-                                  <h3>Data Usage</h3>
-                                  <p>
-                                    {Math.round(Math.random() * 100)}GB, last 30
-                                    days
-                                  </p>
-                                </div>
-                              </div>
-                            </div>
-                          );
-                        case "personaliseTop":
-                          return (
-                            <div key={i} className="personaliseTop">
-                              <img
-                                className="mainImg"
-                                src={dark ? wallpapers.night : wallpapers.day}
-                                alt=""
-                              />
-                              <div>
-                                <h3>Select a theme to apply</h3>
-                                <div className="bgBox flex">
-                                  <div className={`w-1/3 p-1 cursor-pointer border-2 ${!dark ? 'border-blue-500' : 'border-transparent'}`} onClick={() => dark && toggleDark()}>
-                                    <img src={wallpapers.day} className="w-full h-full object-cover rounded" alt="Light Theme" />
-                                  </div>
-                                  <div className={`w-1/3 p-1 cursor-pointer border-2 ${dark ? 'border-blue-500' : 'border-transparent'}`} onClick={() => !dark && toggleDark()}>
-                                    <img src={wallpapers.night} className="w-full h-full object-cover rounded" alt="Dark Theme" />
-                                  </div>
-                                </div>
-                              </div>
-                            </div>
-                          );
-                        case "accountsTop":
-                          return (
-                            <div key={i} className="accountsTop ">
-                              <img
-                                src="/img/settings/defAccount.webp"
-                                alt=""
-                                width={90}
-                                onError={(e:any) => e.target.style.display='none'}
-                              />
-                              <div>
-                                <p>{userName.toUpperCase()}</p>
-                                <p>Local Account</p>
-                                <p>Administrator</p>
-                              </div>
-                            </div>
-                          );
-                        case "timeTop":
-                          return (
-                            <div key={i} className="timeTop">
-                              <h1>
-                                {new Date().toLocaleTimeString("en-US", {
-                                  hour: "numeric",
-                                  minute: "numeric",
-                                  hour12: true,
-                                })}
-                              </h1>
-                            </div>
-                          );
-                        case "langSwitcher":
-                          return (
-                            <div key={i} className="tile langSwitcherTile">
-                              <span className="settingsIcon"></span>
-                              <div className="tile_content">
-                                <p>Windows display language</p>
-                                <p className="tile_desc">
-                                  Windows features like Settings and File
-                                  Explorer will appear in this language
-                                </p>
-                              </div>
-                            </div>
-                          );
-                        case "updateTop":
-                          return (
-                            <div key={i} className="updateTop">
-                              <div className="left">
-                                <img
-                                  src="/img/settings/update.png"
-                                  width={90}
-                                  alt=""
-                                  onError={(e:any) => e.target.style.display='none'}
-                                />
-                                <div>
-                                  <h2>You're up to date</h2>
-                                  <p>Last checked: Today</p>
-                                </div>
-                              </div>
-                              <div className="right">
-                                <div
-                                  className="btn cursor-pointer bg-[var(--clrPrm)] text-[var(--alt-txt)] px-4 py-2 rounded"
-                                  onClick={() => {
-                                    setUpdating(true);
-                                    setTimeout(() => {
-                                      setUpdating(false);
-                                      setUpmodalOpen(true);
-                                    }, Math.random() * 2000);
-                                  }}
-                                >
-                                  {updating
-                                    ? "Checking for updates..."
-                                    : "Check for updates"}
-                                </div>
-                              </div>
-                            </div>
-                          );
-
-                        case "subHeading":
-                        case "spacer":
-                          return (
-                            <div key={i} className={item.type}>
-                              {item.name}
-                            </div>
-                          );
-                        case "tile":
-                        case "tile square":
-                        case "tile thin-blue":
-                          return (
-                            <div key={i} className={item.type}>
-                              <span className="settingsIcon">{item.icon}</span>
-                              <div>
-                                <p>{item.name}</p>
-                                <p className="tile_desc">{item.desc}</p>
-                              </div>
-                            </div>
-                          );
-                        default:
-                          return null;
-                      }
-                    })}
+                  <div className="flex justify-between px-6 py-4">
+                    <span className="text-gray-500 dark:text-gray-400">Device Model</span>
+                    <span className="font-medium">Web Browser Virtual Machine</span>
                   </div>
-                </main>
-              )
-            );
-          })}
-
-          {upmodalOpen && (
-            <>
-              <div className="absolute z-30 bg-black bg-opacity-60 h-full w-full top-0 left-0"></div>
-
-              <div
-                className="absolute top-[50%] left-[50%] z-50 rounded"
-                style={{
-                  transform: `translateX(-50%) translateY(-50%)`,
-                  background: `var(--wintheme)`,
-                  padding: `1.5rem`,
-                }}
-              >
-                <h1
-                  style={{
-                    marginBottom: `10px`,
-                  }}
-                  className="text-2xl font-semibold"
-                >
-                  Restart required
-                </h1>
-                <p>
-                  Some changes will not take effect until you restart your
-                  device.
-                </p>
-
-                <div
-                  className="flex"
-                  style={{
-                    marginTop: `14px`,
-                  }}
-                >
-                  <button
-                    style={{
-                      padding: "10px",
-                      backgroundColor: "var(--clrPrm)",
-                      color: "var(--alt-txt)",
-                      marginRight: "10px",
-                    }}
-                    onClick={() => {
-                      window.location.reload();
-                    }}
-                    className="flex-1 rounded border-none hover:opacity-95 cursor-pointer"
-                  >
-                    Restart now
-                  </button>
-                  <button
-                    style={{
-                      padding: "10px",
-                      color: "var(--sat-txt)",
-                    }}
-                    className="flex-1 rounded border border-gray-400 cursor-pointer"
-                    onClick={() => {
-                      setUpmodalOpen(false);
-                    }}
-                  >
-                    Restart later
-                  </button>
+                  <div className="flex justify-between px-6 py-4">
+                    <span className="text-gray-500 dark:text-gray-400">Developer</span>
+                    <span className="font-medium">ElvanParthasarathy</span>
+                  </div>
                 </div>
               </div>
-            </>
+            </div>
           )}
 
-          <div className="navMenuBtn" onClick={() => setNav(nav ? "" : "open")}>
-            <svg
-              xmlns="http://www.w3.org/2000/svg"
-              fill="currentColor"
-              viewBox="0 0 48 48"
-              width={24}
-              height={24}
-            >
-              <path d="M5.5 9a1.5 1.5 0 1 0 0 3h37a1.5 1.5 0 1 0 0-3h-37zm0 13.5a1.5 1.5 0 1 0 0 3h37a1.5 1.5 0 1 0 0-3h-37zm0 13.5a1.5 1.5 0 1 0 0 3h37a1.5 1.5 0 1 0 0-3h-37z" />
-            </svg>
-          </div>
+          {/* Tech Stack Tab */}
+          {activeTab === "tech" && (
+            <div className="animate-entry flex flex-col gap-8">
+              <div>
+                <h1 className="text-3xl font-bold mb-2 text-gray-900 dark:text-white">Tech Stack</h1>
+                <p className="text-gray-500 dark:text-gray-400">The components and tools powering this experience</p>
+              </div>
+
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                
+                {/* React */}
+                <div className="flex items-center gap-4 bg-gray-50 dark:bg-[#2d2d32] p-4 rounded-xl border border-gray-200 dark:border-gray-700/50 hover:border-gray-300 dark:hover:border-gray-600 transition-colors">
+                  <div className="w-12 h-12 rounded-lg bg-white dark:bg-[#1a1c24] border border-gray-100 dark:border-white/5 flex items-center justify-center shrink-0 shadow-sm">
+                    <span className="i-mdi:react text-blue-500 text-2xl" />
+                  </div>
+                  <div>
+                    <h4 className="font-semibold text-gray-900 dark:text-white">React 18</h4>
+                    <p className="text-xs text-gray-500 dark:text-gray-400 mt-0.5">UI Component Library</p>
+                  </div>
+                </div>
+
+                {/* Vite */}
+                <div className="flex items-center gap-4 bg-gray-50 dark:bg-[#2d2d32] p-4 rounded-xl border border-gray-200 dark:border-gray-700/50 hover:border-gray-300 dark:hover:border-gray-600 transition-colors">
+                  <div className="w-12 h-12 rounded-lg bg-white dark:bg-[#1a1c24] border border-gray-100 dark:border-white/5 flex items-center justify-center shrink-0 shadow-sm">
+                    <span className="i-mdi:lightning-bolt text-yellow-500 text-2xl" />
+                  </div>
+                  <div>
+                    <h4 className="font-semibold text-gray-900 dark:text-white">Vite</h4>
+                    <p className="text-xs text-gray-500 dark:text-gray-400 mt-0.5">Next Generation Frontend Tooling</p>
+                  </div>
+                </div>
+
+                {/* Tailwind */}
+                <div className="flex items-center gap-4 bg-gray-50 dark:bg-[#2d2d32] p-4 rounded-xl border border-gray-200 dark:border-gray-700/50 hover:border-gray-300 dark:hover:border-gray-600 transition-colors">
+                  <div className="w-12 h-12 rounded-lg bg-white dark:bg-[#1a1c24] border border-gray-100 dark:border-white/5 flex items-center justify-center shrink-0 shadow-sm">
+                    <span className="i-mdi:tailwind text-cyan-400 text-2xl" />
+                  </div>
+                  <div>
+                    <h4 className="font-semibold text-gray-900 dark:text-white">Tailwind CSS</h4>
+                    <p className="text-xs text-gray-500 dark:text-gray-400 mt-0.5">Utility-first CSS Framework</p>
+                  </div>
+                </div>
+
+                {/* Zustand */}
+                <div className="flex items-center gap-4 bg-gray-50 dark:bg-[#2d2d32] p-4 rounded-xl border border-gray-200 dark:border-gray-700/50 hover:border-gray-300 dark:hover:border-gray-600 transition-colors">
+                  <div className="w-12 h-12 rounded-lg bg-white dark:bg-[#1a1c24] border border-gray-100 dark:border-white/5 flex items-center justify-center shrink-0 shadow-sm">
+                    <span className="i-mdi:bear text-orange-800 dark:text-orange-300 text-2xl" />
+                  </div>
+                  <div>
+                    <h4 className="font-semibold text-gray-900 dark:text-white">Zustand</h4>
+                    <p className="text-xs text-gray-500 dark:text-gray-400 mt-0.5">State Management</p>
+                  </div>
+                </div>
+
+                {/* Framer Motion */}
+                <div className="flex items-center gap-4 bg-gray-50 dark:bg-[#2d2d32] p-4 rounded-xl border border-gray-200 dark:border-gray-700/50 hover:border-gray-300 dark:hover:border-gray-600 transition-colors">
+                  <div className="w-12 h-12 rounded-lg bg-white dark:bg-[#1a1c24] border border-gray-100 dark:border-white/5 flex items-center justify-center shrink-0 shadow-sm">
+                    <span className="i-mdi:animation-play text-pink-500 text-2xl" />
+                  </div>
+                  <div>
+                    <h4 className="font-semibold text-gray-900 dark:text-white">Framer Motion</h4>
+                    <p className="text-xs text-gray-500 dark:text-gray-400 mt-0.5">Animation Library</p>
+                  </div>
+                </div>
+
+                {/* TypeScript */}
+                <div className="flex items-center gap-4 bg-gray-50 dark:bg-[#2d2d32] p-4 rounded-xl border border-gray-200 dark:border-gray-700/50 hover:border-gray-300 dark:hover:border-gray-600 transition-colors">
+                  <div className="w-12 h-12 rounded-lg bg-white dark:bg-[#1a1c24] border border-gray-100 dark:border-white/5 flex items-center justify-center shrink-0 shadow-sm">
+                    <span className="i-mdi:language-typescript text-blue-600 text-2xl" />
+                  </div>
+                  <div>
+                    <h4 className="font-semibold text-gray-900 dark:text-white">TypeScript</h4>
+                    <p className="text-xs text-gray-500 dark:text-gray-400 mt-0.5">Static Type Checking</p>
+                  </div>
+                </div>
+
+              </div>
+            </div>
+          )}
+
+          {/* Personalization Tab */}
+          {activeTab === "personalization" && (
+            <div className="animate-entry flex flex-col gap-8">
+              <div>
+                <h1 className="text-3xl font-bold mb-2 text-gray-900 dark:text-white">Personalization</h1>
+                <p className="text-gray-500 dark:text-gray-400">Customize your workspace</p>
+              </div>
+
+              <div>
+                <h3 className="text-lg font-semibold mb-3 text-gray-900 dark:text-white">Appearance</h3>
+                <div className="bg-gray-50 dark:bg-[#2d2d32] p-6 rounded-xl border border-gray-200 dark:border-gray-700/50">
+                  <p className="text-sm text-gray-600 dark:text-gray-300 mb-5">
+                    Select a theme mode to apply globally across the OS.
+                  </p>
+                  
+                  <div className="flex gap-4">
+                    <div 
+                      onClick={() => dark && toggleDark()}
+                      className={`flex-1 flex flex-col gap-2 cursor-pointer group`}
+                    >
+                      <div className={`aspect-video rounded-lg overflow-hidden border-2 transition-colors shadow-sm ${!dark ? 'border-blue-500 dark:border-blue-400' : 'border-gray-200 dark:border-gray-700 group-hover:border-gray-300 dark:group-hover:border-gray-600'}`}>
+                        <img src={wallpapers.day} className="w-full h-full object-cover" alt="Light Theme" />
+                      </div>
+                      <div className="flex items-center justify-center gap-2">
+                        <div className={`w-4 h-4 rounded-full border-2 flex items-center justify-center ${!dark ? 'border-blue-500 dark:border-blue-400' : 'border-gray-300 dark:border-gray-600'}`}>
+                          {!dark && <div className="w-2 h-2 bg-blue-500 dark:bg-blue-400 rounded-full" />}
+                        </div>
+                        <span className={`text-sm font-medium ${!dark ? 'text-gray-900 dark:text-white' : 'text-gray-500 dark:text-gray-400'}`}>Light Mode</span>
+                      </div>
+                    </div>
+
+                    <div 
+                      onClick={() => !dark && toggleDark()}
+                      className={`flex-1 flex flex-col gap-2 cursor-pointer group`}
+                    >
+                      <div className={`aspect-video rounded-lg overflow-hidden border-2 transition-colors shadow-sm ${dark ? 'border-blue-500 dark:border-blue-400' : 'border-gray-200 dark:border-gray-700 group-hover:border-gray-300 dark:group-hover:border-gray-600'}`}>
+                        <img src={wallpapers.night} className="w-full h-full object-cover" alt="Dark Theme" />
+                      </div>
+                      <div className="flex items-center justify-center gap-2">
+                        <div className={`w-4 h-4 rounded-full border-2 flex items-center justify-center ${dark ? 'border-blue-500 dark:border-blue-400' : 'border-gray-300 dark:border-gray-600'}`}>
+                          {dark && <div className="w-2 h-2 bg-blue-500 dark:bg-blue-400 rounded-full" />}
+                        </div>
+                        <span className={`text-sm font-medium ${dark ? 'text-gray-900 dark:text-white' : 'text-gray-500 dark:text-gray-400'}`}>Dark Mode</span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+            </div>
+          )}
+          
         </div>
       </div>
     </div>

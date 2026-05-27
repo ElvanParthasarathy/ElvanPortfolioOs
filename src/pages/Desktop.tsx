@@ -276,7 +276,7 @@ export default function Desktop(props: MacActions) {
 
   const renderAppWindows = () => {
     return apps.map((app) => {
-      if (app.desktop && state.showApps[app.id]) {
+      if (app.id !== "appdrawer" && state.showApps[app.id]) {
 
 
         const props = {
@@ -289,6 +289,7 @@ export default function Desktop(props: MacActions) {
           aspectRatio: app.aspectRatio,
           bgClassName: app.bgClassName,
           forceLightMode: app.forceLightMode,
+          forceDarkMode: app.forceDarkMode,
           mobileDarkOnly: app.mobileDarkOnly,
           img: app.img,
           x: app.x,

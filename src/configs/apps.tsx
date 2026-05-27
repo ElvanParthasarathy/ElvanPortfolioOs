@@ -188,6 +188,7 @@ const apps: AppsData[] = [
     desktop: true,
     img: "img/icons/terminal.png",
     bgClassName: "bg-gray-800",
+    forceDarkMode: true,
     content: <Terminal />,
   },
 ];
