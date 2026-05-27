@@ -8,11 +8,23 @@ import NeramAdmin from "~/components/apps/NeramAdmin";
 import ElvanLegacy from "~/components/apps/ElvanLegacy";
 import Elvan from "~/components/apps/Elvan";
 import FileManager from "~/components/apps/FileManager";
-import Notepad from "~/components/apps/Notepad";
-import Whiteboard from "~/components/apps/Whiteboard";
 import Settings from "~/components/apps/Settings";
+import Zoomer from "~/components/apps/Zoomer";
+import Chrome from "~/components/apps/Chrome";
 
 const apps: AppsData[] = [
+  {
+    id: "zoomer",
+    title: "Icon Zoomer",
+    desktop: true,
+    width: 600,
+    height: 500,
+    show: false,
+    y: -20,
+    img: "img/icons/NOTES.webp",
+    bgClassName: "bg-white dark:bg-[#1e1e1e]",
+    content: <Zoomer />,
+  },
   {
     id: "appdrawer",
     title: "AppDrawer",
@@ -21,33 +33,21 @@ const apps: AppsData[] = [
   },
   {
     id: "files",
-    title: "Explorer",
+    title: "MyFiles",
     desktop: true,
     width: 860,
     height: 550,
     show: false,
     y: -40,
-    img: "img/icons/win/explorer.png",
-    bgClassName: "bg-white dark:bg-gray-900",
-    content: <FileManager />,
-  },
-  {
-    id: "notepad",
-    title: "Notepad",
-    desktop: true,
-    width: 600,
-    height: 400,
-    show: false,
-    y: -20,
-    img: "img/icons/notepad.png",
+    img: "img/icons/image_processed.png",
     bgClassName: "bg-white dark:bg-[#1e1e1e]",
-    content: <Notepad />,
+    content: <FileManager />,
   },
 
   {
     id: "settings",
     title: "Settings",
-    desktop: true,
+    desktop: false,
     width: 700,
     height: 500,
     show: false,
@@ -59,15 +59,15 @@ const apps: AppsData[] = [
   },
 
   {
-    id: "typora",
-    title: "Typora",
+    id: "mozhika",
+    title: "Mozhika",
     desktop: true,
     width: 600,
     height: 580,
     y: -20,
-    img: "img/icons/typora.png",
+    img: "img/icons/NOTES_processed.png",
     bgClassName: "bg-white dark:bg-[#1e1e1e]",
-    content: <Typora />,
+    content: <Mozhika />,
   },
   {
     id: "portfolio",
@@ -169,16 +169,18 @@ const apps: AppsData[] = [
     content: <NeramAdmin />,
   },
   {
-    id: "safari",
-    title: "Safari",
+    id: "chrome",
+    title: "Google Chrome",
     desktop: true,
     width: 1024,
-    minWidth: 375,
-    minHeight: 200,
+    height: 650,
+    minWidth: 400,
+    minHeight: 400,
     x: -20,
-    img: "img/icons/safari.png",
+    max: true,
+    img: "img/icons/chrome.svg",
     bgClassName: "bg-white dark:bg-[#1e1e1e]",
-    content: <Safari />,
+    content: <Chrome />,
   },
   {
     id: "terminal",

@@ -9,14 +9,19 @@ export function useClickOutside(
   events: string[] = defaultEvents
 ) {
   const savedCallback = useRef(onClickOutside);
+  const excludeRefsRef = useRef(excludeRefs);
 
   useEffect(() => {
     savedCallback.current = onClickOutside;
   }, [onClickOutside]);
 
   useEffect(() => {
+    excludeRefsRef.current = excludeRefs;
+  }, [excludeRefs]);
+
+  useEffect(() => {
     const handler = (event: Event) => {
-      for (const excludeRef of excludeRefs) {
+      for (const excludeRef of excludeRefsRef.current) {
         const { current: excludeEl } = excludeRef;
         if (excludeEl && excludeEl.contains(event.target as Node)) return;
       }
@@ -28,13 +33,13 @@ export function useClickOutside(
     };
 
     for (const eventName of events) {
-      document.addEventListener(eventName, handler);
+      document.addEventListener(eventName, handler, true);
     }
 
     return () => {
       for (const eventName of events) {
-        document.removeEventListener(eventName, handler);
+        document.removeEventListener(eventName, handler, true);
       }
     };
-  }, [events, ref, excludeRefs]);
+  }, [events, ref]);
 }

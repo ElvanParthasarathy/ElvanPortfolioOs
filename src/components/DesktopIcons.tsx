@@ -28,12 +28,20 @@ export default function DesktopIcons({ openApp }: DesktopIconsProps) {
   const alignToGrid = useStore((state) => state.alignToGrid);
 
   const containerRef = useRef<HTMLDivElement>(null);
+  
+  const [windowSize, setWindowSize] = useState({ w: window.innerWidth, h: window.innerHeight });
+
+  useEffect(() => {
+    const handleResize = () => setWindowSize({ w: window.innerWidth, h: window.innerHeight });
+    window.addEventListener("resize", handleResize);
+    return () => window.removeEventListener("resize", handleResize);
+  }, []);
 
   const desktopApps = apps.filter((app) => app.desktop !== false && app.id !== "appdrawer");
 
   const getGridPosition = (index: number) => {
     // Top bar is 32px, Taskbar is taskbarSize. The container is this height.
-    const containerHeight = (window.innerHeight > 0 ? window.innerHeight : 800) - 32 - taskbarSize;
+    const containerHeight = (windowSize.h > 0 ? windowSize.h : 800) - 32 - taskbarSize;
     const maxRows = Math.floor(containerHeight / CELL_HEIGHT) || 1;
     const row = index % maxRows;
     const col = Math.floor(index / maxRows);
@@ -45,7 +53,24 @@ export default function DesktopIcons({ openApp }: DesktopIconsProps) {
     const saved = localStorage.getItem("desktop-icon-positions");
     if (saved) {
       try {
-        return JSON.parse(saved);
+        const parsed = JSON.parse(saved);
+        const validPositions: { [key: string]: { x: number, y: number } } = {};
+        const validIds = new Set(desktopApps.map(app => app.id));
+        Object.keys(parsed).forEach(key => {
+          if (validIds.has(key)) {
+            validPositions[key] = parsed[key];
+          }
+        });
+        
+        // Ensure any new apps that aren't in local storage yet get default positions
+        let nextNewAppIndex = desktopApps.length;
+        desktopApps.forEach((app, index) => {
+          if (!validPositions[app.id]) {
+            validPositions[app.id] = getGridPosition(index);
+          }
+        });
+        
+        return validPositions;
       } catch (e) {}
     }
     
@@ -87,7 +112,7 @@ export default function DesktopIcons({ openApp }: DesktopIconsProps) {
         return newPositions;
       });
     }
-  }, [autoArrangeIcons, taskbarSize]); // Re-run if taskbar size changes while auto-arrange is on
+  }, [autoArrangeIcons, taskbarSize, windowSize.h]); // Re-run if window resizes or taskbar changes
 
   // When "Align icons to grid" is toggled ON, snap all icons to nearest grid cells
   useEffect(() => {

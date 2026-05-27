@@ -25,6 +25,7 @@
     "date-fns": "^3.6.0",
     "firebase": "^12.12.1",
     "framer-motion": "^11.1.7",
+    "html2canvas": "^1.4.1",
     "katex": "^0.16.10",
     "liquid-glass-react": "^1.1.1",
     "moment": "^2.30.1",

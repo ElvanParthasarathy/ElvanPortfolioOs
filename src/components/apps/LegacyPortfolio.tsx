@@ -30,7 +30,20 @@ export default function LegacyPortfolio() {
     });
 
     resizeObserver.observe(containerRef.current);
-    return () => resizeObserver.disconnect();
+    
+    // Listen for external link clicks from the legacy iframe
+    const handleMessage = (e: MessageEvent) => {
+      if (e.data?.type === "OPEN_CHROME" && e.data.url) {
+        // Dispatch event for Desktop.tsx to open Chrome app and navigate
+        window.dispatchEvent(new CustomEvent("OPEN_IN_CHROME", { detail: { url: e.data.url } }));
+      }
+    };
+    window.addEventListener("message", handleMessage);
+
+    return () => {
+      resizeObserver.disconnect();
+      window.removeEventListener("message", handleMessage);
+    };
   }, []);
 
   return (

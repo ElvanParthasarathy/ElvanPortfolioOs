@@ -16,7 +16,8 @@ import {
   NightsStay as NightsStayIcon,
   RestartAlt as RestartAltIcon,
   Close as CloseIcon,
-  MusicNote as MusicIcon 
+  MusicNote as MusicIcon,
+  MusicOff as MusicOffIcon
 } from '@mui/icons-material';
 import { 
   IoMoon, 
@@ -146,8 +147,8 @@ const QuickBtn = ({
   iconHasBg = false
 }: { 
   active: boolean, 
-  onClick: () => void, 
-  Icon: React.ElementType, 
+  onClick: (e?: any) => void, 
+  Icon: React.ElementType,
   title: React.ReactNode, 
   subtitle?: string,
   disabled?: boolean,
@@ -202,23 +203,25 @@ export default function QuickPanel({
   const [showPowerMenu, setShowPowerMenu] = useState(false);
   const [showLockMenu, setShowLockMenu] = useState(false);
   const quickPanelRef = useRef<HTMLDivElement>(null);
-  const { dark, wifi, brightness, bluetooth, fullscreen, volume } = useStore(
+  const { dark, wifi, brightness, bluetooth, fullscreen, volume, muted } = useStore(
     (state) => ({
       dark: state.dark,
       wifi: state.wifi,
       brightness: state.brightness,
       bluetooth: state.bluetooth,
       fullscreen: state.fullscreen,
-      volume: state.volume
+      volume: state.volume,
+      muted: state.muted
     })
   );
   
-  const { toggleWIFI, toggleBluetooth, toggleDark, toggleFullScreen } =
+  const { toggleWIFI, toggleBluetooth, toggleDark, toggleFullScreen, toggleMute } =
     useStore((state) => ({
       toggleWIFI: state.toggleWIFI,
       toggleBluetooth: state.toggleBluetooth,
       toggleDark: state.toggleDark,
-      toggleFullScreen: state.toggleFullScreen
+      toggleFullScreen: state.toggleFullScreen,
+      toggleMute: state.toggleMute
     }));
 
   useClickOutside(quickPanelRef, toggleQuickPanel, [btnRef]);
@@ -310,13 +313,13 @@ export default function QuickPanel({
             {/* Volume Row */}
             <div className="sliderRowInner">
               <div className="sliderTrackWrapper">
-                <SliderComponent Icon={MusicIcon} value={volume} setValue={setVolume} />
+                <SliderComponent Icon={muted || volume === 0 ? MusicOffIcon : MusicIcon} value={volume} setValue={setVolume} />
               </div>
               <div 
-                className={`sliderActionBtn ${volume === 0 ? 'darkActive' : 'lightActive'}`} 
-                onClick={() => setVolume(volume === 0 ? 50 : 0)}
+                className={`sliderActionBtn ${muted || volume === 0 ? 'darkActive' : 'lightActive'}`} 
+                onClick={toggleMute}
               >
-                {volume > 0 ? <IoVolumeHigh className="text-lg" /> : <IoVolumeMute className="text-lg" />}
+                {muted || volume === 0 ? <IoVolumeMute className="text-lg" /> : <IoVolumeHigh className="text-lg" />}
               </div>
             </div>
           </div>

@@ -4,6 +4,7 @@ import { enterFullScreen, exitFullScreen } from "~/utils";
 export interface SystemSlice {
   dark: boolean;
   volume: number;
+  muted: boolean;
   brightness: number;
   wifi: boolean;
   bluetooth: boolean;
@@ -19,12 +20,14 @@ export interface SystemSlice {
   toggleAutoArrange: () => void;
   toggleAlignToGrid: () => void;
   setVolume: (v: number) => void;
+  toggleMute: () => void;
   setBrightness: (v: number) => void;
 }
 
 export const createSystemSlice: StateCreator<SystemSlice> = (set) => ({
   dark: window.matchMedia('(prefers-color-scheme: dark)').matches,
   volume: 100,
+  muted: false,
   brightness: 80,
   wifi: true,
   bluetooth: true,
@@ -48,6 +51,7 @@ export const createSystemSlice: StateCreator<SystemSlice> = (set) => ({
     }),
   toggleAutoArrange: () => set((state) => ({ autoArrangeIcons: !state.autoArrangeIcons })),
   toggleAlignToGrid: () => set((state) => ({ alignToGrid: !state.alignToGrid })),
-  setVolume: (v) => set(() => ({ volume: v })),
+  setVolume: (v) => set(() => ({ volume: v, muted: v === 0 })),
+  toggleMute: () => set((state) => ({ muted: !state.muted })),
   setBrightness: (v) => set(() => ({ brightness: v }))
 });

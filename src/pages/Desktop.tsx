@@ -193,11 +193,15 @@ export default function Desktop(props: MacActions) {
     const currentTransformX = parseFloat(r.style.getPropertyValue("--window-transform-x") || "0");
     const currentTransformY = parseFloat(r.style.getPropertyValue("--window-transform-y") || "0");
 
-    // Windows 11 style minimize: move exactly towards the taskbar icon, but stop near it and scale to 40%
-    r.style.transform = `translate(${currentTransformX + deltaX}px, ${currentTransformY + deltaY}px) scale(0.4)`;
-    r.style.transition = "all 0.3s cubic-bezier(0.3, 0, 0.8, 0.15)";
+    // Windows 11 style minimize: compute target position and set as CSS variables
+    const targetX = currentTransformX + deltaX;
+    const targetY = currentTransformY + deltaY;
+    
+    r.style.setProperty("--minimize-x", `${targetX}px`);
+    r.style.setProperty("--minimize-y", `${targetY}px`);
 
     // add it to the minimized app list
+    // The CSS class .mac-win-minimized will pick up these variables and apply the transform with !important
     setAppMin(id, true);
   };
 
@@ -243,14 +247,6 @@ export default function Desktop(props: MacActions) {
 
       const minApps = { ...prev.minApps };
       if (minApps[id]) {
-        // move to window's last position
-        const r = document.querySelector(`#window-${id}`) as HTMLElement;
-        if (r) {
-          r.style.transform = `translate(${r.style.getPropertyValue(
-            "--window-transform-x"
-          )}, ${r.style.getPropertyValue("--window-transform-y")}) scale(1)`;
-          r.style.transition = "all 0.3s cubic-bezier(0.1, 0.9, 0.2, 1)";
-        }
         minApps[id] = false;
       }
 
@@ -264,6 +260,19 @@ export default function Desktop(props: MacActions) {
       };
     });
   };
+
+  // Listen for global "open URL in Chrome" requests from any app (e.g. Legacy Portfolio)
+  useEffect(() => {
+    const handleOpenInChrome = (e: CustomEvent<{ url: string }>) => {
+      openApp("chrome");
+      // Small delay to ensure Chrome component is mounted before sending the URL
+      setTimeout(() => {
+        window.dispatchEvent(new CustomEvent("CHROME_OPEN_URL", { detail: { url: e.detail.url } }));
+      }, 100);
+    };
+    window.addEventListener("OPEN_IN_CHROME", handleOpenInChrome as EventListener);
+    return () => window.removeEventListener("OPEN_IN_CHROME", handleOpenInChrome as EventListener);
+  });
 
   const renderAppWindows = () => {
     return apps.map((app) => {
@@ -342,7 +351,7 @@ export default function Desktop(props: MacActions) {
     activeAppForceLightMode = activeApp?.forceLightMode || false;
     
     const iframeDark = activeAppId in iframeDarkMap ? iframeDarkMap[activeAppId] : null;
-    const isMobileMode = (activeApp.width || 640) <= 640;
+    const isMobileMode = (activeApp?.width || 640) <= 640;
 
     // 1. If this app is mobileDarkOnly and we are on desktop width, force light mode (ignore iframe theme)
     if (activeApp?.mobileDarkOnly && !isMobileMode) {
@@ -431,15 +440,13 @@ export default function Desktop(props: MacActions) {
         show={state.showAppDrawer} 
         toggleAppDrawer={toggleAppDrawer} 
         openApp={openApp} 
-        shutMac={props.shutMac}
-        sleepMac={props.sleepMac}
-        restartMac={props.restartMac}
       />
 
       {/* Taskbar */}
       <Taskbar
         open={openApp}
         minimize={minimizeApp}
+        close={closeApp}
         showApps={state.showApps}
         showAppDrawer={state.showAppDrawer}
         toggleAppDrawer={toggleAppDrawer}

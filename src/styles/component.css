@@ -43,7 +43,7 @@
 
 @keyframes winOpen {
   0% { opacity: 0; transform: scale(0.92); }
-  100% { opacity: 1; transform: scale(1); }
+  100% { opacity: 1; transform: none; }
 }
 
 .mac-win-closing {
@@ -52,8 +52,15 @@
 }
 
 @keyframes winClose {
-  0% { opacity: 1; transform: scale(1); }
+  0% { opacity: 1; transform: none; }
   100% { opacity: 0; transform: scale(0.92); }
+}
+
+.mac-win-minimized {
+  transform: translate(var(--minimize-x, 0), var(--minimize-y, 0)) scale(0.4) !important;
+  opacity: 0 !important;
+  pointer-events: none !important;
+  transition: all 0.3s cubic-bezier(0.3, 0, 0.8, 0.15) !important;
 }
 
 .window-bound {

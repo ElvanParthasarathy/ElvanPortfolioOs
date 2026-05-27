@@ -1,4 +1,5 @@
 import { wallpapers, apps } from "~/configs";
+import SettingsIcon from "@mui/icons-material/Settings";
 
 interface AppDrawerProps {
   show: boolean;
@@ -14,7 +15,7 @@ export default function AppDrawer({ show, toggleAppDrawer, openApp }: AppDrawerP
   const [searchText, setSearchText] = useState("");
 
   const search = () => {
-    const list = apps.filter((app) => app.id !== "appdrawer");
+    const list = apps.filter((app) => app.id !== "appdrawer" && app.id !== "settings");
     if (searchText === "") return list;
     const text = searchText.toLowerCase();
     return list.filter((item) => {
@@ -49,7 +50,7 @@ export default function AppDrawer({ show, toggleAppDrawer, openApp }: AppDrawerP
       onClick={() => toggleAppDrawer(false)}
     >
       <div
-        className={`fixed bottom-[52px] left-1/2 -translate-x-1/2 w-[560px] max-w-[92%] h-[620px] max-h-[calc(100vh-52px)] bg-[#2d2d32]/70 dark:bg-[#1a1c24]/70 rounded-t-[28px] rounded-b-none pt-3 pb-6 shadow-[0_-5px_50px_rgba(0,0,0,0.4)] flex flex-col border border-transparent dark:border-white/10 transition-transform duration-300 ease-out transform origin-bottom ${
+        className={`fixed bottom-[52px] left-1/2 -translate-x-1/2 w-[560px] max-w-[92%] h-[620px] max-h-[calc(100vh-52px)] bg-[#2d2d32]/70 dark:bg-[#1a1c24]/70 rounded-t-[28px] rounded-b-none pt-3 pb-0 shadow-[0_-5px_50px_rgba(0,0,0,0.4)] flex flex-col border border-transparent dark:border-white/10 transition-transform duration-300 ease-out transform origin-bottom ${
           show ? "translate-y-0" : "translate-y-[calc(100%+52px)]"
         }`}
         style={{
@@ -85,7 +86,7 @@ export default function AppDrawer({ show, toggleAppDrawer, openApp }: AppDrawerP
 
         {/* App Drawer Grid */}
         <div className="flex-1 overflow-y-auto w-full mt-2 px-6 app-drawer-scrollbar">
-          <div className="grid grid-cols-4 sm:grid-cols-5 gap-y-6 gap-x-2 py-4 justify-items-center">
+          <div className="grid grid-cols-4 sm:grid-cols-5 gap-y-2 gap-x-2 py-2 justify-items-center">
             {search().map((app) => {
               const { imgClass, containerClass } = getAppClasses(app);
 
@@ -110,6 +111,22 @@ export default function AppDrawer({ show, toggleAppDrawer, openApp }: AppDrawerP
                 </div>
               );
             })}
+          </div>
+        </div>
+
+        {/* Footer */}
+        <div className="w-full h-[64px] border-t border-white/10 bg-black/10 dark:bg-black/20 flex items-center justify-between px-8 shrink-0 mt-auto">
+          <div className="flex items-center gap-3">
+            <img src="img/ui/jaiprofile.webp" alt="Profile" className="w-8 h-8 rounded-full shadow-md object-cover" />
+            <span className="text-[13px] font-medium text-white/90 dark:text-slate-200 leading-none mb-[1px]">Elvan Parthasarathy</span>
+          </div>
+          <div className="flex items-center">
+            <div 
+              className="w-9 h-9 rounded-md flex items-center justify-center hover:bg-white/10 active:bg-white/20 transition-colors cursor-pointer text-white/90"
+              onClick={() => handleAppClick({ id: "settings" })}
+            >
+              <SettingsIcon sx={{ fontSize: 18 }} />
+            </div>
           </div>
         </div>
       </div>

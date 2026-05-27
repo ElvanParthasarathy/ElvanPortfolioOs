@@ -85,7 +85,7 @@ const WindowsControls = ({ id, close, aspectRatio, max, setMax, setMin, setClosi
   };
 
   return (
-    <div className="absolute right-0 top-0 h-full flex flex-row items-stretch select-none z-30">
+    <div className="absolute right-0 top-0 h-full flex flex-row items-stretch select-none z-30 shrink-0">
 
 
       {/* Minimize Button */}
@@ -151,6 +151,42 @@ const WindowsControls = ({ id, close, aspectRatio, max, setMax, setMin, setClosi
   );
 };
 
+const MacControls = ({ id, close, max, setMax, setMin, setClosing, aspectRatio, onCloseStart }: TrafficProps & { setClosing: (b: boolean) => void, onCloseStart?: (id: string) => void }) => {
+  const disableMax = aspectRatio !== undefined;
+  const closeWindow = (e: React.MouseEvent | React.TouchEvent): void => {
+    e.stopPropagation();
+    setClosing(true);
+    if (onCloseStart) onCloseStart(id);
+    setTimeout(() => close(id), 200);
+  };
+
+  return (
+    <div className="absolute left-0 top-0 h-[52px] flex items-center px-4 gap-2 select-none z-50 group pointer-events-auto">
+      <div
+        className="w-3 h-3 rounded-full bg-[#ff5f56] border border-[#e0443e] flex items-center justify-center cursor-pointer"
+        onClick={closeWindow}
+        onTouchEnd={closeWindow}
+      >
+        <svg className="w-2 h-2 opacity-0 group-hover:opacity-100 text-black/60" viewBox="0 0 10 10" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round"><path d="M2.5,2.5 L7.5,7.5 M7.5,2.5 L2.5,7.5" /></svg>
+      </div>
+      <div
+        className="w-3 h-3 rounded-full bg-[#ffbd2e] border border-[#dea123] flex items-center justify-center cursor-pointer"
+        onClick={(e) => { e.stopPropagation(); setMin(id); }}
+        onTouchEnd={(e) => { e.stopPropagation(); setMin(id); }}
+      >
+        <svg className="w-2 h-2 opacity-0 group-hover:opacity-100 text-black/60" viewBox="0 0 10 10" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round"><line x1="2" y1="5" x2="8" y2="5" /></svg>
+      </div>
+      <div
+        className={`w-3 h-3 rounded-full bg-[#27c93f] border border-[#1aab29] flex items-center justify-center ${disableMax ? 'opacity-50 cursor-not-allowed' : 'cursor-pointer'}`}
+        onClick={(e) => { e.stopPropagation(); if (!disableMax) setMax(id); }}
+        onTouchEnd={(e) => { e.stopPropagation(); if (!disableMax) setMax(id); }}
+      >
+        <svg className="w-2 h-2 opacity-0 group-hover:opacity-100 text-black/60" viewBox="0 0 10 10" fill="currentColor"><path d="M4.5,1.5 L8.5,5.5 L4.5,9.5 L0.5,5.5 Z" /></svg>
+      </div>
+    </div>
+  );
+};
+
 const Window = (props: WindowProps) => {
   const taskbarSize = useStore((state) => state.taskbarSize);
   const { winWidth, winHeight } = useWindowSize();
@@ -184,7 +220,7 @@ const Window = (props: WindowProps) => {
 
   const round = props.max ? "rounded-none" : "rounded-lg";
   const minimized = props.min
-    ? "opacity-0 pointer-events-none transition-all duration-200 ease-out"
+    ? "mac-win-minimized"
     : "opacity-100 transition-all duration-200 ease-out";
   const border = props.max ? "" : "border border-slate-300/30 dark:border-white/5";
   const width = props.max ? winWidth : state.width;
@@ -311,38 +347,69 @@ const Window = (props: WindowProps) => {
       style={{ 
         zIndex: props.z,
         transition: (!isDragging && !isResizing) ? "all 0.3s cubic-bezier(0.2, 0, 0, 1)" : "none",
-        willChange: "width, height, transform"
+        willChange: "width, height"
       }}
       onMouseDown={() => props.focus(props.id)}
       className={`${minimized} pointer-events-auto`}
       id={`window-${props.id}`}
     >
       <div className={`w-full h-full flex flex-col overflow-hidden ${round} ${border} shadow-lg shadow-black/30 ${actualBgClass} ${closing ? 'mac-win-closing' : 'mac-win-opening'}`}>
-        <div
-          className="window-bar relative h-8 flex items-center px-3 bg-transparent select-none"
-          onDoubleClick={() => !disableMax && props.setMax(props.id)}
-        >
-          <WindowsControls
-            id={props.id}
-            max={props.max}
-            aspectRatio={props.aspectRatio}
-            setMax={props.setMax}
-            setMin={props.setMin}
-            close={props.close}
-            setClosing={setClosing}
-            forceLightMode={actualForceLightMode}
-            onCloseStart={props.onCloseStart}
-          />
-          <div className="flex items-center gap-2 flex-1 overflow-hidden pr-24 pointer-events-none">
-            {props.img && (
-              <img src={props.img} alt={props.title} className="w-4 h-4 object-contain opacity-90" />
-            )}
-            <span className={`font-medium text-sm select-none overflow-hidden text-ellipsis whitespace-nowrap ${actualForceLightMode ? 'text-gray-700' : 'text-c-700'}`}>
-              {props.title}
-            </span>
+        {props.id === 'files' ? (
+          <div className="absolute right-0 top-0 z-50 h-[34px] flex pointer-events-auto" onDoubleClick={() => !disableMax && props.setMax(props.id)}>
+            <WindowsControls
+              id={props.id}
+              max={props.max}
+              aspectRatio={props.aspectRatio}
+              setMax={props.setMax}
+              setMin={props.setMin}
+              close={props.close}
+              setClosing={setClosing}
+              forceLightMode={actualForceLightMode}
+              onCloseStart={props.onCloseStart}
+            />
           </div>
-        </div>
-        <div 
+        ) : props.id === 'chrome' ? (
+          <div className="absolute right-0 top-0 z-50 h-[34px] flex pointer-events-auto" onDoubleClick={() => !disableMax && props.setMax(props.id)}>
+            <div className="window-bar w-full h-full absolute right-0 top-0 bg-transparent z-40"></div>
+            <WindowsControls
+              id={props.id}
+              max={props.max}
+              aspectRatio={props.aspectRatio}
+              setMax={props.setMax}
+              setMin={props.setMin}
+              close={props.close}
+              setClosing={setClosing}
+              forceLightMode={actualForceLightMode}
+              onCloseStart={props.onCloseStart}
+            />
+          </div>
+        ) : (
+          <div
+            className="window-bar relative h-8 flex items-center px-3 bg-transparent select-none shrink-0"
+            onDoubleClick={() => !disableMax && props.setMax(props.id)}
+          >
+            <WindowsControls
+              id={props.id}
+              max={props.max}
+              aspectRatio={props.aspectRatio}
+              setMax={props.setMax}
+              setMin={props.setMin}
+              close={props.close}
+              setClosing={setClosing}
+              forceLightMode={actualForceLightMode}
+              onCloseStart={props.onCloseStart}
+            />
+            <div className="flex items-center gap-2 flex-1 overflow-hidden pr-32 pointer-events-none">
+              {props.img && (
+                <img src={props.img} alt={props.title} className="w-4 h-4 object-contain opacity-90" />
+              )}
+              <span className={`font-medium text-sm select-none overflow-hidden text-ellipsis whitespace-nowrap ${actualForceLightMode ? 'text-gray-700' : 'text-c-700'}`}>
+                {props.title}
+              </span>
+            </div>
+          </div>
+        )}
+        <div  
           className="innner-window w-full flex-1 overflow-y-hidden"
           style={{ 
             willChange: "width, height",

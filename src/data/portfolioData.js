@@ -21,8 +21,8 @@ export const portfolioData = {
         languages: [
             { name: "Tamil", proficiency: "Native proficiency", badge: "Native" },
             { name: "English", proficiency: "Professional working proficiency", badge: "Fluent" },
-            { name: "Japanese", proficiency: "Basic Hiragana & Katakana, Grammar", badge: "Basic" },
-            { name: "Hindi & Malayalam", proficiency: "Phonetic reading/writing", badge: "Basic" }
+            { name: "Malayalam", proficiency: "Elementary Proficiency", badge: "Basic" },
+            { name: "Japanese", proficiency: "Basic Hiragana Katakana", badge: "Basic" }
         ],
         education: [
             { degree: "B.E. Electronics & Communication Engineering", school: "R.M.D. Engineering College, Chennai | Anna University", year: "2023 – 2027 (Pursuing)" },

@@ -1,4 +1,5 @@
-import { useMotionValue } from "framer-motion";
+import { useState, useRef, useCallback } from "react";
+import { useMotionValue, AnimatePresence, motion } from "framer-motion";
 import { apps as defaultApps } from "~/configs";
 import TaskbarItem from "./TaskbarItem";
 import "./Taskbar.css";
@@ -6,6 +7,7 @@ import "./Taskbar.css";
 interface TaskbarProps {
   open: (id: string) => void;
   minimize?: (id: string) => void;
+  close?: (id: string) => void;
   showApps: {
     [key: string]: boolean;
   };
@@ -20,6 +22,7 @@ interface TaskbarProps {
 export default function Taskbar({
   open,
   minimize,
+  close,
   showApps,
   showAppDrawer = false,
   toggleAppDrawer,
@@ -51,11 +54,29 @@ export default function Taskbar({
   };
 
   const mouseX = useMotionValue<number | null>(null);
+  const [activePreviewId, setActivePreviewId] = useState<string | null>(null);
+  const previewTimeout = useRef<ReturnType<typeof setTimeout> | null>(null);
 
-  // Use customApps if provided (e.g. inside Admin Dashboard), otherwise fallback to configs apps
+  const requestPreview = useCallback((id: string) => {
+    if (previewTimeout.current) clearTimeout(previewTimeout.current);
+    previewTimeout.current = setTimeout(() => {
+      setActivePreviewId(id);
+    }, 400);
+  }, []);
+
+  const cancelPreview = useCallback(() => {
+    if (previewTimeout.current) {
+      clearTimeout(previewTimeout.current);
+      previewTimeout.current = null;
+    }
+    setActivePreviewId(null);
+  }, []);
+
   const activeApps = customApps || defaultApps;
   const launcherApp = activeApps.find((app) => app.id === "appdrawer");
-  const otherApps = activeApps.filter((app) => app.id !== "appdrawer");
+  const otherApps = activeApps.filter(
+    (app) => app.id !== "appdrawer" && app.id !== "settings" && showApps[app.id]
+  );
 
   return (
     <div
@@ -63,7 +84,7 @@ export default function Taskbar({
         hide ? "translate-y-full opacity-0 pointer-events-none z-0" : "translate-y-0 opacity-100 pointer-events-auto z-[9999]"
       }`}
     >
-      <div className="flex items-center gap-3 px-4 h-full w-full justify-center pointer-events-auto">
+      <div className="flex items-center gap-1.5 px-4 h-full w-full justify-center pointer-events-auto">
         {/* Android/ChromeOS App Drawer Launcher Icon */}
         {launcherApp && (
           <>
@@ -82,33 +103,49 @@ export default function Taskbar({
 
             </button>
 
-            {/* Vertical Divider */}
-            <div className="w-[2px] h-[18px] bg-white/70 mx-3 rounded-full" />
+            {/* Vertical Divider - only show if there are open apps */}
+            <AnimatePresence>
+              {otherApps.length > 0 && (
+                <motion.div
+                  initial={{ width: 0, opacity: 0, margin: 0 }}
+                  animate={{ width: 2, opacity: 1, margin: 6 }}
+                  exit={{ width: 0, opacity: 0, margin: 0 }}
+                  transition={{ duration: 0.2, ease: "easeOut" }}
+                  className="h-[18px] bg-white/30 rounded-full" 
+                />
+              )}
+            </AnimatePresence>
           </>
         )}
 
         {/* Other Apps */}
         <ul
-          className="flex items-center gap-3 m-0 p-0 list-none h-full pointer-events-auto"
+          className="flex items-center m-0 p-0 list-none h-full pointer-events-auto"
           onMouseMove={(e) => mouseX.set(e.nativeEvent.x)}
           onMouseLeave={() => mouseX.set(null)}
         >
-          {otherApps.map((app) => (
-            <TaskbarItem
-              key={`dock-${app.id}`}
-              id={app.id}
-              title={app.title || app.name}
-              img={app.img}
-              mouseX={mouseX}
-              desktop={app.desktop !== undefined ? app.desktop : true}
-              openApp={openApp}
-              isOpen={app.desktop !== undefined ? app.desktop && showApps[app.id] : showApps[app.id]}
-              isActive={app.id === activeAppId}
-              link={app.link}
-              taskbarSize={taskbarSize}
-              taskbarMag={taskbarMag}
-            />
-          ))}
+          <AnimatePresence>
+            {otherApps.map((app) => (
+              <TaskbarItem
+                key={`dock-${app.id}`}
+                id={app.id}
+                title={app.title || app.name}
+                img={app.img}
+                mouseX={mouseX}
+                desktop={app.desktop !== undefined ? app.desktop : true}
+                openApp={openApp}
+                isOpen={app.desktop !== undefined ? app.desktop && showApps[app.id] : showApps[app.id]}
+                isActive={app.id === activeAppId}
+                link={app.link}
+                taskbarSize={taskbarSize}
+                taskbarMag={taskbarMag}
+                closeApp={close}
+                activePreviewId={activePreviewId}
+                requestPreview={requestPreview}
+                cancelPreview={cancelPreview}
+              />
+            ))}
+          </AnimatePresence>
         </ul>
 
         {/* Logout Button (For Admin Panel integration) */}

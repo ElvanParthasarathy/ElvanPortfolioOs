@@ -110,3 +110,16 @@ window.addEventListener("DOMContentLoaded", () => {
   window.scrollTo(0, 0); 
   handleScroll();        
 });
+
+// --- 5. Intercept External Links for OS Integration ---
+document.body.addEventListener("click", (e) => {
+  const link = e.target.closest("a[href^='http']");
+  if (link) {
+    e.preventDefault();
+    if (window.parent !== window) {
+      window.parent.postMessage({ type: "OPEN_CHROME", url: link.href }, "*");
+    } else {
+      window.open(link.href, "_blank");
+    }
+  }
+});
