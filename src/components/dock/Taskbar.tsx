@@ -1,8 +1,25 @@
-import { useState, useRef, useCallback } from "react";
+import { useState, useRef, useCallback, useEffect } from "react";
 import { useMotionValue, AnimatePresence, motion } from "framer-motion";
+import { format } from "date-fns";
 import { apps as defaultApps } from "~/configs";
 import TaskbarItem from "./TaskbarItem";
 import "./Taskbar.css";
+
+const TaskbarClock = () => {
+  const [date, setDate] = useState(new Date());
+
+  useEffect(() => {
+    const timer = setInterval(() => setDate(new Date()), 1000);
+    return () => clearInterval(timer);
+  }, []);
+
+  return (
+    <div className="absolute right-4 h-full flex flex-col items-end pt-[11px] text-white text-[12px] antialiased pointer-events-auto cursor-default select-none px-2 rounded">
+      <div className="font-semibold leading-[16px] m-0 p-0">{format(date, "hh:mm a")}</div>
+      <div className="font-medium opacity-90 leading-[14px] text-[11px] m-0 p-0">{format(date, "dd/MM/yyyy")}</div>
+    </div>
+  );
+};
 
 interface TaskbarProps {
   open: (id: string) => void;
@@ -13,6 +30,7 @@ interface TaskbarProps {
   };
   showAppDrawer?: boolean;
   toggleAppDrawer?: (target: boolean) => void;
+  toggleShowDesktop?: () => void;
   hide?: boolean;
   customApps?: any[];
   onLogout?: () => void;
@@ -26,6 +44,7 @@ export default function Taskbar({
   showApps,
   showAppDrawer = false,
   toggleAppDrawer,
+  toggleShowDesktop,
   hide = false,
   customApps,
   onLogout,
@@ -102,6 +121,11 @@ export default function Taskbar({
         hide ? "translate-y-full opacity-0 pointer-events-none z-0" : "translate-y-0 opacity-100 pointer-events-auto z-[9999]"
       }`}
     >
+      {/* Left Edge Profile */}
+      <div className="absolute left-0 pl-4 pr-3 h-full flex items-center pointer-events-auto z-50 cursor-default" title="Profile">
+        <img src="img/ui/jaiprofile.webp" alt="Profile" className="w-[30px] h-[30px] rounded-full shadow-sm object-cover opacity-90" />
+      </div>
+
       <div className="flex items-center gap-1.5 px-4 h-full w-full justify-center pointer-events-auto">
         {/* Android/ChromeOS App Drawer Launcher Icon */}
         {launcherApp && (
@@ -149,10 +173,11 @@ export default function Taskbar({
                 id={app.id}
                 title={app.title || app.name}
                 img={app.img}
+                iconComponent={app.iconComponent}
                 mouseX={mouseX}
                 desktop={app.desktop !== undefined ? app.desktop : true}
                 openApp={openApp}
-                isOpen={app.desktop !== undefined ? app.desktop && showApps[app.id] : showApps[app.id]}
+                isOpen={showApps[app.id]}
                 isActive={app.id === activeAppId}
                 link={app.link}
                 taskbarSize={taskbarSize}
@@ -185,6 +210,14 @@ export default function Taskbar({
           </>
         )}
       </div>
+      
+      {/* Show Desktop Button (Windows Style) */}
+      <div 
+        className="absolute right-0 top-0 bottom-0 w-[6px] border-l border-white/10 hover:bg-white/10 cursor-pointer pointer-events-auto z-50 transition-colors duration-200"
+        onClick={() => toggleShowDesktop && toggleShowDesktop()}
+        title="Show Desktop"
+      />
+      <TaskbarClock />
     </div>
   );
 }

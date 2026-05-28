@@ -38,7 +38,7 @@ const bear: BearData[] = [
         id: "portfolio-macos",
         title: "Portfolio macOS",
         file: "markdown/about-site.md",
-        icon: "i-heroicons-outline:device-desktop",
+        icon: "i-mdi:laptop",
         excerpt: "My portfolio website simulating macOS's GUI...",
         link: "https://github.com/elvanparthasarathy"
       }

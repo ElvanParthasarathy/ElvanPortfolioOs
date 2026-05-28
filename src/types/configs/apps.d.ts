@@ -3,6 +3,7 @@ export interface AppsData {
   title: string;
   desktop: boolean;
   img: string;
+  iconComponent?: JSX.Element;
   show?: boolean;
   width?: number;
   height?: number;
@@ -18,5 +19,6 @@ export interface AppsData {
   forceLightMode?: boolean;
   forceDarkMode?: boolean;
   mobileDarkOnly?: boolean;
+  autoHeight?: boolean;
   hideInDrawer?: boolean;
 }

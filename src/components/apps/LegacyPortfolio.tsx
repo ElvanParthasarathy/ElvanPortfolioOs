@@ -37,6 +37,9 @@ export default function LegacyPortfolio() {
         // Dispatch event for Desktop.tsx to open Chrome app and navigate
         window.dispatchEvent(new CustomEvent("OPEN_IN_CHROME", { detail: { url: e.data.url } }));
       }
+      if (e.data?.type === "OPEN_APP" && e.data.appId) {
+        window.dispatchEvent(new CustomEvent("OPEN_APP", { detail: { id: e.data.appId } }));
+      }
     };
     window.addEventListener("message", handleMessage);
 
@@ -70,7 +73,7 @@ export default function LegacyPortfolio() {
       >
         <div className="flex flex-col items-center animate-pulse duration-1000">
           <img 
-            src="img/icons/legacy.png" 
+            src="img/icons/portfolio_legacy.svg" 
             alt="Portfolio Legacy" 
             className="w-20 h-20 rounded-full shadow-lg shadow-black/10 dark:shadow-black/30 object-contain mb-6 border border-white/10"
           />

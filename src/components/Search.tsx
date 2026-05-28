@@ -134,7 +134,13 @@ export default function Search({
           onDoubleClick={() => handleDoubleClick(app.id)}
         >
           <div className="w-8 flex-center">
-            <img w-5 src={app.img} alt={app.title} title={app.title} />
+          <div className="w-5 flex items-center justify-center text-slate-700 dark:text-slate-200">
+            {app.iconComponent ? (
+              app.iconComponent
+            ) : (
+              <img className="w-5" src={app.img} alt={app.title} title={app.title} />
+            )}
+          </div>
           </div>
           <div className="flex-1 hstack overflow-hidden whitespace-nowrap">
             {app.title}

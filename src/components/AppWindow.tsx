@@ -51,6 +51,9 @@ interface WindowProps extends TrafficProps {
   forceLightMode?: boolean;
   forceDarkMode?: boolean;
   mobileDarkOnly?: boolean;
+  autoHeight?: boolean;
+  autoWidth?: boolean;
+  aspectRatio?: number;
   width?: number;
   height?: number;
   minWidth?: number;
@@ -192,12 +195,47 @@ const MacControls = ({ id, close, max, setMax, setMin, setClosing, aspectRatio, 
 
 const Window = (props: WindowProps) => {
   const taskbarSize = useStore((state) => state.taskbarSize);
+  const textFileViewerData = useStore((state) => state.textFileViewerData);
+  const pdfTitle = useStore((state) => state.pdfTitle);
+  const pdfOrientation = useStore((state) => state.pdfOrientation);
+  const imageViewerTitle = useStore((state) => state.imageViewerTitle);
+  const imageViewerOrientation = useStore((state) => state.imageViewerOrientation);
   const { winWidth, winHeight } = useWindowSize();
 
   const maxAvailableHeight = winHeight - minMarginY - taskbarSize - 16;
 
-  const initWidth = Math.min(winWidth, props.width || 640);
-  const initHeight = Math.min(maxAvailableHeight, props.height || 400);
+  let effectiveWidth = props.width || 640;
+  let effectiveHeight = props.height || 400;
+
+  if (props.id === 'text-file-viewer' && textFileViewerData?.title) {
+    const title = textFileViewerData.title.toLowerCase();
+    if (
+      title === 'papers & presentations.txt' || 
+      title === 'papers and presentation.txt'
+    ) {
+      effectiveWidth = 560; // Tighter width to fit content perfectly without empty space
+    } else if (
+      title === 'workshops & events.txt' ||
+      title === 'workshops and events.txt'
+    ) {
+      effectiveWidth = 480; // Even tighter for Workshops & Events
+    }
+  }
+
+  // Dynamic sizing for PDF viewer based on orientation
+  if (props.id === 'pdf-viewer' && pdfOrientation === 'vertical') {
+    effectiveWidth = 550;
+    effectiveHeight = 780;
+  }
+
+  // Dynamic sizing for Image viewer based on orientation
+  if (props.id === 'image-viewer' && imageViewerOrientation === 'vertical') {
+    effectiveWidth = 550;
+    effectiveHeight = 780;
+  }
+
+  const initWidth = Math.min(winWidth, effectiveWidth);
+  const initHeight = Math.min(maxAvailableHeight, effectiveHeight);
 
   const [closing, setClosing] = useState(false);
   const [isDragging, setIsDragging] = useState(false);
@@ -221,18 +259,58 @@ const Window = (props: WindowProps) => {
     }));
   }, [winWidth, winHeight, taskbarSize]);
 
+  // Dynamically resize pdf-viewer when orientation changes
+  useEffect(() => {
+    if (props.id === 'pdf-viewer') {
+      const currentMaxHeight = winHeight - minMarginY - taskbarSize - 16;
+      const newWidth = pdfOrientation === 'vertical' ? 550 : (props.width || 800);
+      const newHeight = pdfOrientation === 'vertical' ? 780 : (props.height || 600);
+      const w = Math.min(winWidth, newWidth);
+      const h = Math.min(currentMaxHeight, newHeight);
+      setState((prev) => ({
+        ...prev,
+        width: w,
+        height: h,
+        x: winWidth + (winWidth - w) / 2 + (props.x || 0),
+        y: (winHeight - h - taskbarSize - minMarginY) / 2 + (props.y || 0)
+      }));
+    }
+  }, [pdfOrientation]);
+
+  // Dynamically resize image-viewer when orientation changes
+  useEffect(() => {
+    if (props.id === 'image-viewer') {
+      const currentMaxHeight = winHeight - minMarginY - taskbarSize - 16;
+      const newWidth = imageViewerOrientation === 'vertical' ? 550 : (props.width || 800);
+      const newHeight = imageViewerOrientation === 'vertical' ? 780 : (props.height || 600);
+      const w = Math.min(winWidth, newWidth);
+      const h = Math.min(currentMaxHeight, newHeight);
+      setState((prev) => ({
+        ...prev,
+        width: w,
+        height: h,
+        x: winWidth + (winWidth - w) / 2 + (props.x || 0),
+        y: (winHeight - h - taskbarSize - minMarginY) / 2 + (props.y || 0)
+      }));
+    }
+  }, [imageViewerOrientation]);
+
   const round = props.max ? "rounded-none" : "rounded-lg";
   const minimized = props.min
     ? "mac-win-minimized"
     : "opacity-100 transition-all duration-200 ease-out";
   const border = props.max ? "" : "border border-slate-300/30 dark:border-white/5";
+  
   const width = props.max ? winWidth : state.width;
   
   // The taskbar is exactly 52px tall. 
   // For Desktop, window-bound is top: minMarginY. 
   // For AdminDashboard, it's top: 8 but the top bar is 25px (25+8=33, very close to 32).
   // So winHeight - minMarginY - 52 perfectly hits the top of the taskbar.
-  const height = props.max ? winHeight - minMarginY - 52 : state.height;
+  let height: number | string = props.max ? winHeight - minMarginY - 52 : state.height;
+  if (!props.max && props.autoHeight) {
+    height = "auto";
+  }
   const disableMax = props.aspectRatio !== undefined;
 
   // Track the iframe's internal theme (for Neram apps that have their own theme toggle)
@@ -273,6 +351,12 @@ const Window = (props: WindowProps) => {
   const children = React.cloneElement(props.children as React.ReactElement, {
     width: width
   });
+
+  const displayTitle = 
+    props.id === 'text-file-viewer' && textFileViewerData?.title ? textFileViewerData.title : 
+    props.id === 'pdf-viewer' && pdfTitle ? pdfTitle : 
+    props.id === 'image-viewer' && imageViewerTitle ? imageViewerTitle :
+    props.title;
 
   return (
     <Rnd
@@ -342,7 +426,9 @@ const Window = (props: WindowProps) => {
         });
       }}
       minWidth={props.minWidth ? props.minWidth : 200}
-      minHeight={props.minHeight ? props.minHeight : 150}
+      minHeight={props.autoHeight ? undefined : (props.minHeight ? props.minHeight : 150)}
+      maxHeight={props.max ? undefined : maxAvailableHeight}
+      maxWidth={props.max ? undefined : winWidth}
       dragHandleClassName="window-bar"
       disableDragging={false}
       enableResizing={!props.max}
@@ -351,7 +437,9 @@ const Window = (props: WindowProps) => {
       style={{ 
         zIndex: props.z,
         transition: (!isDragging && !isResizing) ? "all 0.3s cubic-bezier(0.2, 0, 0, 1)" : "none",
-        willChange: "width, height"
+        willChange: "width, height",
+        maxHeight: props.max ? 'none' : maxAvailableHeight,
+        maxWidth: props.max ? 'none' : winWidth
       }}
       onMouseDown={() => props.focus(props.id)}
       className={`${minimized} pointer-events-auto`}
@@ -438,10 +526,10 @@ const Window = (props: WindowProps) => {
             )}
             <div className={`flex items-center gap-2 flex-1 overflow-hidden pointer-events-none ${props.id === 'resume' ? 'pr-44' : 'pr-32'}`}>
               {props.img && (
-                <img src={props.img} alt={props.title} className="w-4 h-4 object-contain opacity-90" />
+                <img src={props.img} alt={displayTitle} className="w-4 h-4 object-contain opacity-90" />
               )}
               <span className={`font-medium text-sm select-none overflow-hidden text-ellipsis whitespace-nowrap ${actualForceDarkMode ? 'text-white' : (actualForceLightMode ? 'text-gray-700' : 'text-c-700')}`}>
-                {props.title}
+                {displayTitle}
               </span>
             </div>
           </div>

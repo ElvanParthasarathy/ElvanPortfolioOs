@@ -214,6 +214,28 @@ export default function Desktop(props: DesktopProps) {
     setAppMin(id, true);
   };
 
+  const toggleShowDesktop = (): void => {
+    const anyOpen = Object.keys(state.showApps).some(
+      (id) => state.showApps[id] && !state.minApps[id]
+    );
+    
+    if (anyOpen) {
+      // Minimize all open apps using the standard animation function
+      Object.keys(state.showApps).forEach((id) => {
+        if (state.showApps[id] && !state.minApps[id]) {
+          minimizeApp(id);
+        }
+      });
+    } else {
+      // Restore all apps
+      Object.keys(state.showApps).forEach((id) => {
+        if (state.showApps[id] && state.minApps[id]) {
+          setAppMin(id, false);
+        }
+      });
+    }
+  };
+
   const closeApp = (id: string): void => {
     const defaultMax = apps.find((app) => app.id === id)?.max || false;
     setState((prev) => {
@@ -309,6 +331,7 @@ export default function Desktop(props: DesktopProps) {
           forceLightMode: app.forceLightMode,
           forceDarkMode: app.forceDarkMode,
           mobileDarkOnly: app.mobileDarkOnly,
+          autoHeight: app.autoHeight,
           img: app.img,
           x: app.x,
           y: app.y,
@@ -427,6 +450,7 @@ export default function Desktop(props: DesktopProps) {
         title={activeAppTitle}
         isMaximized={activeAppId ? state.maxApps[activeAppId] : false}
         forceLightMode={activeAppForceLightMode}
+        isAdminMode={props.isAdminMode}
         setLogin={props.setLogin}
         shutMac={props.shutMac}
         sleepMac={props.sleepMac}
@@ -460,6 +484,7 @@ export default function Desktop(props: DesktopProps) {
         toggleAppDrawer={toggleAppDrawer} 
         openApp={openApp}
         apps={props.apps}
+        setLogin={props.setLogin}
       />
 
       {/* Taskbar */}
@@ -470,6 +495,7 @@ export default function Desktop(props: DesktopProps) {
         showApps={state.showApps}
         showAppDrawer={state.showAppDrawer}
         toggleAppDrawer={toggleAppDrawer}
+        toggleShowDesktop={toggleShowDesktop}
         hide={state.hideTaskbarAndTopbar}
         activeAppId={activeAppId}
         customApps={props.apps}

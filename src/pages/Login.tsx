@@ -64,7 +64,7 @@ export default function Login(props: MacActions) {
           <div className="inline-block w-auto relative top-1/2 -mt-40 ">
             {/* Avatar */}
             <img
-              className="rounded-full size-24 my-0 mx-auto"
+              className="rounded-full size-24 my-0 mx-auto object-cover shadow-lg"
               src={user.avatar}
               alt="img"
             />

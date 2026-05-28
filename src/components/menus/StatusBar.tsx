@@ -79,6 +79,7 @@ interface StatusBarProps extends MacActions {
   toggleSearch: () => void;
   isMaximized: boolean;
   forceLightMode?: boolean;
+  isAdminMode?: boolean;
 }
 
 interface StatusBarState {
@@ -267,16 +268,31 @@ const StatusBar = (props: StatusBarProps) => {
     >
       <div className="hstack space-x-1 h-full items-center">
         <StatusBarItem>
-          <span>{format(state.date, "eee MMM d")}</span>
-          <span>{format(state.date, "h:mm aa")}</span>
+          <span className="font-bold text-[15px]">Jaiprakash's Portfolio</span>
         </StatusBarItem>
         
-        <StatusBarItem
-          className="px-3 text-sm font-medium cursor-pointer flex items-center space-x-1 !ml-2"
-          onClick={() => window.dispatchEvent(new CustomEvent("OPEN_APP", { detail: { id: "resume" } }))}
-        >
-          <span>Resume</span>
-        </StatusBarItem>
+        {!props.isAdminMode && (
+          <>
+            <StatusBarItem
+              className="px-3 text-sm font-medium cursor-pointer flex items-center space-x-1 !ml-2"
+              onClick={() => window.dispatchEvent(new CustomEvent("OPEN_APP", { detail: { id: "resume" } }))}
+            >
+              <span>Resume</span>
+            </StatusBarItem>
+            <StatusBarItem
+              className="px-3 text-sm font-medium cursor-pointer flex items-center space-x-1"
+              onClick={() => window.dispatchEvent(new CustomEvent("OPEN_APP", { detail: { id: "about-me" } }))}
+            >
+              <span>About Me</span>
+            </StatusBarItem>
+            <StatusBarItem
+              className="px-3 text-sm font-medium cursor-pointer flex items-center space-x-1"
+              onClick={() => window.dispatchEvent(new CustomEvent("OPEN_APP", { detail: { id: "contact-me" } }))}
+            >
+              <span>Contact Me</span>
+            </StatusBarItem>
+          </>
+        )}
         {(props.title === "Neram Legacy V2" || props.title === "Neram Student") && (
           <StatusBarItem
             className="px-2 text-sm font-medium"

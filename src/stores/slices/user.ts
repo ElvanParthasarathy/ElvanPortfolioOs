@@ -14,6 +14,10 @@ export interface UserSlice {
   setAboutMeLink: (v: string) => void;
   aboutMeText: string;
   setAboutMeText: (v: string) => void;
+  languagesKnownText: string;
+  setLanguagesKnownText: (v: string) => void;
+  educationText: string;
+  setEducationText: (v: string) => void;
   aboutMeDocPhotoLink: string;
   setAboutMeDocPhotoLink: (v: string) => void;
   contactEmail: string;
@@ -30,6 +34,24 @@ export interface UserSlice {
   setContactText: (v: string) => void;
   settingsTab: string;
   setSettingsTab: (v: string) => void;
+  pdfLink: string;
+  setPdfLink: (v: string) => void;
+  pdfTitle: string;
+  setPdfTitle: (v: string) => void;
+  pdfOrientation: string;
+  setPdfOrientation: (v: string) => void;
+  fileManager: any;
+  setFileManager: (v: any) => void;
+  adminEditingText: any;
+  setAdminEditingText: (v: any) => void;
+  textFileViewerData: any;
+  setTextFileViewerData: (v: any) => void;
+  imageViewerLink: string;
+  setImageViewerLink: (v: string) => void;
+  imageViewerTitle: string;
+  setImageViewerTitle: (v: string) => void;
+  imageViewerOrientation: string;
+  setImageViewerOrientation: (v: string) => void;
 }
 
 export const createUserSlice: StateCreator<UserSlice> = (set) => ({
@@ -54,6 +76,10 @@ export const createUserSlice: StateCreator<UserSlice> = (set) => ({
   setAboutMeLink: (v) => set(() => ({ aboutMeLink: v })),
   aboutMeText: "",
   setAboutMeText: (v) => set(() => ({ aboutMeText: v })),
+  languagesKnownText: "",
+  setLanguagesKnownText: (v) => set(() => ({ languagesKnownText: v })),
+  educationText: "",
+  setEducationText: (v) => set(() => ({ educationText: v })),
   aboutMeDocPhotoLink: "",
   setAboutMeDocPhotoLink: (v) => set(() => ({ aboutMeDocPhotoLink: v })),
   contactEmail: "jaiprakashpartha@gmail.com",
@@ -66,8 +92,36 @@ export const createUserSlice: StateCreator<UserSlice> = (set) => ({
   setContactPhone: (v) => set(() => ({ contactPhone: v })),
   contactAddress: "Arani, Tamil Nadu - 632317\n(Currently in Chennai)",
   setContactAddress: (v) => set(() => ({ contactAddress: v })),
-  contactText: "I am always excited to discuss new projects, creative ideas, or engineering solutions. Feel free to reach out directly.",
+  contactText: "Open to new opportunities and interesting conversations.",
   setContactText: (v) => set(() => ({ contactText: v })),
   settingsTab: "about",
-  setSettingsTab: (v) => set(() => ({ settingsTab: v }))
+  setSettingsTab: (v) => set(() => ({ settingsTab: v })),
+  pdfLink: "",
+  setPdfLink: (v) => set(() => ({ pdfLink: v })),
+  pdfTitle: "Document Viewer",
+  setPdfTitle: (v) => set(() => ({ pdfTitle: v })),
+  pdfOrientation: "horizontal",
+  setPdfOrientation: (v) => set(() => ({ pdfOrientation: v })),
+  fileManager: {
+    _isLoaded: false,
+    folders: {
+      'certifications': { id: 'certifications', name: 'Certifications', parentId: 'root', isProtected: true }
+    },
+    files: {
+      'skills': { id: 'skills', name: 'Skills.txt', type: 'text', content: '', parentId: 'root', isProtected: true },
+      'papers': { id: 'papers', name: 'Papers & Presentations.txt', type: 'text', content: '', parentId: 'root', isProtected: true },
+      'workshops': { id: 'workshops', name: 'Workshops & Events.txt', type: 'text', content: '', parentId: 'root', isProtected: true }
+    }
+  },
+  setFileManager: (v) => set(() => ({ fileManager: v })),
+  adminEditingText: null,
+  setAdminEditingText: (v) => set(() => ({ adminEditingText: v })),
+  textFileViewerData: null,
+  setTextFileViewerData: (v) => set(() => ({ textFileViewerData: v })),
+  imageViewerLink: "",
+  setImageViewerLink: (v) => set(() => ({ imageViewerLink: v })),
+  imageViewerTitle: "Image Viewer",
+  setImageViewerTitle: (v) => set(() => ({ imageViewerTitle: v })),
+  imageViewerOrientation: "horizontal",
+  setImageViewerOrientation: (v) => set(() => ({ imageViewerOrientation: v }))
 });

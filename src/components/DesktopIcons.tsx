@@ -447,7 +447,13 @@ export default function DesktopIcons({ openApp, apps: customApps }: DesktopIcons
               onDoubleClick={(e) => handleIconDoubleClick(e, app.id, app.link)}
             >
               <div className="w-10 h-10 mb-1 flex items-center justify-center filter drop-shadow-md pointer-events-none">
-                <img src={app.img} alt={app.title} className="w-full h-full object-contain pointer-events-none select-none" draggable={false} />
+                {app.iconComponent ? (
+                  <div className="w-full h-full flex items-center justify-center text-slate-700 dark:text-slate-200 pointer-events-none select-none">
+                    {app.iconComponent}
+                  </div>
+                ) : (
+                  <img src={app.img} alt={app.title} className="w-full h-full object-contain pointer-events-none select-none" draggable={false} />
+                )}
               </div>
               <span 
                 className="text-xs text-white text-center font-medium drop-shadow-[0_1px_2px_rgba(0,0,0,0.8)] leading-[1.2] line-clamp-2 select-none pointer-events-none"

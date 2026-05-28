@@ -48,11 +48,9 @@ export default function AboutMeApp() {
 
   if (loading) {
     return (
-      <div className="flex items-center justify-center h-full bg-white dark:bg-[#1e1e1e] text-gray-800 dark:text-gray-200">
-        <div className="flex flex-col items-center">
-          <div className="w-8 h-8 border-4 border-blue-500 border-t-transparent rounded-full animate-spin mb-4"></div>
-          <p className="text-sm font-medium text-gray-500">Loading document...</p>
-        </div>
+      <div className="flex flex-col items-center justify-center gap-3 h-full min-h-[200px] bg-white dark:bg-[#1e1e1e] text-gray-800 dark:text-gray-200">
+        <i className="ri-loader-4-line text-2xl text-blue-500 animate-spin"></i>
+        <p className="text-sm font-medium text-gray-500 animate-pulse">Loading document...</p>
       </div>
     );
   }
@@ -85,15 +83,15 @@ export default function AboutMeApp() {
   return (
     <div 
       ref={containerRef}
-      className="w-full h-full bg-white dark:bg-[#1e1e1e] overflow-y-auto custom-scrollbar p-6"
+      className="w-full h-full bg-white dark:bg-[#1e1e1e] overflow-y-auto custom-scrollbar p-5"
     >
-      <div className={`${isZoomed ? 'max-w-2xl' : 'max-w-xl'} mx-auto flex flex-col ${isZoomed ? 'gap-8 pb-8' : 'gap-6 pb-6'} transition-all duration-300`}>
+      <div className={`${isZoomed ? 'max-w-2xl' : 'max-w-xl'} mx-auto flex flex-col ${isZoomed ? 'gap-6 pb-6' : 'gap-4 pb-4'} transition-all duration-300`}>
         {imgUrl && (
-          <div className="flex justify-center w-full mt-2">
+          <div className="flex justify-center w-full mt-1">
             <img
               src={imgUrl}
               alt="About Me"
-              className={`${isZoomed ? 'w-[200px]' : 'w-[160px]'} max-w-full h-auto object-cover rounded-2xl shadow-lg border border-gray-200 dark:border-gray-800 transition-all duration-300`}
+              className={`${isZoomed ? 'w-[160px]' : 'w-[130px]'} max-w-full h-auto object-cover rounded-2xl shadow-md border border-gray-200 dark:border-gray-800 transition-all duration-300`}
               loading="lazy"
             />
           </div>
@@ -101,7 +99,7 @@ export default function AboutMeApp() {
         
         {text && (
           <div 
-            className={`text-gray-800 dark:text-gray-200 leading-relaxed transition-all duration-300 ${isZoomed ? 'text-[17px] leading-[1.8]' : 'text-[15px]'}`}
+            className={`richtext-content text-gray-800 dark:text-gray-300 transition-all duration-300 ${isZoomed ? 'text-[16px] leading-[1.7]' : 'text-[13.5px] leading-[1.6]'}`}
             dangerouslySetInnerHTML={{ __html: text.replace(/\n/g, '<br/>') }}
           />
         )}

@@ -2,7 +2,6 @@ import { appBarHeight } from "~/utils";
 import type { AppsData } from "~/types";
 import LegacyPortfolio from "~/components/apps/LegacyPortfolio";
 import NeramLegacyV1 from "~/components/apps/NeramLegacyV1";
-import Neram from "~/components/apps/Neram";
 import NeramStudent from "~/components/apps/NeramStudent";
 import NeramAdmin from "~/components/apps/NeramAdmin";
 import ElvanLegacy from "~/components/apps/ElvanLegacy";
@@ -13,9 +12,14 @@ import Zoomer from "~/components/apps/Zoomer";
 import Chrome from "~/components/apps/Chrome";
 import ResumeApp from "~/components/apps/Resume";
 import AboutMeApp from "~/components/apps/AboutMe";
+import LanguagesKnownApp from "~/components/apps/LanguagesKnown";
+import EducationApp from "~/components/apps/Education";
 import MeImageApp from "~/components/apps/MeImage";
 import Mozhika from "~/components/apps/Mozhika";
 import ContactMeApp from "~/components/apps/ContactMe";
+import PdfViewerApp from "~/components/apps/PdfViewer";
+import TextFileViewer from "~/components/apps/TextFileViewer";
+import ImageViewerApp from "~/components/apps/ImageViewer";
 
 const apps: AppsData[] = [
   {
@@ -27,6 +31,8 @@ const apps: AppsData[] = [
     height: 600,
     minWidth: 350,
     minHeight: 466,
+    x: -350,
+    y: 20,
     show: false,
     img: "img/icons/me_image.svg",
     bgClassName: "bg-[#efefef] dark:bg-[#1e1e1e]",
@@ -34,17 +40,70 @@ const apps: AppsData[] = [
   },
   {
     id: "about-me",
-    title: "about-me.txt",
+    title: "About me",
     desktop: false,
     hideInDrawer: true,
-    width: 450,
-    height: 600,
+    width: 420,
+    height: 660,
     minWidth: 350,
     minHeight: 466,
+    x: 350,
+    y: 20,
     show: false,
     img: "img/icons/about_me_doc.svg",
     bgClassName: "bg-white dark:bg-[#1e1e1e]",
     content: <AboutMeApp />,
+  },
+  {
+    id: "text-file-viewer",
+    title: "Text Document",
+    desktop: false,
+    hideInDrawer: true,
+    autoHeight: true,
+    width: 420,
+    height: 660,
+    minWidth: 350,
+    minHeight: 466,
+    x: 350,
+    y: 20,
+    show: false,
+    img: "img/icons/about_me_doc.svg",
+    bgClassName: "bg-white dark:bg-[#1e1e1e]",
+    content: <TextFileViewer />,
+  },
+  {
+    id: "languages-known",
+    title: "Languages known",
+    desktop: false,
+    hideInDrawer: true,
+    autoHeight: true,
+    width: 350,
+    height: 300,
+    minWidth: 300,
+    minHeight: 200,
+    x: 450,
+    y: 150,
+    show: false,
+    img: "img/icons/about_me_doc.svg",
+    bgClassName: "bg-white dark:bg-[#1e1e1e]",
+    content: <LanguagesKnownApp />,
+  },
+  {
+    id: "education",
+    title: "Education",
+    desktop: false,
+    hideInDrawer: true,
+    autoHeight: true,
+    width: 420,
+    height: 660,
+    minWidth: 350,
+    minHeight: 466,
+    x: 410,
+    y: 80,
+    show: false,
+    img: "img/icons/about_me_doc.svg",
+    bgClassName: "bg-white dark:bg-[#1e1e1e]",
+    content: <EducationApp />,
   },
   {
     id: "resume",
@@ -60,10 +119,40 @@ const apps: AppsData[] = [
     bgClassName: "bg-white dark:bg-[#1e1e1e]",
     content: <ResumeApp />,
   },
+
+  {
+    id: "pdf-viewer",
+    title: "Document Viewer",
+    desktop: false,
+    hideInDrawer: true,
+    width: 800,
+    height: 600,
+    minWidth: 500,
+    minHeight: 400,
+    show: false,
+    img: "img/icons/resume_doc.svg", // Reusing PDF icon
+    bgClassName: "bg-white dark:bg-[#1e1e1e]",
+    content: <PdfViewerApp />,
+  },
+  {
+    id: "image-viewer",
+    title: "Image Viewer",
+    desktop: false,
+    hideInDrawer: true,
+    width: 800,
+    height: 600,
+    minWidth: 400,
+    minHeight: 300,
+    show: false,
+    img: "img/icons/me_image.svg",
+    bgClassName: "bg-[#efefef] dark:bg-[#1e1e1e]",
+    content: <ImageViewerApp />,
+  },
   {
     id: "zoomer",
     title: "Icon Zoomer",
-    desktop: true,
+    desktop: false,
+    hideInDrawer: true,
     width: 600,
     height: 500,
     show: false,
@@ -80,30 +169,18 @@ const apps: AppsData[] = [
   },
   {
     id: "files",
-    title: "MyFiles",
+    title: "My Files",
     desktop: true,
     width: 860,
     height: 550,
-    show: false,
+    show: true,
     y: -40,
     img: "img/icons/image_processed.png",
     bgClassName: "bg-white dark:bg-[#1e1e1e]",
     content: <FileManager />,
   },
 
-  {
-    id: "settings",
-    title: "Settings",
-    desktop: false,
-    width: 700,
-    height: 500,
-    show: false,
-    y: 20,
-    x: 20,
-    img: "img/icons/win/settings.png",
-    bgClassName: "bg-white dark:bg-gray-900",
-    content: <Settings />,
-  },
+
 
   {
     id: "mozhika",
@@ -116,24 +193,25 @@ const apps: AppsData[] = [
     bgClassName: "bg-white dark:bg-[#1e1e1e]",
     content: <Mozhika />,
   },
+
   {
     id: "portfolio",
     title: "Portfolio Legacy",
-    desktop: true,
+    desktop: false,
     width: 410,
     height: 760,
     minWidth: 320,
     minHeight: 400,
     show: false,
     max: true,
-    img: "img/icons/legacy.png",
+    img: "img/icons/portfolio_legacy.svg",
     bgClassName: "bg-[#F5F5F7]",
     forceLightMode: true,
     content: <LegacyPortfolio />,
   },
   {
     id: "elvan-legacy",
-    title: "Elvan Legacy",
+    title: "Navil Legacy",
     desktop: false,
     hideInDrawer: true,
     width: 410,
@@ -142,14 +220,14 @@ const apps: AppsData[] = [
     minHeight: 400,
     show: false,
     max: true,
-    img: "img/icons/elvan-legacy.png",
+    img: "img/icons/navil.png",
     bgClassName: "bg-[#F5F5F7]",
     forceLightMode: true,
     content: <ElvanLegacy />,
   },
   {
     id: "elvan",
-    title: "Navil",
+    title: "Elvan Navil",
     desktop: true,
     width: 410,
     height: 760,
@@ -157,9 +235,10 @@ const apps: AppsData[] = [
     minHeight: 400,
     show: false,
     max: true,
-    img: "img/icons/elvan-legacy.png",
+    img: "img/icons/navil.png",
     content: <Elvan />,
   },
+
   {
     id: "neram-legacy-v1",
     title: "Neram Legacy V1",
@@ -187,7 +266,7 @@ const apps: AppsData[] = [
     minHeight: 400,
     show: false,
     max: true,
-    img: "img/icons/neram.png",
+    img: "img/icons/neram-legacy-v1.png?v=2",
     bgClassName: "bg-[#F5F5F7] dark:bg-[#121212]",
     mobileDarkOnly: true,
     content: <Neram />,
@@ -231,17 +310,32 @@ const apps: AppsData[] = [
     x: -20,
     max: true,
     img: "img/icons/chrome.svg",
-    bgClassName: "bg-white dark:bg-[#1e1e1e]",
+    bgClassName: "bg-white dark:bg-[#323639]",
     content: <Chrome />,
   },
   {
     id: "terminal",
     title: "Terminal",
     desktop: true,
-    img: "img/icons/terminal.png",
-    bgClassName: "bg-gray-800",
+    img: "img/icons/terminal_circle.png",
+    bgClassName: "bg-[#1E1E1E]",
     forceDarkMode: true,
     content: <Terminal />,
+  },
+  {
+    id: "contact-me",
+    title: "Contact Me",
+    desktop: false,
+    width: 650,
+    height: 380,
+    minWidth: 500,
+    minHeight: 350,
+    x: 0,
+    y: 100,
+    show: false,
+    img: "img/icons/Samsung_Contacts_OUI7.svg",
+    bgClassName: "bg-white dark:bg-[#121212]",
+    content: <ContactMeApp />,
   },
 ];
 

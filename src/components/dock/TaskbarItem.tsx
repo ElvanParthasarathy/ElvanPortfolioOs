@@ -6,6 +6,7 @@ interface TaskbarItemProps {
   id: string;
   title: string;
   img: string;
+  iconComponent?: JSX.Element;
   mouseX: MotionValue;
   desktop: boolean;
   openApp: (id: string) => void;
@@ -24,6 +25,7 @@ export default function TaskbarItem({
   id,
   title,
   img,
+  iconComponent,
   openApp,
   closeApp,
   isOpen,
@@ -87,30 +89,34 @@ export default function TaskbarItem({
 
       {/* Render the icon directly on the taskbar with smooth hover effects, no nested background container! */}
       {link ? (
-        <a
-          href={link}
-          target="_blank"
-          rel="noreferrer"
-          className={containerClass}
-          onClick={(e) => {
-            e.stopPropagation();
-          }}
-        >
-          <img
-            src={img}
-            alt={title}
-            draggable={false}
-            className={imgClass}
-          />
+        <a href={link} target="_blank" rel="noreferrer" className={containerClass}>
+          {iconComponent ? (
+            <div className={`flex items-center justify-center ${imgClass} text-slate-700 dark:text-slate-200`}>
+              {iconComponent}
+            </div>
+          ) : (
+            <img
+              src={img}
+              alt={title}
+              draggable={false}
+              className={imgClass}
+            />
+          )}
         </a>
       ) : (
         <div className={containerClass}>
-          <img
-            src={img}
-            alt={title}
-            draggable={false}
-            className={imgClass}
-          />
+          {iconComponent ? (
+            <div className={`flex items-center justify-center ${imgClass} text-slate-700 dark:text-slate-200`}>
+              {iconComponent}
+            </div>
+          ) : (
+            <img
+              src={img}
+              alt={title}
+              draggable={false}
+              className={imgClass}
+            />
+          )}
         </div>
       )}
 
@@ -131,7 +137,13 @@ export default function TaskbarItem({
             showPreview && !showContextMenu ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-3 pointer-events-none'
           }`}>
           <div className="w-full flex items-center justify-start space-x-2 px-1 mb-1 flex-shrink-0">
-            <img src={img} className="w-4 h-4 object-contain" alt={title} />
+            {iconComponent ? (
+              <div className="w-4 h-4 flex items-center justify-center text-slate-700 dark:text-slate-200">
+                {iconComponent}
+              </div>
+            ) : (
+              <img src={img} className="w-4 h-4 object-contain" alt={title} />
+            )}
             <span className="text-[13px] font-medium text-slate-800 dark:text-slate-200 truncate flex-1">{title}</span>
             {closeApp && (
               <button

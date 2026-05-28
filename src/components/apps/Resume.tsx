@@ -27,7 +27,7 @@ export default function ResumeApp() {
     return (
       <div className="flex items-center justify-center h-full bg-white dark:bg-[#1e1e1e] text-gray-800 dark:text-gray-200">
         <div className="flex flex-col items-center">
-          <div className="w-8 h-8 border-4 border-blue-500 border-t-transparent rounded-full animate-spin mb-4"></div>
+          <i className="ri-loader-4-line text-4xl text-blue-500 animate-spin mb-4"></i>
           <p className="text-sm font-medium text-gray-500">Loading document...</p>
         </div>
       </div>

@@ -1,23 +1,33 @@
+import { useState } from "react";
+import { useStore } from "~/stores";
 import { wallpapers, apps } from "~/configs";
-import SettingsIcon from "@mui/icons-material/Settings";
 
 interface AppDrawerProps {
   show: boolean;
   toggleAppDrawer: (target: boolean) => void;
   openApp?: (id: string) => void;
   apps?: any[];
+  setLogin?: (value: boolean) => void;
 }
 
 const placeholderText = "Search apps...";
 
-export default function AppDrawer({ show, toggleAppDrawer, openApp, apps: customApps }: AppDrawerProps) {
+export default function AppDrawer({ show, toggleAppDrawer, openApp, apps: customApps, setLogin }: AppDrawerProps) {
   const dark = useStore((state) => state.dark);
   const activeApps = customApps || apps;
 
   const [searchText, setSearchText] = useState("");
 
   const search = () => {
-    const list = activeApps.filter((app) => app.id !== "appdrawer" && !app.hideInDrawer);
+    let list = activeApps.filter((app) => app.id !== "appdrawer" && !app.hideInDrawer);
+    
+    // Sort alphabetically by title, but keep 'contact-me' at the end
+    list.sort((a, b) => {
+      if (a.id === "contact-me") return 1;
+      if (b.id === "contact-me") return -1;
+      return a.title.localeCompare(b.title);
+    });
+
     if (searchText === "") return list;
     const text = searchText.toLowerCase();
     return list.filter((item) => {
@@ -100,12 +110,18 @@ export default function AppDrawer({ show, toggleAppDrawer, openApp, apps: custom
                 >
                   {/* Clean Free-Floating App Icon */}
                   <div className={containerClass}>
+                  {app.iconComponent ? (
+                    <div className="w-10 h-10 flex items-center justify-center text-slate-700 dark:text-slate-200">
+                      {app.iconComponent}
+                    </div>
+                  ) : (
                     <img
                       src={app.img}
                       alt={app.title}
                       draggable={false}
                       className={imgClass}
                     />
+                  )}
                   </div>
                   <span className="text-[10px] font-medium text-white/90 dark:text-slate-200 mt-2 text-center leading-[1.15] select-none pointer-events-none line-clamp-2 group-hover:text-white transition-colors h-7 w-full overflow-hidden">
                     {app.title}
@@ -125,9 +141,13 @@ export default function AppDrawer({ show, toggleAppDrawer, openApp, apps: custom
           <div className="flex items-center">
             <div 
               className="w-9 h-9 rounded-md flex items-center justify-center hover:bg-white/10 active:bg-white/20 transition-colors cursor-pointer text-white/90"
-              onClick={() => handleAppClick({ id: "settings" })}
+              title="Lock"
+              onClick={(e) => { e.stopPropagation(); if (setLogin) setLogin(false); }}
             >
-              <SettingsIcon sx={{ fontSize: 18 }} />
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                <path d="M18.36 6.64A9 9 0 1 1 5.64 6.64"></path>
+                <line x1="12" y1="2" x2="12" y2="12"></line>
+              </svg>
             </div>
           </div>
         </div>

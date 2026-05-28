@@ -72,7 +72,7 @@ export default function Neram() {
       >
         <div className="flex flex-col items-center animate-pulse duration-1000">
           <img 
-            src="img/icons/neram.png" 
+            src="img/icons/neram-legacy-v1.png?v=2" 
             alt="Neram Legacy" 
             className="w-20 h-20 rounded-full shadow-lg shadow-black/10 dark:shadow-black/30 object-contain mb-6 border border-white/10"
           />

@@ -3,6 +3,42 @@ import { useStore } from "~/stores";
 
 export default function ContactMeApp() {
   const store = useStore();
+  const [isZoomed, setIsZoomed] = React.useState(false);
+  const containerRef = React.useRef<HTMLDivElement>(null);
+
+  React.useEffect(() => {
+    if (!store.aboutMeDocPhotoLink) {
+      import('~/services/firestoreService').then(({ getPortfolioSection }) => {
+        getPortfolioSection('settings').then(data => {
+          if (data && data.aboutMeDocPhotoLink) {
+            useStore.getState().setAboutMeDocPhotoLink(data.aboutMeDocPhotoLink);
+          }
+        }).catch(err => console.error("Failed to fetch contact me image:", err));
+        
+        getPortfolioSection('contactMe').then(data => {
+          if (data) {
+            if (data.contactEmail) useStore.getState().setContactEmail(data.contactEmail);
+            if (data.contactGithub) useStore.getState().setContactGithub(data.contactGithub);
+            if (data.contactLinkedin) useStore.getState().setContactLinkedin(data.contactLinkedin);
+            if (data.contactPhone) useStore.getState().setContactPhone(data.contactPhone);
+            if (data.contactText) useStore.getState().setContactText(data.contactText);
+          }
+        }).catch(err => console.error("Failed to fetch contact data:", err));
+      });
+    }
+  }, [store.aboutMeDocPhotoLink]);
+
+  React.useEffect(() => {
+    const el = containerRef.current;
+    if (!el) return;
+    const observer = new ResizeObserver((entries) => {
+      for (const entry of entries) {
+        setIsZoomed(entry.contentRect.width > 700);
+      }
+    });
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, []);
 
   const lines = store.contactAddress.split('\n');
 
@@ -15,68 +51,50 @@ export default function ContactMeApp() {
     }
   };
 
+  let profileImgUrl = store.aboutMeDocPhotoLink || "img/ui/jaiprofile.webp";
+  if (store.aboutMeDocPhotoLink) {
+    const DRIVE_REGEX = /(?:https?:\/\/)?(?:drive\.google\.com\/(?:file\/d\/|open\?id=)|lh3\.googleusercontent\.com\/d\/)([a-zA-Z0-9_-]+)/;
+    const match = store.aboutMeDocPhotoLink.match(DRIVE_REGEX);
+    if (match && match[1]) {
+      profileImgUrl = `https://lh3.googleusercontent.com/d/${match[1]}=s0`;
+    }
+  }
+
   return (
-    <div className="w-full h-full bg-[#F5F5F7] dark:bg-[#121212] overflow-y-auto custom-scrollbar select-text">
-      <div className="max-w-[1100px] mx-auto px-5 py-12 md:py-24">
+    <div ref={containerRef} className="w-full h-full bg-white dark:bg-[#121212] overflow-hidden select-text flex flex-col justify-center">
+      <div className={`max-w-[1100px] w-full mx-auto ${isZoomed ? 'px-12 py-12' : 'px-6 py-6'} transition-all duration-300`}>
         
-        <div className="text-center mb-10 md:mb-14">
-          <h1 className="text-3xl md:text-[3rem] font-[800] mb-3 text-[#1a1a1a] dark:text-white tracking-tight">Let's Connect</h1>
-          <p className="text-[1.1rem] text-[#666] dark:text-gray-400 font-medium">Open for collaborations, opportunities, or just a chat.</p>
-        </div>
-        
-        <div className="grid grid-cols-1 lg:grid-cols-[1.3fr_1fr] gap-8 items-stretch">
+        <div className="flex flex-col items-start text-left max-w-4xl mx-auto w-full px-2">
+          <img src={profileImgUrl} alt="Avatar" className={`${isZoomed ? 'w-[120px] h-[120px] mb-6' : 'w-[80px] h-[80px] mb-4'} rounded-full object-cover transition-all duration-300`} />
+          <h1 className={`${isZoomed ? 'text-4xl mb-4' : 'text-2xl mb-2'} font-extrabold text-[#1a1a1a] dark:text-white tracking-tight transition-all duration-300`}>Let's Connect</h1>
+          <p className={`${isZoomed ? 'text-[1.2rem] mb-6' : 'text-[1rem] mb-4'} text-[#444] dark:text-gray-300 font-[400] transition-all duration-300 whitespace-pre-wrap`}>
+            {store.contactText}
+          </p>
+          <a href={`mailto:${store.contactEmail}`} className={`${isZoomed ? 'text-[1.3rem] mb-10' : 'text-[1.05rem] mb-6'} text-[#1a1a1a] dark:text-white font-[500] hover:underline transition-all duration-300`}>
+            {store.contactEmail}
+          </a>
           
-          {/* Left Card: Contact Details */}
-          <div className="bg-gradient-to-br from-white/90 to-white/65 dark:from-[#1e1e1e]/90 dark:to-[#1e1e1e]/65 backdrop-blur-[40px] border border-white/90 dark:border-white/10 rounded-[32px] p-8 md:p-10 shadow-[0_15px_40px_rgba(180,180,180,0.1)] dark:shadow-[0_15px_40px_rgba(0,0,0,0.3)] transition-transform hover:-translate-y-1 duration-300">
-            <h2 className="text-2xl font-[800] mb-6 flex items-center gap-3 text-[#1a1a1a] dark:text-white">
-              <span className="i-mdi:contacts text-[#ff9e18] text-2xl"></span>
-              Contact Details
-            </h2>
+          <div className={`flex flex-wrap ${isZoomed ? 'gap-5 mt-4' : 'gap-3 mt-2'} w-full transition-all duration-300`}>
             
-            <div className="flex flex-col gap-3">
-              <a href={`tel:${store.contactPhone.replace(/\s+/g, '')}`} className="flex items-center gap-4 p-3 rounded-2xl hover:bg-[#ff9e18]/10 transition-colors group w-full">
-                <span className="i-mdi:phone text-[1.6rem] text-[#ff9e18] shrink-0"></span>
-                <span className="text-[1.05rem] font-[600] text-[#1a1a1a] dark:text-white group-hover:translate-x-1 transition-transform">{store.contactPhone}</span>
-              </a>
-              
-              <a href={`mailto:${store.contactEmail}`} className="flex items-center gap-4 p-3 rounded-2xl hover:bg-[#ff9e18]/10 transition-colors group w-full">
-                <span className="i-mdi:email text-[1.6rem] text-[#ff9e18] shrink-0"></span>
-                <span className="text-[1.05rem] font-[600] text-[#1a1a1a] dark:text-white truncate group-hover:translate-x-1 transition-transform">{store.contactEmail}</span>
-              </a>
-              
-              <a href={store.contactLinkedin} target="_blank" rel="noreferrer" className="flex items-center gap-4 p-3 rounded-2xl hover:bg-[#ff9e18]/10 transition-colors group w-full">
-                <span className="i-mdi:linkedin text-[1.6rem] text-[#ff9e18] shrink-0"></span>
-                <span className="text-[1.05rem] font-[600] text-[#1a1a1a] dark:text-white truncate group-hover:translate-x-1 transition-transform">{getDisplayLink(store.contactLinkedin)}</span>
-              </a>
-              
-              <a href={store.contactGithub} target="_blank" rel="noreferrer" className="flex items-center gap-4 p-3 rounded-2xl hover:bg-[#ff9e18]/10 transition-colors group w-full">
-                <span className="i-mdi:github text-[1.6rem] text-[#ff9e18] shrink-0"></span>
-                <span className="text-[1.05rem] font-[600] text-[#1a1a1a] dark:text-white truncate group-hover:translate-x-1 transition-transform">{getDisplayLink(store.contactGithub)}</span>
-              </a>
-              
-              <div className="flex items-start gap-4 p-3 rounded-2xl w-full cursor-default">
-                <span className="i-mdi:map-marker text-[1.6rem] text-[#ff9e18] shrink-0 mt-1"></span>
-                <div className="flex flex-col">
-                  <span className="text-[1.05rem] font-[600] text-[#1a1a1a] dark:text-white">{lines[0]}</span>
-                  {lines[1] && <span className="text-[0.9rem] text-[#666] dark:text-gray-400 mt-[2px]">{lines[1]}</span>}
-                </div>
-              </div>
-            </div>
-          </div>
-          
-          {/* Right Card: CTA */}
-          <div className="bg-gradient-to-br from-white/90 to-white/65 dark:from-[#1e1e1e]/90 dark:to-[#1e1e1e]/65 backdrop-blur-[40px] border border-white/90 dark:border-white/10 rounded-[32px] p-8 md:p-12 shadow-[0_15px_40px_rgba(180,180,180,0.1)] dark:shadow-[0_15px_40px_rgba(0,0,0,0.3)] transition-transform hover:-translate-y-1 duration-300 flex flex-col justify-center items-center text-center">
-            <h2 className="text-[2rem] font-[800] mb-4 text-[#1a1a1a] dark:text-white">Thank You!</h2>
-            <p className="text-[1.1rem] text-[#555] dark:text-gray-300 leading-[1.6] mb-8">
-              {store.contactText}
-            </p>
-            
-            <a href={`mailto:${store.contactEmail}`} className="bg-[#ff9e18] hover:bg-[#ffa733] text-black font-[700] text-[1.1rem] py-[18px] px-[45px] rounded-full shadow-[0_10px_30px_rgba(255,158,24,0.3)] hover:shadow-[0_20px_40px_rgba(255,158,24,0.45)] transition-all flex items-center gap-[10px] hover:-translate-y-[3px]">
-              Write me an Email
-              <span className="i-mdi:arrow-top-right text-xl"></span>
+            {/* Github Pill */}
+            <a href={store.contactGithub} target="_blank" rel="noreferrer" className={`flex items-center gap-2 ${isZoomed ? 'pl-4 pr-6 py-3' : 'pl-3 pr-4 py-2'} w-fit rounded-full bg-gray-200 dark:bg-white/5 text-gray-800 dark:text-gray-200 hover:bg-gray-300 dark:hover:bg-white/10 transition-colors duration-200`}>
+              <span className={`i-mdi:github ${isZoomed ? 'text-[1.8rem]' : 'text-[1.4rem]'} text-black dark:text-white transition-all duration-300`}></span>
+              <span className={`font-[600] ${isZoomed ? 'text-[1.1rem]' : 'text-[0.95rem]'} transition-all duration-300`}>Github</span>
             </a>
+            
+            {/* Phone Pill */}
+            <a href={`tel:${store.contactPhone.replace(/\s+/g, '')}`} className={`flex items-center gap-2 ${isZoomed ? 'pl-4 pr-6 py-3' : 'pl-3 pr-4 py-2'} w-fit rounded-full bg-gray-200 dark:bg-white/5 text-gray-800 dark:text-gray-200 hover:bg-gray-300 dark:hover:bg-white/10 transition-colors duration-200`}>
+              <span className={`i-mdi:phone ${isZoomed ? 'text-[1.8rem]' : 'text-[1.4rem]'} text-black dark:text-white transition-all duration-300`}></span>
+              <span className={`font-[600] ${isZoomed ? 'text-[1.1rem]' : 'text-[0.9rem]'} truncate transition-all duration-300`}>{store.contactPhone}</span>
+            </a>
+            
+            {/* LinkedIn Pill */}
+            <a href={store.contactLinkedin} target="_blank" rel="noreferrer" className={`flex items-center gap-2 ${isZoomed ? 'pl-4 pr-6 py-3' : 'pl-3 pr-4 py-2'} w-fit rounded-full bg-gray-200 dark:bg-white/5 text-gray-800 dark:text-gray-200 hover:bg-gray-300 dark:hover:bg-white/10 transition-colors duration-200`}>
+              <span className={`i-mdi:linkedin ${isZoomed ? 'text-[1.8rem]' : 'text-[1.4rem]'} text-black dark:text-white transition-all duration-300`}></span>
+              <span className={`font-[600] ${isZoomed ? 'text-[1.1rem]' : 'text-[0.95rem]'} transition-all duration-300`}>LinkedIn</span>
+            </a>
+            
           </div>
-          
         </div>
       </div>
     </div>

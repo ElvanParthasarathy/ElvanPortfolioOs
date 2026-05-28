@@ -26,16 +26,6 @@ function MainOS() {
   const [restart, setRestart] = useState<boolean>(false);
   const [sleep, setSleep] = useState<boolean>(false);
 
-  const { dark } = useStore();
-
-  React.useEffect(() => {
-    if (dark) {
-      document.documentElement.classList.add("dark");
-    } else {
-      document.documentElement.classList.remove("dark");
-    }
-  }, [dark]);
-
   React.useEffect(() => {
     const handleResize = () => setIsMobile(window.innerWidth <= 768);
     window.addEventListener("resize", handleResize);
@@ -145,6 +135,16 @@ function AdminOS() {
 }
 
 export default function App() {
+  const { dark } = useStore();
+
+  React.useEffect(() => {
+    if (dark) {
+      document.documentElement.classList.add("dark");
+    } else {
+      document.documentElement.classList.remove("dark");
+    }
+  }, [dark]);
+
   return (
     <Routes>
       <Route path="/" element={<MainOS />} />

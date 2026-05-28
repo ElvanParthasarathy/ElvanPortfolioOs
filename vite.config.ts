@@ -21,6 +21,12 @@ export default defineConfig({
     }
   },
   optimizeDeps: {
-    exclude: ['firebase/app', 'firebase/database', 'firebase/auth', 'firebase/analytics']
+    exclude: ['firebase/app', 'firebase/database', 'firebase/auth', 'firebase/analytics'],
+    entries: ['src/**/*.{js,jsx,ts,tsx}']
+  },
+  server: {
+    watch: {
+      ignored: ['**/win11React-master/**']
+    }
   }
 });

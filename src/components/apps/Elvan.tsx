@@ -27,13 +27,13 @@ export default function Elvan() {
       >
         <div className="flex flex-col items-center animate-pulse duration-1000">
           <img 
-            src="img/icons/elvan-legacy.png" 
-            alt="Elvan" 
+            src="img/icons/navil.png" 
+            alt="Navil" 
             className="w-20 h-20 rounded-full shadow-lg shadow-black/10 dark:shadow-black/30 object-contain mb-6 border border-white/10"
           />
           <div className="elvan-live-spinner" />
           <span className="mt-4 text-xs font-semibold tracking-wider text-slate-400 dark:text-slate-500 uppercase">
-            Connecting to Elvan
+            Connecting to Navil
           </span>
         </div>
       </div>
