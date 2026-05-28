@@ -1,7 +1,14 @@
 import React from "react";
-import { apps, wallpapers } from "~/configs";
+import { apps as defaultApps } from "~/configs";
+import wallpapers from "~/configs/wallpapers";
 import { minMarginY } from "~/utils";
 import type { MacActions } from "~/types";
+
+export interface DesktopProps extends MacActions {
+  isAdminMode?: boolean;
+  apps?: any[];
+  onLogout?: () => void;
+}
 import DesktopContextMenu from "~/components/menus/DesktopContextMenu";
 import DesktopIcons from "~/components/DesktopIcons";
 
@@ -33,7 +40,9 @@ interface DesktopState {
   };
 }
 
-export default function Desktop(props: MacActions) {
+export default function Desktop(props: DesktopProps) {
+  const apps = props.apps || defaultApps;
+
   const [state, setState] = useState({
     showApps: {},
     closingApps: {},
@@ -428,7 +437,7 @@ export default function Desktop(props: MacActions) {
       />
 
       {/* Desktop Icons & Drag Selection */}
-      <DesktopIcons openApp={openApp} />
+      <DesktopIcons openApp={openApp} apps={props.apps} />
 
       {/* Desktop Apps */}
       <div className="window-bound z-10 absolute" style={{ top: minMarginY }}>
@@ -449,7 +458,8 @@ export default function Desktop(props: MacActions) {
       <AppDrawer 
         show={state.showAppDrawer} 
         toggleAppDrawer={toggleAppDrawer} 
-        openApp={openApp} 
+        openApp={openApp}
+        apps={props.apps}
       />
 
       {/* Taskbar */}
@@ -462,6 +472,8 @@ export default function Desktop(props: MacActions) {
         toggleAppDrawer={toggleAppDrawer}
         hide={state.hideTaskbarAndTopbar}
         activeAppId={activeAppId}
+        customApps={props.apps}
+        onLogout={props.onLogout}
       />
       
       {/* Context Menu */}

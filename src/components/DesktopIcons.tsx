@@ -1,10 +1,11 @@
 import React, { useState, useEffect, useRef } from "react";
 import { Rnd } from "react-rnd";
-import { apps } from "~/configs";
+import { apps as defaultApps } from "~/configs";
 import { useStore } from "~/stores";
 
 interface DesktopIconsProps {
   openApp: (id: string) => void;
+  apps?: any[];
 }
 
 const CELL_WIDTH = 80;
@@ -12,7 +13,9 @@ const CELL_HEIGHT = 90;
 const X_OFFSET = 10;
 const Y_OFFSET = 10;
 
-export default function DesktopIcons({ openApp }: DesktopIconsProps) {
+export default function DesktopIcons({ openApp, apps: customApps }: DesktopIconsProps) {
+  const desktopApps = (customApps || defaultApps).filter((app) => app.desktop !== false && app.id !== "appdrawer");
+  
   const [selectedIcons, setSelectedIcons] = useState<string[]>([]);
   const [isDraggingBox, setIsDraggingBox] = useState(false);
   const [startPos, setStartPos] = useState({ x: 0, y: 0 });
@@ -36,8 +39,6 @@ export default function DesktopIcons({ openApp }: DesktopIconsProps) {
     window.addEventListener("resize", handleResize);
     return () => window.removeEventListener("resize", handleResize);
   }, []);
-
-  const desktopApps = apps.filter((app) => app.desktop !== false && app.id !== "appdrawer");
 
   const getGridPosition = (index: number) => {
     // Top bar is 32px, Taskbar is taskbarSize. The container is this height.

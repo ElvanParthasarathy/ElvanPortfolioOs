@@ -2,25 +2,22 @@ import React, { useState } from "react";
 import { wallpapers } from "~/configs";
 import { useStore } from "~/stores";
 
+const SidebarItem = ({ title, icon, active, onClick }: any) => (
+  <div
+    className={`flex items-center px-3 py-1.5 mx-2 my-1 rounded-full cursor-pointer text-[13px] ${active ? 'bg-black/10 dark:bg-white/10 text-black dark:text-white font-medium' : 'text-gray-700 dark:text-gray-300 hover:bg-black/5 dark:hover:bg-white/5'}`}
+    onClick={onClick}
+    onPointerDown={(e) => e.stopPropagation()}
+  >
+    <span className={`i-mdi:${icon} text-lg mr-2 ${active ? 'text-blue-500' : 'text-gray-500 dark:text-gray-400'}`}></span>
+    <span>{title}</span>
+  </div>
+);
+
 export default function Settings() {
-  const [activeTab, setActiveTab] = useState("about");
-
-  const { dark, toggleDark, resumeLink, setResumeLink } = useStore((state) => ({
-    dark: state.dark,
-    toggleDark: state.toggleDark,
-    resumeLink: state.resumeLink,
-    setResumeLink: state.setResumeLink
-  }));
-
-  const SidebarItem = ({ title, icon, active, onClick }: any) => (
-    <div
-      className={`flex items-center px-3 py-1.5 mx-2 my-1 rounded-full cursor-pointer text-[13px] ${active ? 'bg-black/10 dark:bg-white/10 text-black dark:text-white font-medium' : 'text-gray-700 dark:text-gray-300 hover:bg-black/5 dark:hover:bg-white/5'}`}
-      onClick={onClick}
-    >
-      <span className={`i-mdi:${icon} text-lg mr-2 ${active ? 'text-blue-500' : 'text-gray-500 dark:text-gray-400'}`}></span>
-      <span>{title}</span>
-    </div>
-  );
+  const store = useStore();
+  const activeTab = store.settingsTab;
+  const setActiveTab = store.setSettingsTab;
+  const { dark, toggleDark } = store;
 
   return (
     <div className="flex flex-row h-full w-full bg-transparent text-gray-800 dark:text-gray-100 font-sans select-none overflow-hidden rounded-b-lg">
@@ -41,6 +38,9 @@ export default function Settings() {
           
           <div className="text-[11px] font-semibold text-gray-400 dark:text-gray-500 px-5 mt-6 mb-1 uppercase tracking-wider">Preferences</div>
           <SidebarItem title="Personalization" icon="palette-outline" active={activeTab === 'personalization'} onClick={() => setActiveTab('personalization')} />
+
+          <div className="text-[11px] font-semibold text-gray-400 dark:text-gray-500 px-5 mt-6 mb-1 uppercase tracking-wider">Personal</div>
+          <SidebarItem title="Contact Me" icon="card-account-mail-outline" active={activeTab === 'contact'} onClick={() => setActiveTab('contact')} />
 
         </div>
       </div>
@@ -220,6 +220,70 @@ export default function Settings() {
             </div>
           )}
           
+          {/* Contact Me Tab */}
+          {activeTab === "contact" && (
+            <div className="animate-entry flex flex-col gap-8">
+              <div>
+                <h1 className="text-3xl font-bold mb-2 text-gray-900 dark:text-white">Let's Connect</h1>
+                <p className="text-gray-500 dark:text-gray-400">Open for collaborations, opportunities, or just a chat.</p>
+              </div>
+
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-4 items-stretch">
+                
+                {/* Left Card: Contact Details */}
+                <div className="bg-gray-50 dark:bg-[#2d2d32] p-6 rounded-xl border border-gray-200 dark:border-gray-700/50 flex flex-col">
+                  <h3 className="text-lg font-semibold mb-4 flex items-center gap-2 text-gray-900 dark:text-white">
+                    <span className="i-mdi:contacts text-blue-500 text-xl"></span>
+                    Contact Details
+                  </h3>
+                  
+                  <div className="flex flex-col gap-1">
+                    <a href={`tel:${store.contactPhone.replace(/\s+/g, '')}`} className="flex items-center gap-3 p-2 rounded-lg hover:bg-black/5 dark:hover:bg-white/5 transition-colors group w-full">
+                      <span className="i-mdi:phone text-lg text-gray-500 dark:text-gray-400 shrink-0"></span>
+                      <span className="text-sm font-medium text-gray-700 dark:text-gray-300 group-hover:text-blue-500 dark:group-hover:text-blue-400 transition-colors">{store.contactPhone}</span>
+                    </a>
+                    
+                    <a href={`mailto:${store.contactEmail}`} className="flex items-center gap-3 p-2 rounded-lg hover:bg-black/5 dark:hover:bg-white/5 transition-colors group w-full">
+                      <span className="i-mdi:email text-lg text-gray-500 dark:text-gray-400 shrink-0"></span>
+                      <span className="text-sm font-medium text-gray-700 dark:text-gray-300 group-hover:text-blue-500 dark:group-hover:text-blue-400 transition-colors truncate">{store.contactEmail}</span>
+                    </a>
+                    
+                    <a href={store.contactLinkedin} target="_blank" rel="noreferrer" className="flex items-center gap-3 p-2 rounded-lg hover:bg-black/5 dark:hover:bg-white/5 transition-colors group w-full">
+                      <span className="i-mdi:linkedin text-lg text-gray-500 dark:text-gray-400 shrink-0"></span>
+                      <span className="text-sm font-medium text-gray-700 dark:text-gray-300 group-hover:text-blue-500 dark:group-hover:text-blue-400 transition-colors truncate">linkedin.com/in/jaiprakashpartha</span>
+                    </a>
+                    
+                    <a href={store.contactGithub} target="_blank" rel="noreferrer" className="flex items-center gap-3 p-2 rounded-lg hover:bg-black/5 dark:hover:bg-white/5 transition-colors group w-full">
+                      <span className="i-mdi:github text-lg text-gray-500 dark:text-gray-400 shrink-0"></span>
+                      <span className="text-sm font-medium text-gray-700 dark:text-gray-300 group-hover:text-blue-500 dark:group-hover:text-blue-400 transition-colors truncate">github.com/elvanparthasarathy</span>
+                    </a>
+                    
+                    <div className="flex items-start gap-3 p-2 rounded-lg w-full mt-2">
+                      <span className="i-mdi:map-marker text-lg text-gray-500 dark:text-gray-400 shrink-0 mt-0.5"></span>
+                      <div className="flex flex-col">
+                        <span className="text-sm font-medium text-gray-700 dark:text-gray-300">{store.contactAddress.split('\n')[0]}</span>
+                        {store.contactAddress.split('\n')[1] && <span className="text-xs text-gray-500 dark:text-gray-500 mt-0.5">{store.contactAddress.split('\n')[1]}</span>}
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                {/* Right Card: CTA */}
+                <div className="bg-gray-50 dark:bg-[#2d2d32] p-6 rounded-xl border border-gray-200 dark:border-gray-700/50 flex flex-col justify-center items-center text-center">
+                  <h3 className="text-xl font-bold mb-3 text-gray-900 dark:text-white">Thank You!</h3>
+                  <p className="text-sm text-gray-600 dark:text-gray-400 mb-6 px-2">
+                    {store.contactText}
+                  </p>
+                  
+                  <a href={`mailto:${store.contactEmail}`} className="bg-blue-500 hover:bg-blue-600 text-white font-medium text-sm py-2 px-6 rounded-lg shadow-sm transition-colors flex items-center gap-2">
+                    Write me an Email
+                    <span className="i-mdi:arrow-top-right text-base"></span>
+                  </a>
+                </div>
+
+              </div>
+            </div>
+          )}
           
         </div>
       </div>

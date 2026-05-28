@@ -1,5 +1,6 @@
-import React, { useState } from "react";
+import React, { useState, useRef } from "react";
 import { motion, type MotionValue } from "framer-motion";
+import { useClickOutside } from "~/hooks";
 
 interface TaskbarItemProps {
   id: string;
@@ -33,16 +34,26 @@ export default function TaskbarItem({
   cancelPreview
 }: TaskbarItemProps) {
   const [clicked, setClicked] = useState(false);
+  const [showContextMenu, setShowContextMenu] = useState(false);
+  const menuRef = useRef<HTMLDivElement>(null);
+
+  useClickOutside(menuRef, () => setShowContextMenu(false));
 
   const showPreview = activePreviewId === id && !clicked;
 
   const handleMouseEnter = () => {
-    if (requestPreview) requestPreview(id);
+    if (!showContextMenu && requestPreview) requestPreview(id);
   };
 
   const handleMouseLeave = () => {
     if (cancelPreview) cancelPreview();
     setClicked(false);
+  };
+
+  const handleContextMenu = (e: React.MouseEvent) => {
+    e.preventDefault();
+    if (cancelPreview) cancelPreview();
+    setShowContextMenu(true);
   };
 
   const imgClass = `w-full h-full object-contain transition-all duration-200 scale-100`;
@@ -68,6 +79,7 @@ export default function TaskbarItem({
         console.log("TaskbarItem element clicked! ID:", id);
         openApp(id);
       }}
+      onContextMenu={handleContextMenu}
       onMouseEnter={handleMouseEnter}
       onMouseLeave={handleMouseLeave}
       className="relative flex flex-col items-center justify-center h-[40px] rounded-md cursor-pointer group select-none pointer-events-auto z-10 hover:bg-black/5 dark:hover:bg-white/10 transition-colors"
@@ -116,7 +128,7 @@ export default function TaskbarItem({
           onMouseEnter={handleMouseEnter}
           onMouseLeave={handleMouseLeave}
           className={`absolute bottom-[54px] left-1/2 -translate-x-1/2 p-1.5 bg-slate-100/90 dark:bg-[#202020]/90 backdrop-blur-2xl border border-slate-300/50 dark:border-white/5 rounded-lg shadow-2xl transition-all duration-200 pointer-events-auto z-[10000] flex flex-col items-center justify-between w-[160px] h-[120px] origin-bottom after:content-[''] after:absolute after:-bottom-[14px] after:left-0 after:w-full after:h-[14px] ${
-            showPreview ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-3 pointer-events-none'
+            showPreview && !showContextMenu ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-3 pointer-events-none'
           }`}>
           <div className="w-full flex items-center justify-start space-x-2 px-1 mb-1 flex-shrink-0">
             <img src={img} className="w-4 h-4 object-contain" alt={title} />
@@ -139,9 +151,45 @@ export default function TaskbarItem({
         </div>
       ) : (
         <div className={`absolute -top-[42px] left-1/2 -translate-x-1/2 px-3 py-1 bg-white/90 dark:bg-[#1c1c1e]/90 backdrop-blur-md text-slate-800 dark:text-slate-200 border border-slate-200/60 dark:border-white/10 rounded-md text-[12px] font-medium whitespace-nowrap transition-all duration-200 pointer-events-none shadow-sm z-[10000] origin-bottom ${
-          showPreview ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-2'
+          showPreview && !showContextMenu ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-2'
         }`}>
           {title}
+        </div>
+      )}
+
+      {/* Right Click Context Menu */}
+      {showContextMenu && (
+        <div 
+          ref={menuRef}
+          onClick={(e) => e.stopPropagation()}
+          className="absolute bottom-[54px] left-1/2 -translate-x-1/2 min-w-[160px] py-1.5 bg-white/95 dark:bg-[#1a1c24]/95 backdrop-blur-3xl border border-slate-200/60 dark:border-white/10 rounded-lg shadow-[0_8px_30px_rgba(0,0,0,0.12)] dark:shadow-[0_8px_30px_rgba(0,0,0,0.4)] z-[10000] flex flex-col origin-bottom animate-in fade-in zoom-in-95 duration-150 text-[#1a1a1a] dark:text-[#f3f3f3] text-[13px]"
+        >
+          <div className="px-3 py-1.5 text-[11px] font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wider border-b border-slate-200 dark:border-white/5 mb-1 mx-1.5 select-none">
+            {title}
+          </div>
+          {isOpen && closeApp ? (
+            <div
+              onClick={(e) => { 
+                e.stopPropagation(); 
+                closeApp(id);
+                setShowContextMenu(false);
+              }}
+              className="px-3 mx-1.5 py-1.5 flex items-center rounded-md transition-colors cursor-default hover:bg-slate-100 dark:hover:bg-white/10"
+            >
+              Quit App
+            </div>
+          ) : (
+            <div
+              onClick={(e) => { 
+                e.stopPropagation(); 
+                openApp(id);
+                setShowContextMenu(false);
+              }}
+              className="px-3 mx-1.5 py-1.5 flex items-center rounded-md transition-colors cursor-default hover:bg-slate-100 dark:hover:bg-white/10"
+            >
+              Open
+            </div>
+          )}
         </div>
       )}
     </motion.li>

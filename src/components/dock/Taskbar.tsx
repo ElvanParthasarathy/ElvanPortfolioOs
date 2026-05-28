@@ -74,9 +74,27 @@ export default function Taskbar({
 
   const activeApps = customApps || defaultApps;
   const launcherApp = activeApps.find((app) => app.id === "appdrawer");
-  const otherApps = activeApps.filter(
-    (app) => app.id !== "appdrawer" && app.id !== "settings" && showApps[app.id]
+  
+  const openedAppsRef = useRef<any[]>([]);
+  
+  const visibleApps = customApps 
+    ? customApps.filter(app => app.id !== "appdrawer")
+    : activeApps.filter(
+        (app) => app.id !== "appdrawer" && app.id !== "settings" && showApps[app.id]
+      );
+
+  // 1. Remove apps that are no longer visible
+  openedAppsRef.current = openedAppsRef.current.filter(app => 
+    visibleApps.some(v => v.id === app.id)
   );
+  
+  // 2. Add newly opened apps at the end
+  const newApps = visibleApps.filter(v => 
+    !openedAppsRef.current.some(app => app.id === v.id)
+  );
+  openedAppsRef.current = [...openedAppsRef.current, ...newApps];
+
+  const otherApps = openedAppsRef.current;
 
   return (
     <div

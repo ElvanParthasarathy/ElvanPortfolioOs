@@ -2,9 +2,9 @@ import React, { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { signInWithEmailAndPassword } from 'firebase/auth';
 import { auth } from '~/firebase';
-import './AdminLogin.css';
+import './NirvaagiLogin.css';
 
-const AdminLogin = () => {
+const NirvaagiLogin = () => {
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [error, setError] = useState('');
@@ -23,7 +23,7 @@ const AdminLogin = () => {
     setError('');
     try {
       await signInWithEmailAndPassword(auth, email, password);
-      navigate('/admin/dashboard');
+      navigate('/nirvaagi/dashboard');
     } catch (err) {
       setError('The email or password you entered is incorrect.');
     } finally {
@@ -37,7 +37,7 @@ const AdminLogin = () => {
       {minimized && (
         <button className="mac-dock-item" onClick={() => setMinimized(false)}>
           <i className="ri-settings-3-line"></i>
-          <span>Admin Studio</span>
+          <span>Nirvaagi Studio</span>
         </button>
       )}
 
@@ -56,7 +56,7 @@ const AdminLogin = () => {
               <svg width="6" height="6" viewBox="0 0 6 6"><path d="M0 1V0H5M1 6V5H6" stroke="currentColor" strokeWidth="1.2" fill="none"/></svg>
             </span>
           </div>
-          <span className="mac-titlebar-text">Admin Studio</span>
+          <span className="mac-titlebar-text">Nirvaagi Studio</span>
         </div>
 
         {/* Window body */}
@@ -65,7 +65,7 @@ const AdminLogin = () => {
             <i className="ri-user-3-fill"></i>
           </div>
 
-          <h1 className="mac-login-name">Admin</h1>
+          <h1 className="mac-login-name">Nirvaagi</h1>
 
           {error && (
             <div className="mac-error">
@@ -103,4 +103,4 @@ const AdminLogin = () => {
   );
 };
 
-export default AdminLogin;
+export default NirvaagiLogin;

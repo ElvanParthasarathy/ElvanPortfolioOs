@@ -18,4 +18,5 @@ export interface AppsData {
   forceLightMode?: boolean;
   forceDarkMode?: boolean;
   mobileDarkOnly?: boolean;
+  hideInDrawer?: boolean;
 }

@@ -1,5 +1,5 @@
 import React, { useState } from "react";
-import { websites } from "~/configs";
+import { websites, user } from "~/configs";
 import { checkURL } from "~/utils";
 import type { SiteData } from "~/types";
 
@@ -69,16 +69,7 @@ const NavPage = ({ width, setGoURL }: NavProps) => {
           </div>
         ))}
         
-        {/* Add Shortcut button */}
-        <div className="flex flex-col items-center group cursor-pointer">
-          <div className="w-12 h-12 bg-[#f1f3f4] dark:bg-[#292a2d] rounded-full flex items-center justify-center group-hover:bg-[#e8eaed] dark:group-hover:bg-[#3c4043] transition-colors relative">
-             <span className="i-mdi:plus text-2xl text-gray-600 dark:text-gray-300" />
-             <div className="absolute inset-0 rounded-full bg-black/0 group-hover:bg-black/5 dark:group-hover:bg-white/5 transition-colors" />
-          </div>
-          <span className="mt-3 text-[12px] font-medium text-gray-700 dark:text-gray-300 truncate w-[72px] text-center group-hover:bg-[#f1f3f4] dark:group-hover:bg-[#202124] rounded px-1 transition-colors">
-            Add shortcut
-          </span>
-        </div>
+
       </div>
     </div>
   );
@@ -107,6 +98,8 @@ const Chrome = ({ width }: ChromeProps) => {
     goURL: "",
     currentURL: ""
   });
+  const [loading, setLoading] = useState(false);
+  const [iframeKey, setIframeKey] = useState(0);
 
   React.useEffect(() => {
     const handleOpenUrl = (e: CustomEvent<{ url: string }>) => {
@@ -128,7 +121,24 @@ const Chrome = ({ width }: ChromeProps) => {
         if (url.substring(0, 7) !== "http://" && url.substring(0, 8) !== "https://")
           finalUrl = `https://${url}`;
       } else if (url !== "") {
-        finalUrl = `https://www.google.com/search?q=${encodeURIComponent(url)}`;
+        finalUrl = `https://www.google.com/search?q=${encodeURIComponent(url)}&igu=1`;
+      }
+    }
+
+    const blockedDomains = ['github.com', 'linkedin.com', 'x.com', 'twitter.com', 'facebook.com', 'instagram.com', 'reddit.com', 'apple.com', 'microsoft.com'];
+    const isBlocked = blockedDomains.some(d => finalUrl.includes(d));
+
+    if (isBlocked) {
+      window.open(finalUrl, "_blank");
+      return; // Do not update state so the fake browser stays on its current page
+    }
+
+    if (finalUrl === "") {
+      setLoading(false);
+    } else {
+      setLoading(true);
+      if (finalUrl === state.goURL) {
+        setIframeKey(prev => prev + 1);
       }
     }
 
@@ -154,11 +164,16 @@ const Chrome = ({ width }: ChromeProps) => {
     }
 
     return (
-      <iframe
-        title={"Google Chrome"}
-        src={state.goURL}
-        className="w-full h-full bg-white border-none"
-      />
+      <div className="w-full h-full relative group">
+        <iframe
+          key={iframeKey}
+          title={"Google Chrome"}
+          src={state.goURL}
+          className="w-full h-full bg-white border-none"
+          onLoad={() => setLoading(false)}
+        />
+
+      </div>
     );
   };
 
@@ -179,12 +194,20 @@ const Chrome = ({ width }: ChromeProps) => {
         <button className={buttonClass} title="Click to go forward">
           <span className={`i-mdi:arrow-right ${iconClass} opacity-40`} />
         </button>
-        <button className={buttonClass} onClick={() => setGoURL(state.goURL)} title="Reload this page">
-          <span className={`i-mdi:refresh ${iconClass}`} />
+        <button className={buttonClass} onClick={() => { if (state.goURL) { setLoading(true); setIframeKey(prev => prev + 1); } }} title="Reload this page">
+          {loading ? (
+            <svg className="animate-spin h-5 w-5 text-gray-700 dark:text-gray-300" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
+              <circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="3" />
+              <path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z" />
+            </svg>
+          ) : (
+            <span className={`i-mdi:refresh ${iconClass}`} />
+          )}
         </button>
         <button className={buttonClass} onClick={() => setGoURL("")} title="Open the home page">
           <span className={`i-mdi:home-outline ${iconClass}`} />
         </button>
+
 
         {/* Omnibox */}
         <div className="flex-1 px-1 h-full py-1">
@@ -198,19 +221,12 @@ const Chrome = ({ width }: ChromeProps) => {
               className="flex-1 bg-transparent border-none outline-none text-[13px] text-gray-900 dark:text-gray-200 placeholder-gray-500"
               placeholder="Search Google or type a URL"
             />
-            <span className="i-mdi:star-outline text-[16px] text-gray-500 dark:text-gray-400 ml-2 hover:text-gray-700 dark:hover:text-gray-300 cursor-pointer" />
           </div>
         </div>
 
         {/* Right Icons */}
-        <button className={buttonClass} title="Extensions">
-          <span className={`i-mdi:puzzle-outline ${iconClass}`} />
-        </button>
         <button className={buttonClass} title="Profile">
-          <span className={`i-mdi:account-circle ${iconClass}`} />
-        </button>
-        <button className={buttonClass} title="Customize and control Google Chrome">
-          <span className={`i-mdi:dots-vertical ${iconClass}`} />
+          <img src="img/ui/jaiprofile.webp" className="w-6 h-6 rounded-full object-cover shadow-sm" alt="Profile" draggable={false} />
         </button>
       </div>
 

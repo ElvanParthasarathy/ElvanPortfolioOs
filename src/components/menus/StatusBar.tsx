@@ -270,6 +270,13 @@ const StatusBar = (props: StatusBarProps) => {
           <span>{format(state.date, "eee MMM d")}</span>
           <span>{format(state.date, "h:mm aa")}</span>
         </StatusBarItem>
+        
+        <StatusBarItem
+          className="px-3 text-sm font-medium cursor-pointer flex items-center space-x-1 !ml-2"
+          onClick={() => window.dispatchEvent(new CustomEvent("OPEN_APP", { detail: { id: "resume" } }))}
+        >
+          <span>Resume</span>
+        </StatusBarItem>
         {(props.title === "Neram Legacy V2" || props.title === "Neram Student") && (
           <StatusBarItem
             className="px-2 text-sm font-medium"

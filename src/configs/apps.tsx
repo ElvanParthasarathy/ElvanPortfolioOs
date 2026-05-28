@@ -14,12 +14,15 @@ import Chrome from "~/components/apps/Chrome";
 import ResumeApp from "~/components/apps/Resume";
 import AboutMeApp from "~/components/apps/AboutMe";
 import MeImageApp from "~/components/apps/MeImage";
+import Mozhika from "~/components/apps/Mozhika";
+import ContactMeApp from "~/components/apps/ContactMe";
 
 const apps: AppsData[] = [
   {
     id: "me-image",
     title: "me.jpg",
     desktop: false,
+    hideInDrawer: true,
     width: 450,
     height: 600,
     minWidth: 350,
@@ -33,6 +36,7 @@ const apps: AppsData[] = [
     id: "about-me",
     title: "about-me.txt",
     desktop: false,
+    hideInDrawer: true,
     width: 450,
     height: 600,
     minWidth: 350,
@@ -46,6 +50,7 @@ const apps: AppsData[] = [
     id: "resume",
     title: "Resume.pdf",
     desktop: false,
+    hideInDrawer: true,
     width: 550,
     height: 780,
     minWidth: 400,
@@ -102,7 +107,7 @@ const apps: AppsData[] = [
 
   {
     id: "mozhika",
-    title: "Mozhika",
+    title: "Notes",
     desktop: true,
     width: 600,
     height: 580,
@@ -129,12 +134,14 @@ const apps: AppsData[] = [
   {
     id: "elvan-legacy",
     title: "Elvan Legacy",
-    desktop: true,
+    desktop: false,
+    hideInDrawer: true,
     width: 410,
     height: 760,
     minWidth: 320,
     minHeight: 400,
     show: false,
+    max: true,
     img: "img/icons/elvan-legacy.png",
     bgClassName: "bg-[#F5F5F7]",
     forceLightMode: true,
@@ -149,13 +156,15 @@ const apps: AppsData[] = [
     minWidth: 320,
     minHeight: 400,
     show: false,
+    max: true,
     img: "img/icons/elvan-legacy.png",
     content: <Elvan />,
   },
   {
     id: "neram-legacy-v1",
     title: "Neram Legacy V1",
-    desktop: true,
+    desktop: false,
+    hideInDrawer: true,
     width: 410,
     height: 760,
     minWidth: 320,
@@ -170,7 +179,8 @@ const apps: AppsData[] = [
   {
     id: "neram",
     title: "Neram Legacy V2",
-    desktop: true,
+    desktop: false,
+    hideInDrawer: true,
     width: 410,
     height: 760,
     minWidth: 320,

@@ -38,7 +38,8 @@ const mockFiles = {
   ],
   "About me": [
     { id: "my-me-image", name: "me.jpg", type: "me-image", icon: "image" },
-    { id: "my-about-me", name: "about-me.txt", type: "about-me", icon: "image" }
+    { id: "my-about-me", name: "about-me.txt", type: "about-me", icon: "image" },
+    { id: "contact-me-app", appId: "contact-me", name: "Contact Me", type: "app" }
   ],
   "Resume": [
     { id: "my-resume", name: "Resume.pdf", type: "resume", icon: "pdf" }
@@ -238,7 +239,12 @@ export default function FileManager() {
                   if (item.type === 'folder') {
                     setCdir(item.name);
                   } else if (item.type === 'app') {
-                    window.dispatchEvent(new CustomEvent("OPEN_APP", { detail: { id: item.appId } }));
+                    if (item.id === 'contact-me-app' || item.appId === 'contact-me') {
+                      useStore.getState().setSettingsTab('contact');
+                      window.dispatchEvent(new CustomEvent("OPEN_APP", { detail: { id: 'settings' } }));
+                    } else {
+                      window.dispatchEvent(new CustomEvent("OPEN_APP", { detail: { id: item.appId } }));
+                    }
                   } else if (item.type === 'resume') {
                     window.dispatchEvent(new CustomEvent("OPEN_APP", { detail: { id: "resume" } }));
                   } else if (item.type === 'about-me') {

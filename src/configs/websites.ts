@@ -4,12 +4,7 @@ const websites: WebsitesData = {
   favorites: {
     title: "SNS Links",
     sites: [
-      {
-        id: "my-email",
-        title: "Email",
-        img: "img/sites/gmail.svg",
-        link: "mailto:jaiprakashpartha@gmail.com",
-      },
+
       {
         id: "my-github",
         title: "Github",

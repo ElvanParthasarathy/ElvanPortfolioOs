@@ -3,11 +3,6 @@ import { format } from "date-fns";
 import { apps, appdrawerApps } from "~/configs";
 import type { AppDrawerData, AppsData } from "~/types";
 
-const APPS: { [key: string]: (AppDrawerData | AppsData)[] } = {
-  app: apps,
-  portfolio: appdrawerApps
-};
-
 const getRandom = (min: number, max: number) => {
   min = Math.ceil(min);
   max = Math.floor(max);
@@ -26,14 +21,21 @@ interface SearchProps {
   openApp: (id: string) => void;
   toggleAppDrawer: (target: boolean) => void;
   btnRef: React.RefObject<HTMLDivElement>;
+  apps?: any[];
 }
 
 export default function Search({
   toggleSearch,
   openApp,
   toggleAppDrawer,
-  btnRef
+  btnRef,
+  apps: customApps
 }: SearchProps) {
+  const APPS: any = {
+    app: customApps || apps,
+    portfolio: appdrawerApps
+  };
+
   const spotlightRef = useRef<HTMLDivElement>(null);
   const inputRef = useRef<HTMLInputElement>(null);
 
@@ -85,7 +87,7 @@ export default function Search({
     const text = searchText.toLowerCase();
     return APPS[type].filter(
       (item: AppDrawerData | AppsData) =>
-        item.title.toLowerCase().includes(text) || item.id.toLowerCase().includes(text)
+        !item.hideInDrawer && (item.title.toLowerCase().includes(text) || item.id.toLowerCase().includes(text))
     );
   };
 

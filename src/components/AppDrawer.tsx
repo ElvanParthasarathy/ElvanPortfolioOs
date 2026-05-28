@@ -5,17 +5,19 @@ interface AppDrawerProps {
   show: boolean;
   toggleAppDrawer: (target: boolean) => void;
   openApp?: (id: string) => void;
+  apps?: any[];
 }
 
 const placeholderText = "Search apps...";
 
-export default function AppDrawer({ show, toggleAppDrawer, openApp }: AppDrawerProps) {
+export default function AppDrawer({ show, toggleAppDrawer, openApp, apps: customApps }: AppDrawerProps) {
   const dark = useStore((state) => state.dark);
+  const activeApps = customApps || apps;
 
   const [searchText, setSearchText] = useState("");
 
   const search = () => {
-    const list = apps.filter((app) => app.id !== "appdrawer" && app.id !== "settings");
+    const list = activeApps.filter((app) => app.id !== "appdrawer" && !app.hideInDrawer);
     if (searchText === "") return list;
     const text = searchText.toLowerCase();
     return list.filter((item) => {
