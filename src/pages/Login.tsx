@@ -3,143 +3,129 @@ import { wallpapers, user } from "~/configs";
 import type { MacActions } from "~/types";
 import moment from "moment";
 import { useStore } from "~/stores";
-import { 
-  RiRestartLine, 
-  RiShutDownLine 
+import {
+  RiRestartLine,
+  RiShutDownLine
 } from "react-icons/ri";
 import { MdModeNight } from "react-icons/md";
 
 export default function Login(props: MacActions) {
-  const [password, setPassword] = useState("");
-  const [sign, setSign] = useState("Press enter to login");
-  const dark = useStore((state) => state.dark);
-  const [isloginOpen, setIsLoginOpen] = useState(false);
-  const [time, setTime] = useState(moment().format("h:mm A"));
-  const [date, setDate] = useState(moment().format("dddd, MMMM D"));
+  const tamilDays = [
+    "ஞாயிறு",
+  "திங்கள்",
+  "செவ்வாய்",
+  "அறிவன்",
+  "வியாழன்",
+  "வெள்ளி",
+  "காரி",
+];
 
-  useEffect(() => {
-    const interval = setInterval(() => {
-      setTime(moment().format("h:mm A"));
-      setDate(moment().format("dddd, MMMM D"));
-    }, 1000);
+const tamilMonths = [
+  "ஜனவரி",
+  "ஃபிப்ரவரி",
+  "மார்ச்",
+  "ஏப்ரல்",
+  "மே",
+  "ஜூன்",
+  "ஜூலை",
+  "ஆகஸ்ட்",
+  "செப்டம்பர்",
+  "அக்டோபர்",
+  "நவம்பர்",
+  "டிசம்பர்",
+];
 
-    return () => clearInterval(interval);
-  }, []);
+  const getTamilDate = () => {
+    const d = new Date();
+    return (
+      <>
+        <span style={{ fontFamily: '"Mukta Malar", sans-serif' }}>{tamilDays[d.getDay()]}</span>
+        <span style={{ fontFamily: '"Google Sans", sans-serif' }}>, {d.getDate()} </span>
+        <span style={{ fontFamily: '"Mukta Malar", sans-serif' }}>{tamilMonths[d.getMonth()]}</span>
+      </>
+    );
+  };
 
-  const keyPress = (e: React.KeyboardEvent) => {
-    const keyCode = e.key;
-    if (keyCode === "Enter" || keyCode === "Space" || keyCode === "Tab")
+const [password, setPassword] = useState("");
+const dark = useStore((state) => state.dark);
+const [isloginOpen, setIsLoginOpen] = useState(false);
+const [time, setTime] = useState(moment().format("h:mm"));
+  const [date, setDate] = useState<React.ReactNode>(getTamilDate());
+
+useEffect(() => {
+  const interval = setInterval(() => {
+    setTime(moment().format("h:mm"));
+    setDate(getTamilDate());
+  }, 1000);
+
+  const img = new Image();
+  img.src = dark ? wallpapers.night : wallpapers.day;
+  const checkReady = () => {
+    if (document.fonts) {
+      document.fonts.ready.then(() => {
+        props.onLoaded && props.onLoaded();
+      });
+    } else {
+      props.onLoaded && props.onLoaded();
+    }
+  };
+  img.onload = checkReady;
+  img.onerror = checkReady;
+
+  return () => clearInterval(interval);
+}, [dark, props.onLoaded]);
+
+const keyPress = (e: React.KeyboardEvent) => {
+  const keyCode = e.key;
+  if (keyCode === "Enter") {
+    props.setLogin(true);
+  } else if (keyCode === "Escape") {
+    setIsLoginOpen(false);
+  }
+};
+
+const handleInputChange = (e: React.ChangeEvent<HTMLInputElement>): void => {
+  setPassword(e.target.value);
+};
+
+  const [loggingIn, setLoggingIn] = useState(false);
+
+  // Click anywhere to wake / open login prompt
+  const handleScreenClick = (e: React.MouseEvent) => {
+    if (loggingIn) return;
+    setLoggingIn(true);
+    setTimeout(() => {
       props.setLogin(true);
+    }, 500); // Wait for the transition to finish
   };
-
-  const handleInputChange = (e: React.ChangeEvent<HTMLInputElement>): void => {
-    setPassword(e.target.value);
-  };
-
-  // const loginHandle = () => {
-  //   if (user.password === password) {
-  //     // not set password or password correct
-  //     props.setLogin(true);
-  //   } else {
-  //     // password not null and incorrect
-  //     setSign("Incorrect password");
-  //   }
-  // };
 
   return (
     <div
-      className="size-full login text-center "
+      className={`size-full login text-center relative flex flex-col justify-between items-center pb-20 pt-16 sm:pt-24 cursor-pointer transition-transform duration-500 ease-in-out transform ${loggingIn ? "-translate-y-full" : "translate-y-0"}`}
       style={{
-        background: `url(${
-          dark ? wallpapers.night : wallpapers.day
-        }) center/cover no-repeat`,
+        background: `url(${dark ? wallpapers.night : wallpapers.day}) center/cover no-repeat`,
       }}
-      onClick={() => setIsLoginOpen(true)}
+      onClick={handleScreenClick}
     >
-      {isloginOpen && (
-        <div
-          className="size-full absolute bg-gray-900/20 backdrop-blur-2xl"
-          onKeyDown={keyPress}
-        >
-          <div className="inline-block w-auto relative top-1/2 -mt-40 ">
-            {/* Avatar */}
-            <img
-              className="rounded-full size-24 my-0 mx-auto object-cover shadow-lg"
-              src={user.avatar}
-              alt="img"
-            />
-            <div className="font-semibold mt-2 text-xl text-white">
-              {user.name}
-            </div>
-
-            {/* Password Input */}
-            <div className="flex justify-center item-center">
-              <button
-                className="text-sm text-white no-outline bg-transparent flex justify-center items-center rounded-md backdrop-blur-2xl bg-gray-300/50 p-2 mt-2"
-                onClick={(e) => {
-                  e.stopPropagation();
-                  props.setLogin(true);
-                }}
-                onKeyDown={keyPress}
-              >
-                login
-              </button>
-            </div>
-          </div>
-
-          {/* buttons */}
-          <div className="text-sm fixed bottom-16 inset-x-0 mx-auto flex flex-row space-x-4 w-max">
-            <div
-              className="hstack flex-col text-white w-24 cursor-pointer"
-              onClick={(e) => props.sleepMac(e)}
-            >
-              <div className="flex-center size-10 bg-gray-700 rounded-full">
-                <MdModeNight className="text-2xl" />
-              </div>
-              <span>Sleep</span>
-            </div>
-            <div
-              className="hstack flex-col text-white w-24 cursor-pointer"
-              onClick={(e) => props.restartMac(e)}
-            >
-              <div className="flex-center size-10 bg-gray-700 rounded-full">
-                <RiRestartLine className="text-2xl" />
-              </div>
-              <span>Restart</span>
-            </div>
-            <div
-              className="hstack flex-col text-white w-24 cursor-pointer"
-              onClick={(e) => props.shutMac(e)}
-            >
-              <div className="flex-center size-10 bg-gray-700 rounded-full">
-                <RiShutDownLine className="text-2xl" />
-              </div>
-              <span>Shut Down</span>
-            </div>
-          </div>
+      {/* Top: Time and Date */}
+      <div className="text-white flex flex-col items-center drop-shadow-md cursor-default pointer-events-none">
+        <div className="text-7xl sm:text-[100px] font-bold tracking-tight leading-none opacity-95" style={{ fontFamily: '"Google Sans", sans-serif' }}>
+          {time}
         </div>
-      )}
-      {!isloginOpen && (
-        <div
-          className="size-full flex flex-col justify-between items-center p-5"
-          style={{
-            fontFamily: '"Product Sans", "Google Sans", "Segoe UI", -apple-system, sans-serif',
-            fontWeight: "400",
-            fontStyle: "normal",
-          }}
-        >
-          <div className="text-white text-8xl font-thin tracking-[1px]">
-            {time}
-          </div>
-          <div
-            className="mt-2 cursor-pointer text-white font-bold tracking-[3px]
-          md:tracking-[5px]
-          "
-          >
-            Click to Start
-          </div>
+        <div className="text-lg sm:text-xl font-medium tracking-wide mt-2 opacity-90">
+          {date}
         </div>
-      )}
+      </div>
+
+      {/* Bottom: Login Prompt */}
+      <div className="absolute bottom-12 inset-x-0 mx-auto flex flex-col items-center animate-in slide-in-from-bottom-4 fade-in duration-700 pointer-events-none">
+        <div 
+          className="text-white/70 text-[11px] drop-shadow-md animate-pulse font-semibold tracking-wide"
+          style={{ fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif' }}
+        >
+          Click anywhere to log in
+        </div>
+      </div>
     </div>
   );
 }

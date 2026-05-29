@@ -8,6 +8,8 @@ export interface DesktopProps extends MacActions {
   isAdminMode?: boolean;
   apps?: any[];
   onLogout?: () => void;
+  onLoaded?: () => void;
+  booting?: boolean;
 }
 import DesktopContextMenu from "~/components/menus/DesktopContextMenu";
 import DesktopIcons from "~/components/DesktopIcons";
@@ -75,7 +77,7 @@ export default function Desktop(props: DesktopProps) {
     apps.forEach((app) => {
       showApps = {
         ...showApps,
-        [app.id]: !!app.show
+        [app.id]: props.booting === undefined ? !!app.show : false
       };
       appsZ = {
         ...appsZ,
@@ -126,6 +128,37 @@ export default function Desktop(props: DesktopProps) {
       window.removeEventListener("scroll", preventWindowScroll);
     };
   }, []);
+
+  useEffect(() => {
+    const img = new Image();
+    img.src = dark ? wallpapers.night : wallpapers.day;
+    const checkReady = () => {
+      if (document.fonts) {
+        document.fonts.ready.then(() => {
+          props.onLoaded && props.onLoaded();
+        });
+      } else {
+        props.onLoaded && props.onLoaded();
+      }
+    };
+    img.onload = checkReady;
+    img.onerror = checkReady;
+  }, [dark, props.onLoaded]);
+
+  const [hasOpenedDefaults, setHasOpenedDefaults] = React.useState(false);
+
+  React.useEffect(() => {
+    // Wait until booting is completely finished
+    if (props.booting === false && !hasOpenedDefaults) {
+      setHasOpenedDefaults(true);
+      // Wait a moment for the desktop to be seen before popping open the file manager
+      setTimeout(() => {
+        apps.forEach((app) => {
+          if (app.show) openApp(app.id);
+        });
+      }, 600);
+    }
+  }, [props.booting, hasOpenedDefaults, apps]);
 
   const toggleAppDrawer = (target: boolean): void => {
     setState((prev) => ({ ...prev, showAppDrawer: target }));

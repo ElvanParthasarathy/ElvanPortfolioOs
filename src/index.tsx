@@ -22,9 +22,10 @@ import { AudioProvider } from "~/context/AudioContext";
 function MainOS() {
   const [isMobile, setIsMobile] = useState<boolean>(window.innerWidth <= 768);
   const [login, setLogin] = useState<boolean>(true);
-  const [booting, setBooting] = useState<boolean>(false);
+  const [booting, setBooting] = useState<boolean>(true);
   const [restart, setRestart] = useState<boolean>(false);
   const [sleep, setSleep] = useState<boolean>(false);
+  const [desktopLoaded, setDesktopLoaded] = useState<boolean>(false);
 
   React.useEffect(() => {
     const handleResize = () => setIsMobile(window.innerWidth <= 768);
@@ -61,28 +62,39 @@ function MainOS() {
     return <LegacyPortfolio />;
   }
 
-  // Desktop: macOS environment
-  if (booting) {
-    return <Boot restart={restart} sleep={sleep} setBooting={setBooting} />;
-  } else if (login) {
-    return (
+  // Main rendering: Background apps + Boot Screen Overlay
+  return (
+    <>
       <Desktop
         setLogin={setLogin}
         shutMac={shutMac}
         sleepMac={sleepMac}
         restartMac={restartMac}
+        onLoaded={() => setDesktopLoaded(true)}
+        booting={booting}
       />
-    );
-  } else {
-    return (
-      <Login
-        setLogin={setLogin}
-        shutMac={shutMac}
-        sleepMac={sleepMac}
-        restartMac={restartMac}
-      />
-    );
-  }
+      {!login && (
+        <div className="absolute inset-0 z-[99999] size-full">
+          <Login
+            setLogin={setLogin}
+            shutMac={shutMac}
+            sleepMac={sleepMac}
+            restartMac={restartMac}
+            onLoaded={() => setDesktopLoaded(true)}
+          />
+        </div>
+      )}
+
+      {booting && (
+        <Boot 
+          restart={restart} 
+          sleep={sleep} 
+          setBooting={setBooting}
+          isLoaded={desktopLoaded}
+        />
+      )}
+    </>
+  );
 }
 
 import adminApps from "~/configs/adminApps";

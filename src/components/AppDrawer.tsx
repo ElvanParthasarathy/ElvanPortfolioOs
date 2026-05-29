@@ -142,7 +142,11 @@ export default function AppDrawer({ show, toggleAppDrawer, openApp, apps: custom
             <div 
               className="w-9 h-9 rounded-md flex items-center justify-center hover:bg-white/10 active:bg-white/20 transition-colors cursor-pointer text-white/90"
               title="Lock"
-              onClick={(e) => { e.stopPropagation(); if (setLogin) setLogin(false); }}
+              onClick={(e) => { 
+                e.stopPropagation(); 
+                toggleAppDrawer(false);
+                if (setLogin) setLogin(false); 
+              }}
             >
               <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
                 <path d="M18.36 6.64A9 9 0 1 1 5.64 6.64"></path>

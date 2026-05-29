@@ -330,8 +330,6 @@ const apps: AppsData[] = [
     height: 380,
     minWidth: 500,
     minHeight: 350,
-    x: 0,
-    y: 100,
     show: false,
     img: "img/icons/Samsung_Contacts_OUI7.svg",
     bgClassName: "bg-white dark:bg-[#121212]",

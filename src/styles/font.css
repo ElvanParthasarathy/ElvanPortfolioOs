@@ -1,5 +1,94 @@
-@import url('https://fonts.cdnfonts.com/css/google-sans');
-@import url('https://fonts.googleapis.com/css2?family=Mukta+Malar:wght@400;500;600;700;800&display=swap');
+@font-face {
+  font-family: "Google Sans";
+  font-style: normal;
+  font-weight: 400;
+  src: local("Google Sans Regular"), url("./fonts/GoogleSans-Regular.woff") format("woff");
+}
+@font-face {
+  font-family: "Google Sans";
+  font-style: italic;
+  font-weight: 400;
+  src: local("Google Sans Italic"), url("./fonts/GoogleSans-Italic.woff") format("woff");
+}
+@font-face {
+  font-family: "Google Sans";
+  font-style: normal;
+  font-weight: 500;
+  src: local("Google Sans Medium"), url("./fonts/GoogleSans-Medium.woff") format("woff");
+}
+@font-face {
+  font-family: "Google Sans";
+  font-style: italic;
+  font-weight: 500;
+  src: local("Google Sans Medium Italic"), url("./fonts/GoogleSans-MediumItalic.woff") format("woff");
+}
+@font-face {
+  font-family: "Google Sans";
+  font-style: normal;
+  font-weight: 600;
+  src: local("Google Sans SemiBold"), url("./fonts/GoogleSans-SemiBold.woff") format("woff");
+}
+@font-face {
+  font-family: "Google Sans";
+  font-style: italic;
+  font-weight: 600;
+  src: local("Google Sans SemiBold Italic"), url("./fonts/GoogleSans-SemiBoldItalic.woff") format("woff");
+}
+@font-face {
+  font-family: "Google Sans";
+  font-style: normal;
+  font-weight: 700;
+  src: local("Google Sans Bold"), url("./fonts/GoogleSans-Bold.woff") format("woff");
+}
+@font-face {
+  font-family: "Google Sans";
+  font-style: italic;
+  font-weight: 700;
+  src: local("Google Sans Bold Italic"), url("./fonts/GoogleSans-BoldItalic.woff") format("woff");
+}
+
+@font-face {
+  font-family: "Mukta Malar";
+  font-style: normal;
+  font-weight: 200;
+  src: local("Mukta Malar ExtraLight"), url("./fonts/MuktaMalar-ExtraLight.woff") format("woff");
+}
+@font-face {
+  font-family: "Mukta Malar";
+  font-style: normal;
+  font-weight: 300;
+  src: local("Mukta Malar Light"), url("./fonts/MuktaMalar-Light.woff") format("woff");
+}
+@font-face {
+  font-family: "Mukta Malar";
+  font-style: normal;
+  font-weight: 400;
+  src: local("Mukta Malar Regular"), url("./fonts/MuktaMalar-Regular.woff") format("woff");
+}
+@font-face {
+  font-family: "Mukta Malar";
+  font-style: normal;
+  font-weight: 500;
+  src: local("Mukta Malar Medium"), url("./fonts/MuktaMalar-Medium.woff") format("woff");
+}
+@font-face {
+  font-family: "Mukta Malar";
+  font-style: normal;
+  font-weight: 600;
+  src: local("Mukta Malar SemiBold"), url("./fonts/MuktaMalar-SemiBold.woff") format("woff");
+}
+@font-face {
+  font-family: "Mukta Malar";
+  font-style: normal;
+  font-weight: 700;
+  src: local("Mukta Malar Bold"), url("./fonts/MuktaMalar-Bold.woff") format("woff");
+}
+@font-face {
+  font-family: "Mukta Malar";
+  font-style: normal;
+  font-weight: 800;
+  src: local("Mukta Malar ExtraBold"), url("./fonts/MuktaMalar-ExtraBold.woff") format("woff");
+}
 
 @font-face {
   font-family: "Avenir Next LT Pro";

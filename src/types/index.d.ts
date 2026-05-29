@@ -5,6 +5,7 @@ export interface MacActions {
   shutMac: (e: React.MouseEvent) => void;
   restartMac: (e: React.MouseEvent) => void;
   sleepMac: (e: React.MouseEvent) => void;
+  onLoaded?: () => void;
 }
 
 export {
