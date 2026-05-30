@@ -93,7 +93,8 @@ export default function AboutMeApp() {
             <img
               src={imgUrl}
               alt="About Me"
-              className={`${isZoomed ? 'w-[160px]' : 'w-[130px]'} max-w-full h-auto object-cover rounded-2xl shadow-md border border-gray-200 dark:border-gray-800`}
+              className="max-w-full h-auto object-cover rounded-2xl shadow-md border border-gray-200 dark:border-gray-800"
+              style={{ width: isZoomed ? '160px' : '130px' }}
               loading="lazy"
             />
           </div>
