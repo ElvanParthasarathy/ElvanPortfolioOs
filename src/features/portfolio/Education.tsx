@@ -7,6 +7,7 @@ export default function EducationApp() {
   const [text, setText] = useState(storeText);
   const [loading, setLoading] = useState(!storeText);
   const [isZoomed, setIsZoomed] = useState(false);
+  const [zoomLevel, setZoomLevel] = useState(1);
   const containerRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
@@ -29,18 +30,31 @@ export default function EducationApp() {
   }, [storeText]);
 
   useEffect(() => {
+    const checkMobile = () => {
+      setIsZoomed(window.innerWidth <= 768);
+    };
+    checkMobile(); // Check on mount
+    window.addEventListener('resize', checkMobile);
+    return () => window.removeEventListener('resize', checkMobile);
+  }, []);
+
+  useEffect(() => {
     const el = containerRef.current;
     if (!el) return;
-    const observer = new ResizeObserver((entries) => {
-      for (const entry of entries) {
-        // If the window is wide (e.g. fullscreen) OR if we are on a mobile device (width <= 768), enable zoom mode for readable text sizes
-        const isMobileDevice = window.innerWidth <= 768;
-        setIsZoomed(isMobileDevice || el.offsetWidth > 700);
+
+    const handleWheel = (e: WheelEvent) => {
+      if (e.ctrlKey) {
+        e.preventDefault();
+        setZoomLevel(prev => {
+          const delta = e.deltaY * -0.01;
+          return Math.min(Math.max(0.5, prev + delta), 4);
+        });
       }
-    });
-    observer.observe(el);
-    return () => observer.disconnect();
-  }, [loading, text]);
+    };
+
+    el.addEventListener('wheel', handleWheel, { passive: false });
+    return () => el.removeEventListener('wheel', handleWheel);
+  }, [loading]);
 
   if (loading) {
     return (
@@ -70,10 +84,11 @@ export default function EducationApp() {
       ref={containerRef}
       className="w-full h-full bg-white dark:bg-[#1e1e1e] overflow-y-auto custom-scrollbar py-3 px-5"
     >
-      <div className={`${isZoomed ? 'max-w-2xl' : 'max-w-xl'} mx-auto flex flex-col ${isZoomed ? 'gap-6' : 'gap-4'}`}>
+      <div className={`${isZoomed ? 'max-w-2xl' : 'max-w-xl'} flex flex-col ${isZoomed ? 'gap-6' : 'gap-4'}`}>
         {text && (
           <div 
             className={`richtext-content text-gray-800 dark:text-gray-300 ${isZoomed ? 'text-[16px] leading-[1.7]' : 'text-[13.5px] leading-[1.6]'}`}
+            style={zoomLevel !== 1 ? { fontSize: `${(isZoomed ? 16 : 13.5) * zoomLevel}px` } : undefined}
             dangerouslySetInnerHTML={{ __html: text.replace(/\n/g, '<br/>') }}
           />
         )}

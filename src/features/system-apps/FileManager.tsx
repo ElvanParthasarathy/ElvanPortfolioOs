@@ -350,7 +350,7 @@ export default function FileManager() {
                   ) : item.type === 'education' ? (
                     <img src="img/icons/about_me_doc.svg" alt="Education" className={viewMode === 'list' ? "w-[24px] h-[24px] object-contain drop-shadow-[0_2px_5px_rgba(0,0,0,0.2)] dark:drop-shadow-md" : "w-[48px] h-[48px] object-contain drop-shadow-[0_2px_5px_rgba(0,0,0,0.2)] dark:drop-shadow-md"} />
                   ) : item.type === 'me-image' ? (
-                    <img src="img/icons/me_image.svg" alt="Me" className={viewMode === 'list' ? "w-[24px] h-[24px] object-contain drop-shadow-[0_2px_5px_rgba(0,0,0,0.2)] dark:drop-shadow-md" : "w-[40px] h-[40px] object-contain drop-shadow-[0_2px_5px_rgba(0,0,0,0.2)] dark:drop-shadow-md"} />
+                    <img src="img/icons/me_image.svg" alt="Me" className={viewMode === 'list' ? "w-[24px] h-[24px] object-contain drop-shadow-[0_2px_5px_rgba(0,0,0,0.2)] dark:drop-shadow-md" : "w-[48px] h-[48px] object-contain drop-shadow-[0_2px_5px_rgba(0,0,0,0.2)] dark:drop-shadow-md"} />
                   ) : item.type === 'resume' ? (
                     <img src="img/icons/resume_doc.svg" alt="Resume" className={viewMode === 'list' ? "w-[24px] h-[24px] object-contain drop-shadow-[0_2px_5px_rgba(0,0,0,0.2)] dark:drop-shadow-md" : "w-[48px] h-[48px] object-contain drop-shadow-[0_2px_5px_rgba(0,0,0,0.2)] dark:drop-shadow-md"} />
                   ) : item.type === 'pdf' ? (
@@ -358,7 +358,7 @@ export default function FileManager() {
                   ) : item.type === 'text' ? (
                     <img src="img/icons/about_me_doc.svg" alt="Text File" className={viewMode === 'list' ? "w-[24px] h-[24px] object-contain drop-shadow-[0_2px_5px_rgba(0,0,0,0.2)] dark:drop-shadow-md" : "w-[48px] h-[48px] object-contain drop-shadow-[0_2px_5px_rgba(0,0,0,0.2)] dark:drop-shadow-md"} />
                   ) : item.type === 'image' ? (
-                    <img src="img/icons/me_image.svg" alt="Image" className={viewMode === 'list' ? "w-[24px] h-[24px] object-contain drop-shadow-[0_2px_5px_rgba(0,0,0,0.2)] dark:drop-shadow-md" : "w-[40px] h-[40px] object-contain drop-shadow-[0_2px_5px_rgba(0,0,0,0.2)] dark:drop-shadow-md"} />
+                    <img src="img/icons/me_image.svg" alt="Image" className={viewMode === 'list' ? "w-[24px] h-[24px] object-contain drop-shadow-[0_2px_5px_rgba(0,0,0,0.2)] dark:drop-shadow-md" : "w-[48px] h-[48px] object-contain drop-shadow-[0_2px_5px_rgba(0,0,0,0.2)] dark:drop-shadow-md"} />
                   ) : (
                     <FileIcon />
                   )}
