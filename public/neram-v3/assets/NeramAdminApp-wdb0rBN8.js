@@ -1,0 +1,1 @@
+import{j as e}from"./index-C7ULkx48.js";function r(){return e.jsx("div",{className:"w-full h-full relative",style:{backgroundColor:"#F5F5F7"},children:e.jsx("iframe",{src:"/neram-v3/admin.html",title:"Neram Admin",className:"w-full h-[calc(100%-40px)] border-none absolute top-[40px] left-0"})})}export{r as default};

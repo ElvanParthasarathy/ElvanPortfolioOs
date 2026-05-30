@@ -5,7 +5,7 @@ const music: MusicData = {
   artist: "Alan Walker / Jesper Borgen",
   cover:
     "/music/thumbnail.png",
-  audio: ""
+  audio: "music/faded.mp3"
 };
 
 export default music;

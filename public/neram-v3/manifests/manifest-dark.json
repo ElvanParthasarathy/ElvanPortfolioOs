@@ -1,0 +1,23 @@
+{
+  "short_name": "Neram",
+  "name": "Neram",
+  "icons": [
+    {
+      "src": "/neram-v3/icons/favicon-student-blue.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    },
+    {
+      "src": "/neram-v3/icons/favicon-student-blue.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ],
+  "start_url": "/neram-v3/",
+  "display": "standalone",
+  "theme_color": "#000000",
+  "background_color": "#000000",
+  "orientation": "portrait"
+}

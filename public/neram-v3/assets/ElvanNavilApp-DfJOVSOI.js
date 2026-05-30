@@ -1,0 +1,1 @@
+import{j as l}from"./index-C7ULkx48.js";function e(){return l.jsx("div",{className:"w-full h-full relative",style:{backgroundColor:"#F5F5F7"},children:l.jsx("iframe",{src:"https://elvannavil.vercel.app",title:"Elvan Navil",className:"w-full h-[calc(100%-40px)] border-none absolute top-[40px] left-0"})})}export{e as default};
