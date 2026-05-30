@@ -1,0 +1,482 @@
+import React, { useState } from "react";
+import { motion, AnimatePresence } from "framer-motion";
+import { apps } from "~/configs";
+import { useStore } from "~/stores";
+import { getPortfolioSection } from "~/services/firestoreService";
+import { MdSearch, MdTune, MdMoreVert, MdChevronLeft } from "react-icons/md";
+import { SFDocumentFill, SFPhotoFill, SFAppleTerminalFill, SFTrashFill } from 'sf-symbols-lib';
+
+// Import all sub-apps for in-app inline rendering on mobile
+import LegacyPortfolio from "~/components/apps/projects/LegacyPortfolio";
+import NeramLegacyV1 from "~/components/apps/projects/NeramLegacyV1";
+import NeramStudent from "~/components/apps/projects/NeramStudent";
+import NeramAdmin from "~/components/apps/projects/NeramAdmin";
+import ElvanLegacy from "~/components/apps/projects/ElvanLegacy";
+import Elvan from "~/components/apps/projects/Elvan";
+import ResumeApp from "~/components/apps/portfolio/Resume";
+import AboutMeApp from "~/components/apps/portfolio/AboutMe";
+import LanguagesKnownApp from "~/components/apps/portfolio/LanguagesKnown";
+import EducationApp from "~/components/apps/portfolio/Education";
+import MeImageApp from "~/components/apps/portfolio/MeImage";
+import ContactMeApp from "~/components/apps/portfolio/ContactMe";
+import NeramLegacyV2 from "~/components/apps/projects/Neram";
+
+const defaultMockFiles = {
+  "Applications": [
+    { id: "portfolio", name: "Portfolio", type: "file", icon: "app" },
+  ],
+  "Neram": [
+    { id: "neram-student", appId: "neram-student", name: "Neram Student", type: "app" },
+    { id: "neram-admin", appId: "neram-admin", name: "Neram Admin", type: "app" },
+    { id: "older-versions", name: "Older versions", type: "folder", icon: "folder" },
+  ],
+  "Older versions": [
+    { id: "neram-legacy-v1", appId: "neram-legacy-v1", name: "Neram Legacy V1", type: "app" },
+    { id: "neram", appId: "neram", name: "Neram Legacy V2", type: "app" },
+  ],
+  "Elvan Navil": [
+    { id: "navil-app", appId: "elvan", name: "Navil", type: "app" },
+    { id: "elvan-old-version", name: "Old version", type: "folder", icon: "folder" }
+  ],
+  "Old version": [
+    { id: "elvan-legacy", appId: "elvan-legacy", name: "Navil Legacy", type: "app" }
+  ],
+  "Creations": [
+    { id: "neram-folder", name: "Neram", type: "folder", icon: "folder" },
+    { id: "navil-folder", name: "Elvan Navil", type: "folder", icon: "folder" },
+    { id: "old-portfolio-folder", name: "Old Portfolio", type: "folder", icon: "folder" }
+  ],
+  "About me": [
+    { id: "my-me-image", name: "me.jpg", type: "me-image", icon: "image" },
+    { id: "my-about-me", name: "about-me.txt", type: "about-me", icon: "text" },
+    { id: "my-languages-known", name: "languages known.txt", type: "languages-known", icon: "text" },
+    { id: "my-education", name: "education.txt", type: "education", icon: "text" },
+    { id: "contact-me-app", appId: "contact-me", name: "Contact Me", type: "app" }
+  ],
+  "Journey": [],
+  "Resume": [
+    { id: "my-resume", name: "Resume.pdf", type: "resume", icon: "pdf" }
+  ],
+  "Trash": [
+    { id: "portfolio-legacy-trash", appId: "portfolio", name: "Portfolio Legacy", type: "app" },
+    { id: "neram-legacy-v1-trash", appId: "neram-legacy-v1", name: "Neram Legacy V1", type: "app" },
+    { id: "neram-trash", appId: "neram", name: "Neram Legacy V2", type: "app" },
+    { id: "elvan-legacy-trash", appId: "elvan-legacy", name: "Navil Legacy", type: "app" }
+  ],
+};
+
+export const MacFolderIcon = ({ type = "folder", className }: { type?: string, className?: string }) => {
+  return (
+    <svg viewBox="0 0 1024 1024" xmlns="http://www.w3.org/2000/svg" width="100%" height="100%" className={className}>
+      <defs>
+        <linearGradient id="mfFolderTabGrad" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stopColor="#3B82F6" />
+          <stop offset="100%" stopColor="#1D4ED8" />
+        </linearGradient>
+        <linearGradient id="mfFolderBodyGrad" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stopColor="#60A5FA" />
+          <stop offset="100%" stopColor="#2563EB" />
+        </linearGradient>
+        <filter id="mfFolderShadow" x="-5%" y="-5%" width="110%" height="115%">
+          <feDropShadow dx="0" dy="6" stdDeviation="18" floodColor="#1e3a8a" floodOpacity="0.28" />
+        </filter>
+      </defs>
+      <g filter="url(#mfFolderShadow)">
+        {/* Tab flap */}
+        <path d="M853.333333 256H469.333333l-85.333333-85.333333H170.666667c-46.933333 0-85.333333 38.4-85.333334 85.333333v170.666667h853.333334v-85.333334c0-46.933333-38.4-85.333333-85.333334-85.333333z" fill="url(#mfFolderTabGrad)" />
+        {/* Main body */}
+        <path d="M853.333333 256H170.666667c-46.933333 0-85.333333 38.4-85.333334 85.333333v426.666667c0 46.933333 38.4 85.333333 85.333334 85.333333h682.666666c46.933333 0 85.333333-38.4 85.333334-85.333333V341.333333c0-46.933333-38.4-85.333333-85.333334-85.333333z" fill="url(#mfFolderBodyGrad)" />
+      </g>
+    </svg>
+  );
+};
+
+
+const FileIcon = ({ type = "file" }: { type?: string }) => {
+  return (
+    <svg width="100%" height="100%" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <filter id="fileShadow" x="6" y="6" width="52" height="54" filterUnits="userSpaceOnUse" colorInterpolationFilters="sRGB">
+          <feDropShadow dx="0" dy="2" stdDeviation="1.5" floodOpacity="0.15" />
+        </filter>
+        <linearGradient id="fileGrad" x1="32" y1="8" x2="32" y2="56" gradientUnits="userSpaceOnUse">
+          <stop stopColor="#FFFFFF" />
+          <stop offset="1" stopColor="#F1F5F9" />
+        </linearGradient>
+      </defs>
+      <g filter="url(#fileShadow)">
+        <path d="M14 8C11.7909 8 10 9.79086 10 12V52C10 54.2091 11.7909 56 14 56H50C52.2091 56 54 54.2091 54 52V24L38 8H14Z" fill="url(#fileGrad)" stroke="#CBD5E1" strokeWidth="1" strokeLinejoin="round" />
+        <path d="M38 8V22C38 23.1046 38.8954 24 40 24H54" fill="#E2E8F0" stroke="#CBD5E1" strokeWidth="1" strokeLinejoin="round" />
+        <rect x="20" y="30" width="24" height="3" rx="1.5" fill="#CBD5E1" />
+        <rect x="20" y="38" width="24" height="3" rx="1.5" fill="#CBD5E1" />
+        <rect x="20" y="46" width="14" height="3" rx="1.5" fill="#CBD5E1" />
+      </g>
+    </svg>
+  );
+};
+
+export default function MyFilesMobile() {
+  const store = useStore();
+  const fileManager = { ...defaultMockFiles };
+  const ABOUT_ME_KEY = "About me";
+
+  const [cdir, setCdir] = useState("Browse");
+  const [previousCdir, setPreviousCdir] = useState("Browse");
+  const [journeyPath, setJourneyPath] = useState([{ id: 'root', name: 'Journey' }]);
+  const [direction, setDirection] = useState(1);
+  const [loading, setLoading] = useState(false);
+  const [tab, setTab] = useState("Browse");
+
+  const scrollPositions = React.useRef<Record<string, number>>({});
+  const scrollRefBrowse = React.useRef<HTMLDivElement>(null);
+  const scrollRefFolder = React.useRef<HTMLDivElement>(null);
+
+  const handleScroll = (e: React.UIEvent<HTMLDivElement>) => {
+    scrollPositions.current[cdir] = e.currentTarget.scrollTop;
+  };
+
+  React.useEffect(() => {
+    const targetRef = cdir === 'Browse' ? scrollRefBrowse : scrollRefFolder;
+    if (targetRef.current) {
+      targetRef.current.scrollTop = scrollPositions.current[cdir] || 0;
+    }
+  }, [cdir]);
+
+  React.useEffect(() => {
+    if (!store.fileManager._isLoaded) {
+      setLoading(true);
+      getPortfolioSection('fileManager').then(data => {
+        if (data) {
+          if (!data.folders) data.folders = {};
+          if (!data.files) data.files = {};
+
+          if (!data.folders['certifications']) {
+            data.folders['certifications'] = { id: 'certifications', name: 'Certifications', parentId: 'root', isProtected: true };
+          }
+          const protecteds = [
+            { id: 'skills', name: 'Skills.txt' },
+            { id: 'papers', name: 'Papers & Presentations.txt' },
+            { id: 'workshops', name: 'Workshops & Events.txt' }
+          ];
+          protecteds.forEach(p => {
+            if (!data.files[p.id]) {
+              data.files[p.id] = { id: p.id, name: p.name, type: 'text', content: '', parentId: 'root', isProtected: true };
+            }
+          });
+          data._isLoaded = true;
+          store.setFileManager(data);
+        } else {
+          store.setFileManager({ _isLoaded: true, folders: {}, files: {} });
+        }
+        setLoading(false);
+      }).catch(err => {
+        setLoading(false);
+      });
+    }
+  }, [store]);
+
+  const handleOpenItem = (item: any) => {
+    setDirection(1);
+    if (item.type === 'folder') {
+      if (cdir === 'Journey') {
+        setJourneyPath([...journeyPath, { id: item.id, name: item.name }]);
+      } else {
+        setCdir(item.name);
+      }
+    } else {
+      setPreviousCdir(cdir);
+      // Open all document/app types in-app by setting cdir to a custom preview state
+      setCdir(`_preview_${item.type || item.id}`);
+      // Store the active item we are previewing
+      (window as any)._currentMobilePreviewItem = item;
+    }
+  };
+
+  const getParentDir = (currentDir: string): string | null => {
+    for (const [parent, items] of Object.entries(fileManager)) {
+      if ((items as any[]).some((item: any) => item.type === 'folder' && item.name === currentDir)) {
+        return parent;
+      }
+    }
+    return null;
+  };
+
+  let data: any[] = [];
+  let currentTitle: string = cdir;
+  let parentAction: (() => void) | null = null;
+  let previewComponent: React.ReactNode = null;
+
+  if (cdir.startsWith('_preview_')) {
+    const item = (window as any)._currentMobilePreviewItem || {};
+    currentTitle = item.name || "Viewer";
+    parentAction = () => {
+      setDirection(-1);
+      setCdir(previousCdir);
+    };
+
+    // Render the appropriate in-app preview component
+    if (item.type === 'about-me') {
+      previewComponent = <AboutMeApp />;
+    } else if (item.type === 'languages-known') {
+      previewComponent = <LanguagesKnownApp />;
+    } else if (item.type === 'education') {
+      previewComponent = <EducationApp />;
+    } else if (item.type === 'me-image') {
+      previewComponent = <MeImageApp />;
+    } else if (item.type === 'resume') {
+      previewComponent = <ResumeApp />;
+    } else if (item.type === 'app') {
+      if (item.appId === 'contact-me') {
+        previewComponent = <ContactMeApp />;
+      } else if (item.appId === 'neram-student') {
+        previewComponent = <NeramStudent />;
+      } else if (item.appId === 'neram-admin') {
+        previewComponent = <NeramAdmin />;
+      } else if (item.appId === 'neram-legacy-v1') {
+        previewComponent = <NeramLegacyV1 />;
+      } else if (item.appId === 'neram') {
+        previewComponent = <NeramLegacyV2 />;
+      } else if (item.appId === 'elvan') {
+        previewComponent = <Elvan />;
+      } else if (item.appId === 'elvan-legacy') {
+        previewComponent = <ElvanLegacy />;
+      } else if (item.appId === 'portfolio') {
+        previewComponent = <LegacyPortfolio />;
+      } else {
+        previewComponent = <div className="p-4 text-center text-gray-500">App {item.name} not supported in-app</div>;
+      }
+    } else if (item.type === 'pdf') {
+      if (item.openExternal) {
+        window.open(item.link, '_blank');
+        previewComponent = <div className="p-4 text-center text-gray-500">Opening externally...</div>;
+      } else {
+        // Emulating a clean in-app PDF embed via iframe
+        const embedLink = item.link?.replace(/\/view\??.*/, '/preview');
+        previewComponent = (
+          <div className="w-full h-full bg-white dark:bg-[#1e1e1e]">
+            <iframe src={embedLink} className="w-full h-full border-0 block" title={item.name} allow="autoplay" />
+          </div>
+        );
+      }
+    } else if (item.type === 'text') {
+      // In-app Text Viewer emulation supporting Rich Text HTML and full scroll height
+      previewComponent = (
+        <div className="absolute inset-0 bg-white dark:bg-[#1e1e1e] p-6 overflow-y-auto select-text scrollable-y flex flex-col">
+          <div 
+            className="text-gray-700 dark:text-gray-300 text-[14.5px] leading-relaxed pb-8 richtext-content"
+            dangerouslySetInnerHTML={{ __html: item.content || "<i>Empty document</i>" }}
+          />
+        </div>
+      );
+    } else if (item.type === 'image') {
+      if (item.openExternal) {
+        window.open(item.link, '_blank');
+        previewComponent = <div className="p-4 text-center text-gray-500">Opening externally...</div>;
+      } else {
+        let imgUrl = item.link;
+        const DRIVE_REGEX = /(?:https?:\/\/)?(?:drive\.google\.com\/(?:file\/d\/|open\?id=)|lh3\.googleusercontent\.com\/d\/)([a-zA-Z0-9_-]+)/;
+        const match = item.link?.match(DRIVE_REGEX);
+        if (match && match[1]) {
+          imgUrl = `https://lh3.googleusercontent.com/d/${match[1]}=s0`;
+        }
+        previewComponent = (
+          <div className="w-full h-full flex items-center justify-center bg-[#efefef] dark:bg-[#1e1e1e] p-4">
+            <img src={imgUrl} alt={item.name} className="max-w-full max-h-full object-contain rounded drop-shadow-md" />
+          </div>
+        );
+      }
+    } else {
+      previewComponent = <div className="p-4 text-center text-gray-500">File type not supported inline</div>;
+    }
+  } else if (cdir === 'Browse') {
+    // Handled specifically in rendering
+  } else if (cdir === 'Journey') {
+    const folders = store.fileManager?.folders || {};
+    const files = store.fileManager?.files || {};
+    const currentFolderId = journeyPath[journeyPath.length - 1].id;
+    currentTitle = journeyPath[journeyPath.length - 1].name;
+
+    const currentFolders = Object.values(folders).filter((f: any) => f.parentId === currentFolderId).map((f: any) => ({ ...f, type: 'folder', icon: 'folder' }));
+    const currentFiles = Object.values(files).filter((f: any) => f.parentId === currentFolderId).map((f: any) => ({ ...f, icon: f.type === 'pdf' ? 'pdf' : f.type === 'image' ? 'image' : 'text' }));
+
+    data = [...currentFolders, ...currentFiles];
+
+    if (journeyPath.length > 1) {
+      parentAction = () => { setDirection(-1); setJourneyPath(journeyPath.slice(0, -1)); };
+    } else {
+      parentAction = () => { setDirection(-1); setCdir('Browse'); };
+    }
+  } else {
+    data = (fileManager as any)[cdir] || [];
+    const parent = getParentDir(cdir);
+    if (parent) {
+      parentAction = () => { setDirection(-1); setCdir(parent); };
+    } else {
+      parentAction = () => { setDirection(-1); setCdir('Browse'); };
+    }
+  }
+
+  const getFileIconSrc = (item: any) => {
+    if (item.type === 'app') {
+      return apps.find((a) => a.id === item.appId)?.img || "img/icons/about_me_doc.svg";
+    }
+    if (item.type === 'me-image' || item.type === 'image' || item.icon === 'image') return "img/icons/me_image.svg";
+    if (item.type === 'resume' || item.type === 'pdf' || item.icon === 'pdf') return "img/icons/resume_doc.svg";
+    return "img/icons/about_me_doc.svg";
+  };
+
+  const FileListItem = ({ item, isLast = false }: { item: any, isLast?: boolean }) => {
+    let subLabel = 'Document';
+    if (item.type === 'folder') subLabel = 'Folder';
+    else if (item.type === 'app') subLabel = 'Application';
+    else if (item.type === 'pdf' || item.type === 'resume') subLabel = 'PDF Document';
+    else if (item.type === 'image' || item.type === 'me-image') subLabel = 'Image';
+    else if (item.type === 'about-me' || item.type === 'languages-known' || item.type === 'education' || item.type === 'text') subLabel = 'Text Document';
+
+    return (
+      <div onMouseDown={(e) => e.stopPropagation()} onClick={() => handleOpenItem(item)} className="flex items-center gap-4 cursor-pointer hover:bg-black/5 dark:hover:bg-white/5 transition-colors px-1">
+        <div className="w-11 h-11 flex items-center justify-center flex-shrink-0 relative">
+          {item.type === 'folder' ? (
+            <div className="w-11 h-11 drop-shadow-sm">
+              <MacFolderIcon type={item.icon || 'folder'} />
+            </div>
+          ) : (
+            <img 
+              src={getFileIconSrc(item)} 
+              alt={item.name} 
+              className={`object-contain drop-shadow-sm ${(['pdf', 'resume', 'about-me', 'languages-known', 'education', 'me-image', 'image', 'text'].includes(item.type) || ['pdf', 'image'].includes(item.icon)) ? 'w-8 h-9' : 'w-10 h-10'}`} 
+            />
+          )}
+        </div>
+        <div className={`flex-1 flex flex-col justify-center overflow-hidden py-[12px] ${!isLast ? 'border-b border-black/5 dark:border-[#1f1f1f]' : ''}`}>
+          <span className="text-[14px] text-gray-900 dark:text-[#f0f0f0] truncate mb-[2px]">{item.name}</span>
+          <div className="flex items-center text-[11px] text-gray-500 dark:text-[#a0a0a0]">
+             <span>{subLabel}</span>
+          </div>
+        </div>
+      </div>
+    );
+  };
+
+  const PillCard = ({ title, icon, colorClass }: { title: string, icon: React.ReactNode, colorClass: string }) => (
+    <div onMouseDown={(e) => e.stopPropagation()} onClick={() => { setDirection(1); setCdir(title); }} className="flex items-center gap-3 bg-black/5 dark:bg-white/5 p-2 pr-4 rounded-full cursor-pointer hover:bg-black/10 dark:hover:bg-white/10 transition-colors">
+      <div className={`w-9 h-9 rounded-full flex items-center justify-center flex-shrink-0 drop-shadow-sm ${colorClass}`}>
+        {icon}
+      </div>
+      <span className="text-[14px] font-medium text-gray-800 dark:text-gray-200 truncate">{title}</span>
+    </div>
+  );
+
+  const viewKey = cdir === 'Journey' ? `Journey_${journeyPath[journeyPath.length - 1].id}` : cdir;
+
+  const slideVariants = {
+    enter: (direction: number) => ({
+      x: direction > 0 ? '100%' : '-30%',
+      opacity: 0,
+      zIndex: direction > 0 ? 10 : 0,
+    }),
+    center: {
+      x: 0,
+      opacity: 1,
+      zIndex: 5,
+    },
+    exit: (direction: number) => ({
+      x: direction < 0 ? '100%' : '-30%',
+      opacity: 0,
+      zIndex: direction < 0 ? 10 : 0,
+    })
+  };
+
+  return (
+    <div className="flex flex-col h-full w-full select-none font-sans rounded-b-lg overflow-hidden bg-[#e9ebef] dark:bg-black relative">
+
+
+      <div className="relative flex-1 overflow-hidden w-full">
+        <AnimatePresence initial={false} custom={direction}>
+          <motion.div
+            key={viewKey}
+            custom={direction}
+            variants={slideVariants}
+            initial="enter"
+            animate="center"
+            exit="exit"
+            transition={{ type: "tween", duration: 0.3, ease: "easeOut" }}
+            className="absolute inset-0 flex flex-col w-full h-full bg-[#e9ebef] dark:bg-black"
+          >
+            {cdir === 'Browse' ? (
+              <>
+                <div className="px-6 pt-3 pb-4 shrink-0">
+                  <h1 className="text-3xl font-semibold text-gray-800 dark:text-gray-100">Browse</h1>
+                </div>
+
+                <div ref={scrollRefBrowse} onScroll={handleScroll} className="flex-1 overflow-y-auto px-6 pb-4 custom-scrollbar">
+
+                  {/* Favorites */}
+                  <div className="flex justify-between items-center mb-3 mt-1">
+                    <span className="text-[13px] font-bold text-gray-500 dark:text-gray-400">Favorites</span>
+                  </div>
+
+                  {/* Grid */}
+                  <div className="grid grid-cols-2 gap-3 mb-8">
+                    <PillCard title="Resume" icon={<SFDocumentFill size={18} />} colorClass="bg-blue-500 text-white shadow-md shadow-blue-500/30 border border-white/10 dark:border-white/5" />
+                    <PillCard title="Journey" icon={<SFPhotoFill size={18} />} colorClass="bg-purple-500 text-white shadow-md shadow-purple-500/30 border border-white/10 dark:border-white/5" />
+                    <PillCard title="Creations" icon={<SFAppleTerminalFill size={18} />} colorClass="bg-emerald-500 text-white shadow-md shadow-emerald-500/30 border border-white/10 dark:border-white/5" />
+                    <PillCard title="Trash" icon={<SFTrashFill size={18} />} colorClass="bg-red-500 text-white shadow-md shadow-red-500/30 border border-white/10 dark:border-white/5" />
+                  </div>
+
+                  {/* About me list */}
+                  <div className="flex justify-between items-center mb-2">
+                    <span className="text-[13px] font-bold text-gray-500 dark:text-gray-400">About me</span>
+                  </div>
+
+                  <div className="flex flex-col gap-1">
+                    {(fileManager[ABOUT_ME_KEY] || []).map((file: any, i: number, arr: any[]) => (
+                      <FileListItem key={file.id} item={file} isLast={i === arr.length - 1} />
+                    ))}
+                  </div>
+                </div>
+              </>
+            ) : (
+              <div className="flex-1 flex flex-col min-w-0 bg-white dark:bg-black pb-0 h-full">
+                <div className="flex items-center gap-3 mb-2 px-3 pt-3 shrink-0 bg-white dark:bg-black">
+                  <button
+                    className="w-[44px] h-[44px] rounded-full bg-black/5 dark:bg-white/5 flex items-center justify-center text-gray-800 dark:text-gray-200 cursor-pointer transition-all hover:scale-105 hover:bg-black/10 dark:hover:bg-white/10 shrink-0 border-none outline-none"
+                    onClick={() => parentAction && parentAction()}
+                  >
+                    <MdChevronLeft size={28} />
+                  </button>
+                  <div className="flex-1 min-w-0">
+                    <h1 className="m-0 text-[18px] font-semibold tracking-[-0.1px] leading-[1.3] text-gray-900 dark:text-white truncate">
+                      {currentTitle}
+                    </h1>
+                  </div>
+                </div>
+
+                <div className="flex-1 p-0 relative min-h-0">
+                  {cdir.startsWith('_preview_') ? (
+                    <div className="absolute inset-0 overflow-y-auto custom-scrollbar pt-3">
+                      {previewComponent}
+                    </div>
+                  ) : (
+                    <div ref={scrollRefFolder} onScroll={handleScroll} className="absolute inset-0 overflow-y-auto custom-scrollbar p-4 flex flex-col gap-1">
+                      {data.map((item: any, i: number) => (
+                        <FileListItem key={item.id} item={item} isLast={i === data.length - 1} />
+                      ))}
+                      {data.length === 0 && (
+                        <div className="flex justify-center items-center h-full text-gray-400 text-sm opacity-80">
+                          Empty Folder
+                        </div>
+                      )}
+                    </div>
+                  )}
+                </div>
+              </div>
+            )}
+          </motion.div>
+        </AnimatePresence>
+      </div>
+
+
+    </div>
+  );
+}

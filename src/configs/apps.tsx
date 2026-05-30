@@ -1,25 +1,26 @@
 import { appBarHeight } from "~/utils";
 import type { AppsData } from "~/types";
-import LegacyPortfolio from "~/components/apps/LegacyPortfolio";
-import NeramLegacyV1 from "~/components/apps/NeramLegacyV1";
-import NeramStudent from "~/components/apps/NeramStudent";
-import NeramAdmin from "~/components/apps/NeramAdmin";
-import ElvanLegacy from "~/components/apps/ElvanLegacy";
-import Elvan from "~/components/apps/Elvan";
-import FileManager from "~/components/apps/FileManager";
-import Settings from "~/components/apps/Settings";
-import Zoomer from "~/components/apps/Zoomer";
-import Chrome from "~/components/apps/Chrome";
-import ResumeApp from "~/components/apps/Resume";
-import AboutMeApp from "~/components/apps/AboutMe";
-import LanguagesKnownApp from "~/components/apps/LanguagesKnown";
-import EducationApp from "~/components/apps/Education";
-import MeImageApp from "~/components/apps/MeImage";
-import Mozhika from "~/components/apps/Mozhika";
-import ContactMeApp from "~/components/apps/ContactMe";
-import PdfViewerApp from "~/components/apps/PdfViewer";
-import TextFileViewer from "~/components/apps/TextFileViewer";
-import ImageViewerApp from "~/components/apps/ImageViewer";
+import LegacyPortfolio from "~/components/apps/projects/LegacyPortfolio";
+import NeramLegacyV1 from "~/components/apps/projects/NeramLegacyV1";
+import NeramStudent from "~/components/apps/projects/NeramStudent";
+import NeramAdmin from "~/components/apps/projects/NeramAdmin";
+import ElvanLegacy from "~/components/apps/projects/ElvanLegacy";
+import Elvan from "~/components/apps/projects/Elvan";
+import FileManager from "~/components/apps/system/FileManager";
+import MyFilesMobile from "~/components/apps/system/MyFilesMobile";
+import Settings from "~/components/apps/system/Settings";
+import Zoomer from "~/components/apps/system/Zoomer";
+import Chrome from "~/components/apps/system/Chrome";
+import ResumeApp from "~/components/apps/portfolio/Resume";
+import AboutMeApp from "~/components/apps/portfolio/AboutMe";
+import LanguagesKnownApp from "~/components/apps/portfolio/LanguagesKnown";
+import EducationApp from "~/components/apps/portfolio/Education";
+import MeImageApp from "~/components/apps/portfolio/MeImage";
+import Mozhika from "~/components/apps/system/Mozhika";
+import ContactMeApp from "~/components/apps/portfolio/ContactMe";
+import PdfViewerApp from "~/components/apps/system/PdfViewer";
+import TextFileViewer from "~/components/apps/system/TextFileViewer";
+import ImageViewerApp from "~/components/apps/system/ImageViewer";
 
 const apps: AppsData[] = [
   {
@@ -179,6 +180,20 @@ const apps: AppsData[] = [
     bgClassName: "bg-white dark:bg-[#1e1e1e]",
     content: <FileManager />,
   },
+  {
+    id: "myfilesmobile",
+    title: "Myfilesmobile",
+    desktop: true,
+    width: 380,
+    height: 700,
+    minWidth: 320,
+    minHeight: 400,
+    show: true,
+    img: "img/icons/image_processed.png",
+    bgClassName: "bg-white dark:bg-[#121212]",
+    content: <MyFilesMobile />,
+  },
+
 
 
 

@@ -325,10 +325,12 @@ export default function Desktop(props: DesktopProps) {
     });
   };
 
-  // Listen for global "open URL in Chrome" requests from any app (e.g. Legacy Portfolio)
+  const openAppRef = React.useRef(openApp);
+  openAppRef.current = openApp;
+
   useEffect(() => {
     const handleOpenInChrome = (e: CustomEvent<{ url: string }>) => {
-      openApp("chrome");
+      openAppRef.current("chrome");
       // Small delay to ensure Chrome component is mounted before sending the URL
       setTimeout(() => {
         window.dispatchEvent(new CustomEvent("CHROME_OPEN_URL", { detail: { url: e.detail.url } }));
@@ -337,7 +339,7 @@ export default function Desktop(props: DesktopProps) {
     window.addEventListener("OPEN_IN_CHROME", handleOpenInChrome as EventListener);
     
     const handleOpenApp = (e: CustomEvent<{ id: string }>) => {
-      openApp(e.detail.id);
+      openAppRef.current(e.detail.id);
     };
     window.addEventListener("OPEN_APP", handleOpenApp as EventListener);
     
@@ -345,7 +347,7 @@ export default function Desktop(props: DesktopProps) {
       window.removeEventListener("OPEN_IN_CHROME", handleOpenInChrome as EventListener);
       window.removeEventListener("OPEN_APP", handleOpenApp as EventListener);
     };
-  });
+  }, []);
 
   const renderAppWindows = () => {
     return apps.map((app) => {

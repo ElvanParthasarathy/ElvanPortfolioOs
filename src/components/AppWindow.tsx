@@ -75,12 +75,12 @@ interface WindowState {
 
 const WindowsControls = ({ id, close, aspectRatio, max, setMax, setMin, setClosing, forceLightMode, forceDarkMode, onCloseStart }: TrafficProps & { setClosing: (b: boolean) => void, forceLightMode?: boolean, forceDarkMode?: boolean, onCloseStart?: (id: string) => void }) => {
   const disableMax = aspectRatio !== undefined;
-  
+
   const textColor = forceDarkMode ? 'text-white' : (forceLightMode ? 'text-gray-700' : 'text-c-700');
-  const hoverEffect = forceDarkMode 
-    ? 'hover:bg-white/10 active:bg-white/20' 
-    : (forceLightMode 
-      ? 'hover:bg-black/10 active:bg-black/20' 
+  const hoverEffect = forceDarkMode
+    ? 'hover:bg-white/10 active:bg-white/20'
+    : (forceLightMode
+      ? 'hover:bg-black/10 active:bg-black/20'
       : 'hover:bg-black/10 active:bg-black/20 dark:hover:bg-white/10 dark:active:bg-white/20');
 
   const closeWindow = (e: React.MouseEvent | React.TouchEvent): void => {
@@ -114,11 +114,10 @@ const WindowsControls = ({ id, close, aspectRatio, max, setMax, setMin, setClosi
 
       {/* Maximize / Restore Button */}
       <button
-        className={`flex items-center justify-center w-11 h-full transition-colors ${textColor} outline-none ${
-          disableMax
-            ? "opacity-40 cursor-not-allowed"
-            : hoverEffect
-        }`}
+        className={`flex items-center justify-center w-11 h-full transition-colors ${textColor} outline-none ${disableMax
+          ? "opacity-40 cursor-not-allowed"
+          : hoverEffect
+          }`}
         onClick={(e) => {
           e.stopPropagation();
           if (!disableMax) setMax(id);
@@ -210,7 +209,7 @@ const Window = (props: WindowProps) => {
   if (props.id === 'text-file-viewer' && textFileViewerData?.title) {
     const title = textFileViewerData.title.toLowerCase();
     if (
-      title === 'papers & presentations.txt' || 
+      title === 'papers & presentations.txt' ||
       title === 'papers and presentation.txt'
     ) {
       effectiveWidth = 560; // Tighter width to fit content perfectly without empty space
@@ -240,6 +239,20 @@ const Window = (props: WindowProps) => {
   const [closing, setClosing] = useState(false);
   const [isDragging, setIsDragging] = useState(false);
   const [isResizing, setIsResizing] = useState(false);
+  const [isAnimating, setIsAnimating] = React.useState(false);
+  const prevMaxRef = React.useRef(props.max);
+  const prevMinRef = React.useRef(props.min);
+
+  React.useEffect(() => {
+    if (prevMaxRef.current !== props.max || prevMinRef.current !== props.min) {
+      setIsAnimating(true);
+      const timer = setTimeout(() => setIsAnimating(false), 300);
+      prevMaxRef.current = props.max;
+      prevMinRef.current = props.min;
+      return () => clearTimeout(timer);
+    }
+  }, [props.max, props.min]);
+
 
   const [state, setState] = useState<WindowState>({
     width: initWidth,
@@ -249,6 +262,13 @@ const Window = (props: WindowProps) => {
     // "- minMarginY" because of the boundary for windows
     y: (winHeight - initHeight - taskbarSize - minMarginY) / 2 + (props.y || 0)
   });
+
+  const [stableWidth, setStableWidth] = React.useState(initWidth);
+  React.useEffect(() => {
+    if (!isResizing && !isDragging && !isAnimating) {
+      setStableWidth(props.max ? winWidth : state.width);
+    }
+  }, [state.width, winWidth, props.max, isResizing, isDragging, isAnimating]);
 
   useEffect(() => {
     const currentMaxHeight = winHeight - minMarginY - taskbarSize - 16;
@@ -298,11 +318,11 @@ const Window = (props: WindowProps) => {
   const round = props.max ? "rounded-none" : "rounded-lg";
   const minimized = props.min
     ? "mac-win-minimized"
-    : "opacity-100 transition-all duration-200 ease-out";
+    : "opacity-100";
   const border = props.max ? "" : "border border-slate-300/30 dark:border-white/5";
-  
+
   const width = props.max ? winWidth : state.width;
-  
+
   // The taskbar is exactly 52px tall. 
   // For Desktop, window-bound is top: minMarginY. 
   // For AdminDashboard, it's top: 8 but the top bar is 25px (25+8=33, very close to 32).
@@ -327,7 +347,7 @@ const Window = (props: WindowProps) => {
   }, [props.id]);
 
   const isMobileMode = width <= 640;
-  
+
   let actualBgClass = props.bgClassName || 'bg-slate-100 dark:bg-[#1a1b26]';
   let actualForceLightMode = props.forceLightMode;
   let actualForceDarkMode = props.forceDarkMode;
@@ -336,27 +356,30 @@ const Window = (props: WindowProps) => {
   if (props.mobileDarkOnly && !isMobileMode) {
     actualBgClass = 'bg-[#F5F5F7]';
     actualForceLightMode = true;
-  } 
+    actualForceDarkMode = false;
+  }
   // 2. Otherwise, if the iframe explicitly reported its theme, follow it
   else if (iframeDark !== null) {
     if (iframeDark) {
       actualBgClass = 'bg-[#121212]';
       actualForceLightMode = false;
+      actualForceDarkMode = true;
     } else {
       actualBgClass = 'bg-[#F5F5F7]';
       actualForceLightMode = true;
+      actualForceDarkMode = false;
     }
   }
 
   const children = React.cloneElement(props.children as React.ReactElement, {
-    width: width
+    width: stableWidth
   });
 
-  const displayTitle = 
-    props.id === 'text-file-viewer' && textFileViewerData?.title ? textFileViewerData.title : 
-    props.id === 'pdf-viewer' && pdfTitle ? pdfTitle : 
-    props.id === 'image-viewer' && imageViewerTitle ? imageViewerTitle :
-    props.title;
+  const displayTitle =
+    props.id === 'text-file-viewer' && textFileViewerData?.title ? textFileViewerData.title :
+      props.id === 'pdf-viewer' && pdfTitle ? pdfTitle :
+        props.id === 'image-viewer' && imageViewerTitle ? imageViewerTitle :
+          props.title;
 
   return (
     <Rnd
@@ -369,33 +392,33 @@ const Window = (props: WindowProps) => {
         x: props.max
           ? winWidth // because of boundary
           : Math.min(
-              // "winWidth * 2" because of the boundary for windows
-              winWidth * 2 - minMarginX,
-              Math.max(
-                // "+ winWidth" because we add a boundary for windows
-                winWidth - state.width + minMarginX,
-                state.x
-              )
-            ),
+            // "winWidth * 2" because of the boundary for windows
+            winWidth * 2 - minMarginX,
+            Math.max(
+              // "+ winWidth" because we add a boundary for windows
+              winWidth - state.width + minMarginX,
+              state.x
+            )
+          ),
         y: props.max
           ? 0 // 0 inside boundary = minMarginY (32px) absolutely on screen
           : Math.min(
-              // "- minMarginY" because of the boundary for windows
-              winHeight - minMarginY - (taskbarSize + 15 + minMarginY),
-              Math.max(0, state.y)
-            )
+            // "- minMarginY" because of the boundary for windows
+            winHeight - minMarginY - (taskbarSize + 15 + minMarginY),
+            Math.max(0, state.y)
+          )
       }}
       onDragStart={() => setIsDragging(true)}
       onDrag={(e, d) => {
         // If maximized and dragged down, detach and restore
         if (props.max && d.y > 5) {
           props.setMax(props.id);
-          
+
           // Center the restored window under the mouse cursor
           const mouseEvent = e as MouseEvent;
           const touchEvent = e as TouchEvent;
           const clientX = mouseEvent.clientX || touchEvent.touches?.[0]?.clientX || 0;
-          
+
           // winWidth is the offset because of the window-bound -100% left property
           const newX = clientX + winWidth - (state.width / 2);
           setState({ ...state, x: newX, y: 0 });
@@ -403,13 +426,13 @@ const Window = (props: WindowProps) => {
       }}
       onDragStop={(e, d) => {
         setIsDragging(false);
-        
+
         // Only save position if the window is NOT maximized.
         // Otherwise, clicking the restore button misregisters as a drag at (0,0) and overwrites the saved position!
         if (!props.max) {
           setState({ ...state, x: d.x, y: Math.max(0, d.y) });
         }
-        
+
         // Windows-style snap to top to maximize
         if (d.y <= 0 && !disableMax && !props.max) {
           props.setMax(props.id);
@@ -434,10 +457,10 @@ const Window = (props: WindowProps) => {
       enableResizing={!props.max}
       lockAspectRatio={props.aspectRatio}
       lockAspectRatioExtraHeight={props.aspectRatio ? appBarHeight : undefined}
-      style={{ 
+      style={{
         zIndex: props.z,
-        transition: (!isDragging && !isResizing) ? "all 0.3s cubic-bezier(0.2, 0, 0, 1)" : "none",
-        willChange: "width, height",
+        transition: (!isDragging && !isResizing) ? "width 0.3s cubic-bezier(0.2, 0, 0, 1), height 0.3s cubic-bezier(0.2, 0, 0, 1), transform 0.3s cubic-bezier(0.2, 0, 0, 1)" : "none",
+        willChange: "width, height, transform",
         maxHeight: props.max ? 'none' : maxAvailableHeight,
         maxWidth: props.max ? 'none' : winWidth
       }}
@@ -534,11 +557,13 @@ const Window = (props: WindowProps) => {
             </div>
           </div>
         )}
-        <div  
+        <div
           className="innner-window w-full flex-1 overflow-y-hidden"
-          style={{ 
+          style={{
             willChange: "width, height",
-            pointerEvents: (isDragging || isResizing) ? "none" : "auto" 
+            pointerEvents: (isDragging || isResizing || isAnimating) ? "none" : "auto",
+            opacity: (isAnimating && ['resume', 'pdf-viewer', 'image-viewer', 'text-file-viewer', 'contact-me', 'neram', 'neram-student', 'neram-admin', 'neram-legacy-v1', 'elvan', 'elvan-legacy', 'portfolio'].includes(props.id)) ? 0 : 1,
+            transition: (isAnimating && ['resume', 'pdf-viewer', 'image-viewer', 'text-file-viewer', 'contact-me', 'neram', 'neram-student', 'neram-admin', 'neram-legacy-v1', 'elvan', 'elvan-legacy', 'portfolio'].includes(props.id)) ? "none" : "opacity 0.3s ease-in"
           }}
         >
           {children}

@@ -5,8 +5,6 @@ import { BrowserRouter, Routes, Route } from "react-router-dom";
 import Desktop from "~/pages/Desktop";
 import Login from "~/pages/Login";
 import Boot from "~/pages/Boot";
-import LegacyPortfolio from "~/components/apps/LegacyPortfolio";
-
 // Nirvaagi Imports
 import NirvaagiLogin from "~/pages/nirvaagi/NirvaagiLogin";
 
@@ -20,18 +18,11 @@ import "~/styles/win11.scss";
 import { AudioProvider } from "~/context/AudioContext";
 
 function MainOS() {
-  const [isMobile, setIsMobile] = useState<boolean>(window.innerWidth <= 768);
   const [login, setLogin] = useState<boolean>(true);
   const [booting, setBooting] = useState<boolean>(true);
   const [restart, setRestart] = useState<boolean>(false);
   const [sleep, setSleep] = useState<boolean>(false);
   const [desktopLoaded, setDesktopLoaded] = useState<boolean>(false);
-
-  React.useEffect(() => {
-    const handleResize = () => setIsMobile(window.innerWidth <= 768);
-    window.addEventListener("resize", handleResize);
-    return () => window.removeEventListener("resize", handleResize);
-  }, []);
 
   const shutMac = (e: React.MouseEvent): void => {
     e.stopPropagation();
@@ -56,11 +47,6 @@ function MainOS() {
     setLogin(false);
     setBooting(true);
   };
-
-  // Mobile: render the legacy portfolio directly, no macOS chrome
-  if (isMobile) {
-    return <LegacyPortfolio />;
-  }
 
   // Main rendering: Background apps + Boot Screen Overlay
   return (

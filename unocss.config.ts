@@ -36,9 +36,9 @@ export default defineConfig({
     ["hstack", "flex items-center"],
     ["vstack", "hstack flex-col"],
     ["no-outline", "outline-none focus:outline-none"],
-    [colorReg("text-c"), (v) => colorAttr("text", v)],
-    [colorReg("border-c"), (v) => colorAttr("border", v)],
-    [colorReg("bg-c"), (v) => colorAttr("bg", v)],
+    [colorReg("text-c"), (v: RegExpMatchArray) => colorAttr("text", v)],
+    [colorReg("border-c"), (v: RegExpMatchArray) => colorAttr("border", v)],
+    [colorReg("bg-c"), (v: RegExpMatchArray) => colorAttr("bg", v)],
     ["shadow-menu", "shadow-md shadow-black/25 dark:shadow-black/50"],
     ["window-btn", "size-3 text-black rounded-full flex-center no-outline"],
     ["border-menu", "border-gray-500/50"],
@@ -89,8 +89,8 @@ export default defineConfig({
     transformerVariantGroup(),
     (() => {
       const t = transformerAttributifyJsx();
-      // Skip portfolio files — the transformer mangles react-icons and text content there
-      t.idFilter = (id: string) => !id.includes('/portfolio/') && !id.includes('\\portfolio\\') && !id.includes('node_modules');
+      // Skip portfolio files and file managers — the transformer mangles react-icons and text content there
+      t.idFilter = (id: string) => !id.includes('/portfolio/') && !id.includes('\\portfolio\\') && !id.includes('node_modules') && !id.includes('FileManager') && !id.includes('MyFilesMobile') && !id.includes('hooks/useFileIcons');
       return t;
     })()
   ]

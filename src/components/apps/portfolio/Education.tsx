@@ -1,0 +1,84 @@
+import { MdSchool } from "react-icons/md";
+import React, { useState, useEffect, useRef } from "react";
+import { useStore } from "~/stores";
+
+export default function EducationApp() {
+  const storeText = useStore.getState().educationText;
+  const [text, setText] = useState(storeText);
+  const [loading, setLoading] = useState(!storeText);
+  const [isZoomed, setIsZoomed] = useState(false);
+  const containerRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    if (!storeText) {
+      import('~/services/firestoreService').then(({ getPortfolioSection }) => {
+        getPortfolioSection('settings').then(data => {
+          if (data) {
+            if (data.educationText) {
+              setText(data.educationText);
+              useStore.getState().setEducationText(data.educationText);
+            }
+          }
+          setLoading(false);
+        }).catch(err => {
+          console.error("Failed to fetch education data:", err);
+          setLoading(false);
+        });
+      });
+    }
+  }, [storeText]);
+
+  useEffect(() => {
+    const el = containerRef.current;
+    if (!el) return;
+    const observer = new ResizeObserver((entries) => {
+      for (const entry of entries) {
+        // If the window is wide (e.g. fullscreen) OR if we are on a mobile device (width <= 768), enable zoom mode for readable text sizes
+        const isMobileDevice = window.innerWidth <= 768;
+        setIsZoomed(isMobileDevice || entry.contentRect.width > 700);
+      }
+    });
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, [loading, text]);
+
+  if (loading) {
+    return (
+      <div className="flex flex-col items-center justify-center gap-3 h-full min-h-[200px] bg-white dark:bg-[#1e1e1e] text-gray-800 dark:text-gray-200">
+        <i className="ri-loader-4-line text-2xl text-blue-500 animate-spin"></i>
+        <p className="text-sm font-medium text-gray-500 animate-pulse">Loading document...</p>
+      </div>
+    );
+  }
+
+  if (!text) {
+    return (
+      <div className="flex items-center justify-center h-full bg-white dark:bg-[#1e1e1e] text-gray-800 dark:text-gray-200">
+        <div className="text-center p-6">
+          <MdSchool className="text-5xl text-gray-400 mb-4 inline-block" />
+          <h2 className="text-xl font-medium mb-2">Document Not Configured</h2>
+          <p className="text-sm text-gray-500 max-w-sm mx-auto">
+            Please configure your Education file content in the Admin Dashboard to display it here.
+          </p>
+        </div>
+      </div>
+    );
+  }
+
+  return (
+    <div 
+      ref={containerRef}
+      className="w-full h-full bg-white dark:bg-[#1e1e1e] overflow-y-auto custom-scrollbar p-5"
+    >
+      <div className={`${isZoomed ? 'max-w-2xl' : 'max-w-xl'} mx-auto flex flex-col ${isZoomed ? 'gap-6 pb-6' : 'gap-4 pb-4'}`}>
+        {text && (
+          <div 
+            className={`richtext-content text-gray-800 dark:text-gray-300 ${isZoomed ? 'text-[16px] leading-[1.7]' : 'text-[13.5px] leading-[1.6]'}`}
+            dangerouslySetInnerHTML={{ __html: text.replace(/\n/g, '<br/>') }}
+          />
+        )}
+      </div>
+    </div>
+  );
+}
+
