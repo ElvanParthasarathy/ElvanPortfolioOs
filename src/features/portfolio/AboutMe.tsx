@@ -41,7 +41,7 @@ export default function AboutMeApp() {
       for (const entry of entries) {
         // If the window is wide (e.g. fullscreen) OR if we are on a mobile device (width <= 768), enable zoom mode for readable text sizes
         const isMobileDevice = window.innerWidth <= 768;
-        setIsZoomed(isMobileDevice || entry.contentRect.width > 700);
+        setIsZoomed(isMobileDevice || el.offsetWidth > 700);
       }
     });
     observer.observe(el);
@@ -94,7 +94,7 @@ export default function AboutMeApp() {
               src={imgUrl}
               alt="About Me"
               className="max-w-full h-auto object-cover rounded-2xl shadow-md border border-gray-200 dark:border-gray-800"
-              style={{ width: isZoomed ? '160px' : '130px' }}
+              style={{ width: isZoomed ? '110px' : '90px' }}
               loading="lazy"
             />
           </div>

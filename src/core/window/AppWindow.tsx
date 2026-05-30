@@ -234,7 +234,7 @@ const Window = (props: WindowProps) => {
   }
 
   const initWidth = Math.min(winWidth, effectiveWidth);
-  const initHeight = Math.min(maxAvailableHeight, effectiveHeight);
+  const initHeight = props.autoHeight ? "auto" : Math.min(maxAvailableHeight, effectiveHeight as number);
 
   const [closing, setClosing] = useState(false);
   const [isDragging, setIsDragging] = useState(false);
@@ -256,11 +256,11 @@ const Window = (props: WindowProps) => {
 
   const [state, setState] = useState<WindowState>({
     width: initWidth,
-    height: initHeight,
+    height: initHeight as any,
     // "+ winWidth" because of the boundary for windows
     x: winWidth + (winWidth - initWidth) / 2 + (props.x || 0),
     // "- minMarginY" because of the boundary for windows
-    y: (winHeight - initHeight - taskbarSize - minMarginY) / 2 + (props.y || 0)
+    y: (winHeight - (typeof initHeight === 'number' ? initHeight : 400) - taskbarSize - minMarginY) / 2 + (props.y || 0)
   });
 
   const [stableWidth, setStableWidth] = React.useState(initWidth);
@@ -275,7 +275,7 @@ const Window = (props: WindowProps) => {
     setState((prev) => ({
       ...prev,
       width: Math.min(winWidth, prev.width),
-      height: Math.min(currentMaxHeight, prev.height)
+      height: typeof prev.height === 'number' ? Math.min(currentMaxHeight, prev.height) : prev.height
     }));
   }, [winWidth, winHeight, taskbarSize]);
 
@@ -328,9 +328,6 @@ const Window = (props: WindowProps) => {
   // For AdminDashboard, it's top: 8 but the top bar is 25px (25+8=33, very close to 32).
   // So winHeight - minMarginY - 52 perfectly hits the top of the taskbar.
   let height: number | string = props.max ? winHeight - minMarginY - 52 : state.height;
-  if (!props.max && props.autoHeight) {
-    height = "auto";
-  }
   const disableMax = props.aspectRatio !== undefined;
 
   // Track the iframe's internal theme (for Neram apps that have their own theme toggle)
@@ -562,8 +559,8 @@ const Window = (props: WindowProps) => {
           style={{
             willChange: "width, height",
             pointerEvents: (isDragging || isResizing || isAnimating) ? "none" : "auto",
-            opacity: (isAnimating && ['resume', 'pdf-viewer', 'image-viewer', 'text-file-viewer', 'contact-me', 'neram', 'neram-student', 'neram-admin', 'neram-legacy-v1', 'elvan', 'elvan-legacy', 'portfolio'].includes(props.id)) ? 0 : 1,
-            transition: (isAnimating && ['resume', 'pdf-viewer', 'image-viewer', 'text-file-viewer', 'contact-me', 'neram', 'neram-student', 'neram-admin', 'neram-legacy-v1', 'elvan', 'elvan-legacy', 'portfolio'].includes(props.id)) ? "none" : "opacity 0.3s ease-in"
+            opacity: (isAnimating && ['resume', 'pdf-viewer', 'image-viewer', 'text-file-viewer', 'contact-me', 'neram', 'neram-student', 'neram-admin', 'neram-legacy-v1', 'elvan', 'elvan-legacy', 'portfolio', 'about-me', 'languages-known', 'education', 'me-image', 'mozhika', 'chrome'].includes(props.id)) ? 0 : 1,
+            transition: (isAnimating && ['resume', 'pdf-viewer', 'image-viewer', 'text-file-viewer', 'contact-me', 'neram', 'neram-student', 'neram-admin', 'neram-legacy-v1', 'elvan', 'elvan-legacy', 'portfolio', 'about-me', 'languages-known', 'education', 'me-image', 'mozhika', 'chrome'].includes(props.id)) ? "none" : "opacity 0.3s ease-in"
           }}
         >
           {children}

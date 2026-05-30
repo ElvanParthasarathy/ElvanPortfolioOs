@@ -35,7 +35,7 @@ export default function EducationApp() {
       for (const entry of entries) {
         // If the window is wide (e.g. fullscreen) OR if we are on a mobile device (width <= 768), enable zoom mode for readable text sizes
         const isMobileDevice = window.innerWidth <= 768;
-        setIsZoomed(isMobileDevice || entry.contentRect.width > 700);
+        setIsZoomed(isMobileDevice || el.offsetWidth > 700);
       }
     });
     observer.observe(el);
@@ -68,9 +68,9 @@ export default function EducationApp() {
   return (
     <div 
       ref={containerRef}
-      className="w-full h-full bg-white dark:bg-[#1e1e1e] overflow-y-auto custom-scrollbar p-5"
+      className="w-full h-full bg-white dark:bg-[#1e1e1e] overflow-y-auto custom-scrollbar py-3 px-5"
     >
-      <div className={`${isZoomed ? 'max-w-2xl' : 'max-w-xl'} mx-auto flex flex-col ${isZoomed ? 'gap-6 pb-6' : 'gap-4 pb-4'}`}>
+      <div className={`${isZoomed ? 'max-w-2xl' : 'max-w-xl'} mx-auto flex flex-col ${isZoomed ? 'gap-6' : 'gap-4'}`}>
         {text && (
           <div 
             className={`richtext-content text-gray-800 dark:text-gray-300 ${isZoomed ? 'text-[16px] leading-[1.7]' : 'text-[13.5px] leading-[1.6]'}`}

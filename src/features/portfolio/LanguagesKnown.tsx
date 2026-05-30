@@ -35,7 +35,7 @@ export default function LanguagesKnownApp() {
       for (const entry of entries) {
         // If the window is wide (e.g. fullscreen) OR if we are on a mobile device (width <= 768), enable zoom mode for readable text sizes
         const isMobileDevice = window.innerWidth <= 768;
-        setIsZoomed(isMobileDevice || entry.contentRect.width > 700);
+        setIsZoomed(isMobileDevice || el.offsetWidth > 700);
       }
     });
     observer.observe(el);

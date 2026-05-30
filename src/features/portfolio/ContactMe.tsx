@@ -1,5 +1,6 @@
 import React from "react";
 import { useStore } from "~/shared/stores";
+import { FaGithub, FaLinkedin, FaPhoneAlt } from "react-icons/fa";
 
 export default function ContactMeApp() {
   const store = useStore();
@@ -35,7 +36,7 @@ export default function ContactMeApp() {
       for (const entry of entries) {
         // If the window is wide (e.g. fullscreen) OR if we are on a mobile device (width <= 768), enable zoom mode for readable text sizes
         const isMobileDevice = window.innerWidth <= 768;
-        setIsZoomed(isMobileDevice || entry.contentRect.width > 700);
+        setIsZoomed(isMobileDevice || el.offsetWidth > 700);
       }
     });
     observer.observe(el);
@@ -64,15 +65,15 @@ export default function ContactMeApp() {
 
   return (
     <div ref={containerRef} className="w-full h-full bg-white dark:bg-[#121212] overflow-hidden select-text flex flex-col justify-center">
-      <div className={`max-w-[1100px] w-full mx-auto ${isZoomed ? 'px-12 py-12' : 'px-6 py-6'}`}>
+      <div className={`max-w-[1100px] w-full mx-auto ${isZoomed ? 'px-8 py-8' : 'px-6 py-6'}`}>
         
         <div className="flex flex-col items-start text-left max-w-4xl mx-auto w-full px-2">
-          <img src={profileImgUrl} alt="Avatar" className={`${isZoomed ? 'w-[120px] h-[120px] mb-6' : 'w-[80px] h-[80px] mb-4'} rounded-full object-cover`} />
-          <h1 className={`${isZoomed ? 'text-4xl mb-4' : 'text-2xl mb-2'} font-extrabold text-[#1a1a1a] dark:text-white tracking-tight`}>Let's Connect</h1>
-          <p className={`${isZoomed ? 'text-[1.2rem] mb-6' : 'text-[1rem] mb-4'} text-[#444] dark:text-gray-300 font-[400] whitespace-pre-wrap`}>
+          <img src={profileImgUrl} alt="Avatar" className={`${isZoomed ? 'w-[100px] h-[100px] mb-4' : 'w-[80px] h-[80px] mb-4'} rounded-full object-cover`} />
+          <h1 className={`${isZoomed ? 'text-3xl mb-3' : 'text-2xl mb-2'} font-extrabold text-[#1a1a1a] dark:text-white tracking-tight`}>Let's Connect</h1>
+          <p className={`${isZoomed ? 'text-[1.1rem] mb-5' : 'text-[1rem] mb-4'} text-[#444] dark:text-gray-300 font-[400] whitespace-pre-wrap`}>
             {store.contactText}
           </p>
-          <a href={`mailto:${store.contactEmail}`} className={`${isZoomed ? 'text-[1.3rem] mb-10' : 'text-[1.05rem] mb-6'} text-[#1a1a1a] dark:text-white font-[500] hover:underline`}>
+          <a href={`mailto:${store.contactEmail}`} className={`${isZoomed ? 'text-[1.15rem] mb-8' : 'text-[1.05rem] mb-6'} text-[#1a1a1a] dark:text-white font-[500] hover:underline`}>
             {store.contactEmail}
           </a>
           
@@ -80,19 +81,19 @@ export default function ContactMeApp() {
             
             {/* Github Pill */}
             <a href={store.contactGithub} target="_blank" rel="noreferrer" className={`flex items-center gap-2 ${isZoomed ? 'pl-4 pr-6 py-3' : 'pl-3 pr-4 py-2'} w-fit rounded-full bg-gray-200 dark:bg-white/5 text-gray-800 dark:text-gray-200 hover:bg-gray-300 dark:hover:bg-white/10 transition-colors duration-200`}>
-              <span className={`i-mdi:github ${isZoomed ? 'text-[1.8rem]' : 'text-[1.4rem]'} text-black dark:text-white`}></span>
+              <FaGithub className={`${isZoomed ? 'text-[1.5rem]' : 'text-[1.3rem]'} text-black dark:text-white`} />
               <span className={`font-[600] ${isZoomed ? 'text-[1.1rem]' : 'text-[0.95rem]'}`}>Github</span>
             </a>
             
             {/* Phone Pill */}
             <a href={`tel:${store.contactPhone.replace(/\s+/g, '')}`} className={`flex items-center gap-2 ${isZoomed ? 'pl-4 pr-6 py-3' : 'pl-3 pr-4 py-2'} w-fit rounded-full bg-gray-200 dark:bg-white/5 text-gray-800 dark:text-gray-200 hover:bg-gray-300 dark:hover:bg-white/10 transition-colors duration-200`}>
-              <span className={`i-mdi:phone ${isZoomed ? 'text-[1.8rem]' : 'text-[1.4rem]'} text-black dark:text-white`}></span>
+              <FaPhoneAlt className={`${isZoomed ? 'text-[1.15rem]' : 'text-[0.95rem]'} text-black dark:text-white`} />
               <span className={`font-[600] ${isZoomed ? 'text-[1.1rem]' : 'text-[0.9rem]'} truncate`}>{store.contactPhone}</span>
             </a>
             
             {/* LinkedIn Pill */}
             <a href={store.contactLinkedin} target="_blank" rel="noreferrer" className={`flex items-center gap-2 ${isZoomed ? 'pl-4 pr-6 py-3' : 'pl-3 pr-4 py-2'} w-fit rounded-full bg-gray-200 dark:bg-white/5 text-gray-800 dark:text-gray-200 hover:bg-gray-300 dark:hover:bg-white/10 transition-colors duration-200`}>
-              <span className={`i-mdi:linkedin ${isZoomed ? 'text-[1.8rem]' : 'text-[1.4rem]'} text-black dark:text-white`}></span>
+              <FaLinkedin className={`${isZoomed ? 'text-[1.5rem]' : 'text-[1.3rem]'} text-black dark:text-white`} />
               <span className={`font-[600] ${isZoomed ? 'text-[1.1rem]' : 'text-[0.95rem]'}`}>LinkedIn</span>
             </a>
             
