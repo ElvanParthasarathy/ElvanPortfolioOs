@@ -68,8 +68,6 @@ export default defineConfig({
         'src/**/*.{js,ts,jsx,tsx}',
       ],
       exclude: [
-        'src/portfolio/**',
-        '**/portfolio/**',
         '**/win11React-master/**'
       ],
     },
