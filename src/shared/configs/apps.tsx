@@ -6,6 +6,7 @@ import NeramStudent from "~/features/projects/NeramStudent";
 import NeramAdmin from "~/features/projects/NeramAdmin";
 import ElvanLegacy from "~/features/projects/ElvanLegacy";
 import Elvan from "~/features/projects/Elvan";
+import Neram from "~/features/projects/Neram";
 import FileManager from "~/features/system-apps/FileManager";
 import MyFilesMobile from "~/features/system-apps/MyFilesMobile";
 import Settings from "~/features/system-apps/Settings";
