@@ -7,39 +7,27 @@ import { MdSearch, MdTune, MdMoreVert, MdChevronLeft } from "react-icons/md";
 import { SFDocumentFill, SFPhotoFill, SFAppleTerminalFill, SFTrashFill } from 'sf-symbols-lib';
 
 // Import all sub-apps for in-app inline rendering on mobile
-import LegacyPortfolio from "~/features/projects/LegacyPortfolio";
-import NeramLegacyV1 from "~/features/projects/NeramLegacyV1";
-import NeramStudent from "~/features/projects/NeramStudent";
-import NeramAdmin from "~/features/projects/NeramAdmin";
-import ElvanLegacy from "~/features/projects/ElvanLegacy";
-import Elvan from "~/features/projects/Elvan";
+
 import ResumeApp from "~/features/portfolio/Resume";
 import AboutMeApp from "~/features/portfolio/AboutMe";
 import LanguagesKnownApp from "~/features/portfolio/LanguagesKnown";
 import EducationApp from "~/features/portfolio/Education";
 import MeImageApp from "~/features/portfolio/MeImage";
 import ContactMeApp from "~/features/portfolio/ContactMe";
-import NeramLegacyV2 from "~/features/projects/Neram";
 
 const defaultMockFiles = {
   "Applications": [
     { id: "portfolio", name: "Portfolio", type: "file", icon: "app" },
   ],
   "Neram": [
-    { id: "neram-student", appId: "neram-student", name: "Neram Student", type: "app" },
-    { id: "neram-admin", appId: "neram-admin", name: "Neram Admin", type: "app" },
     { id: "older-versions", name: "Older versions", type: "folder", icon: "folder" },
   ],
   "Older versions": [
-    { id: "neram-legacy-v1", appId: "neram-legacy-v1", name: "Neram Legacy V1", type: "app" },
-    { id: "neram", appId: "neram", name: "Neram Legacy V2", type: "app" },
   ],
   "Elvan Navil": [
-    { id: "navil-app", appId: "elvan", name: "Navil", type: "app" },
     { id: "elvan-old-version", name: "Old version", type: "folder", icon: "folder" }
   ],
   "Old version": [
-    { id: "elvan-legacy", appId: "elvan-legacy", name: "Navil Legacy", type: "app" }
   ],
   "Creations": [
     { id: "neram-folder", name: "Neram", type: "folder", icon: "folder" },
@@ -57,12 +45,7 @@ const defaultMockFiles = {
   "Resume": [
     { id: "my-resume", name: "Resume.pdf", type: "resume", icon: "pdf" }
   ],
-  "Trash": [
-    { id: "portfolio-legacy-trash", appId: "portfolio", name: "Portfolio Legacy", type: "app" },
-    { id: "neram-legacy-v1-trash", appId: "neram-legacy-v1", name: "Neram Legacy V1", type: "app" },
-    { id: "neram-trash", appId: "neram", name: "Neram Legacy V2", type: "app" },
-    { id: "elvan-legacy-trash", appId: "elvan-legacy", name: "Navil Legacy", type: "app" }
-  ],
+  "Trash": [],
 };
 
 export const MacFolderIcon = ({ type = "folder", className }: { type?: string, className?: string }) => {
@@ -228,20 +211,6 @@ export default function MyFilesMobile() {
     } else if (item.type === 'app') {
       if (item.appId === 'contact-me') {
         previewComponent = <ContactMeApp />;
-      } else if (item.appId === 'neram-student') {
-        previewComponent = <NeramStudent />;
-      } else if (item.appId === 'neram-admin') {
-        previewComponent = <NeramAdmin />;
-      } else if (item.appId === 'neram-legacy-v1') {
-        previewComponent = <NeramLegacyV1 />;
-      } else if (item.appId === 'neram') {
-        previewComponent = <NeramLegacyV2 />;
-      } else if (item.appId === 'elvan') {
-        previewComponent = <Elvan />;
-      } else if (item.appId === 'elvan-legacy') {
-        previewComponent = <ElvanLegacy />;
-      } else if (item.appId === 'portfolio') {
-        previewComponent = <LegacyPortfolio />;
       } else {
         previewComponent = <div className="p-4 text-center text-gray-500">App {item.name} not supported in-app</div>;
       }
