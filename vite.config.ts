@@ -12,7 +12,7 @@ export default defineConfig({
     autoImport({
       imports: ["react"],
       dts: "src/auto-imports.d.ts",
-      dirs: ["src/hooks", "src/stores", "src/components/**"]
+      dirs: ["src/shared/hooks", "src/shared/stores", "src/features/**", "src/core/**"]
     })
   ],
   resolve: {
