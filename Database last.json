@@ -1,0 +1,249 @@
+{
+  "portfolio": {
+    "contactMe": {
+      "contactEmail": "jaiprakashpartha@gmail.com",
+      "contactGithub": "https://github.com/elvanparthasarathy",
+      "contactLinkedin": "https://linkedin.com/in/jaiprakashpartha",
+      "contactPhone": "+91 93451 28797",
+      "contactText": "Open to new opportunities and interesting conversations."
+    },
+    "fileManager": {
+      "files": {
+        "cert_ccna__intro_to_networks": {
+          "content": "Cisco",
+          "id": "cert_ccna__intro_to_networks",
+          "link": "https://www.credly.com/badges/c73c4745-0daf-46d6-b51f-181dea752bc8/linked_in_profile",
+          "name": "CCNA: Intro to Networks",
+          "openExternal": true,
+          "parentId": "folder_1779999827168",
+          "type": "pdf"
+        },
+        "cert_machine_learning__ml": {
+          "content": "NPTEL",
+          "id": "cert_machine_learning__ml",
+          "link": "https://drive.google.com/file/d/1C57RlWN2tWtFbLzC6GGDBgB3_HZMYcgf/view?usp=drive_link",
+          "name": "Machine Learning, ML",
+          "openExternal": false,
+          "parentId": "cert_folder_item-1779972195820",
+          "type": "pdf"
+        },
+        "cert_mongodb_basics": {
+          "content": "MongoDB",
+          "id": "cert_mongodb_basics",
+          "link": "https://www.credly.com/badges/33d721f0-a03a-4648-af39-95f4f624b3d8/linked_in_profile",
+          "name": "MongoDB Basics",
+          "openExternal": true,
+          "parentId": "folder_1779999840448",
+          "type": "pdf"
+        },
+        "cert_sensor_technologies": {
+          "content": "NPTEL",
+          "id": "cert_sensor_technologies",
+          "link": "https://drive.google.com/file/d/1xVT-dH4xhi2Khc5eLRCTwpd50cYJG-s0/view?usp=drive_link",
+          "name": "Sensor Technologies",
+          "openExternal": false,
+          "parentId": "cert_folder_item-1779972195820",
+          "type": "pdf"
+        },
+        "cert_soft_skills___personality": {
+          "content": "NPTEL",
+          "id": "cert_soft_skills___personality",
+          "link": "https://drive.google.com/file/d/1rLMtnhopmPYNfygQayo3-d5N1s2I4M1y/view?usp=drive_link",
+          "name": "Soft Skills & Personality",
+          "openExternal": false,
+          "parentId": "cert_folder_item-1779972195820",
+          "type": "pdf"
+        },
+        "cert_the_science_of_happiness": {
+          "content": "NPTEL",
+          "id": "cert_the_science_of_happiness",
+          "link": "https://drive.google.com/file/d/17cpDNSRIlbiJmno72gDz9SA7cCu0_S5z/view?usp=drive_link",
+          "name": "The Science of Happiness and Wellbeing",
+          "openExternal": false,
+          "parentId": "cert_folder_item-1779972195820",
+          "type": "pdf"
+        },
+        "file_1779999905800": {
+          "id": "file_1779999905800",
+          "link": "https://drive.google.com/file/d/1z1SlZcwPMVXmbTbF6pFaKEFNNO7DmbFO/view?usp=drive_link",
+          "name": "Communicating to Succeed",
+          "openExternal": false,
+          "parentId": "folder_1779999880985",
+          "type": "pdf"
+        },
+        "file_1779999927430": {
+          "id": "file_1779999927430",
+          "link": "https://drive.google.com/file/d/1c75M3QFQxiMhJqUIxy15wzp64eOmyV4W/view?usp=drive_link",
+          "name": "Programming Using C++",
+          "openExternal": false,
+          "parentId": "folder_1779999880985",
+          "type": "pdf"
+        },
+        "file_1780000219377": {
+          "id": "file_1780000219377",
+          "link": "https://drive.google.com/file/d/1DEuUeT9CmCybjg3CKnAy42tIlDpdFdtO/view?usp=drive_link",
+          "name": "Anna University Startup cafe",
+          "openExternal": false,
+          "parentId": "folder_1780000003582",
+          "type": "pdf"
+        },
+        "file_1780000245544": {
+          "id": "file_1780000245544",
+          "link": "https://drive.google.com/file/d/1nNoXyH8dGJx8xIMp2N3zLq0ybHxAhSfa/view?usp=drive_link",
+          "name": "Cognebula 2k25 Velammal",
+          "openExternal": false,
+          "parentId": "folder_1780000003582",
+          "type": "pdf"
+        },
+        "file_1780000264741": {
+          "id": "file_1780000264741",
+          "link": "https://drive.google.com/file/d/14C5wBLjUghFNJzzu481G1KJfidjUqrOM/view?usp=drive_link",
+          "name": "Coloumb 2k25 REC 2nd Prize Paper Presentation",
+          "openExternal": false,
+          "parentId": "folder_1780000003582",
+          "type": "pdf"
+        },
+        "file_1780000285647": {
+          "id": "file_1780000285647",
+          "link": "https://drive.google.com/file/d/1qMqhAviEd1gyCdesZADEcrPKY9nWORJw/view?usp=drive_link",
+          "name": "KalaQuest IIT Madras",
+          "openExternal": false,
+          "parentId": "folder_1780000003582",
+          "type": "pdf"
+        },
+        "file_1780000348238": {
+          "id": "file_1780000348238",
+          "link": "https://drive.google.com/file/d/1-bztAm54z2BrB6xCM22fAIlN4U6QYpaO/view?usp=drive_link",
+          "name": "ARTC-23 National Conference Paper Presentation",
+          "openExternal": false,
+          "parentId": "folder_1780000003582",
+          "type": "pdf"
+        },
+        "file_1780000392286": {
+          "id": "file_1780000392286",
+          "link": "https://drive.google.com/file/d/1V6dsIVyb5_6xfkf-BmSewqxQmQbInkUU/view?usp=drive_link",
+          "name": "Big Prototype Challenge RMD",
+          "openExternal": false,
+          "orientation": "vertical",
+          "parentId": "folder_1780000003582",
+          "type": "pdf"
+        },
+        "file_1780000412255": {
+          "id": "file_1780000412255",
+          "link": "https://drive.google.com/file/d/1DnFCEKUpP-varKMKIVc1Is4pW8d_xbQO/view?usp=drive_link",
+          "name": "RMD Technical Debate",
+          "openExternal": false,
+          "orientation": "vertical",
+          "parentId": "folder_1780000003582",
+          "type": "pdf"
+        },
+        "file_1780002755944": {
+          "id": "file_1780002755944",
+          "link": "https://drive.google.com/file/d/1MinwhbXoUg9KYzU04hVrD68L5HqsSeov/view?usp=drive_link",
+          "name": "Sri Lakshmisaraswathi Textiles Arni",
+          "openExternal": false,
+          "orientation": "vertical",
+          "parentId": "folder_1780002706699",
+          "type": "pdf"
+        },
+        "file_1780002819455": {
+          "id": "file_1780002819455",
+          "link": "https://drive.google.com/file/d/1Wb-4Fmu_ttcT6OihQtIJTDFdNdfk1kjP/view?usp=drive_link",
+          "name": "Voltech Manufacturing Company Irumanthangal",
+          "openExternal": false,
+          "orientation": "vertical",
+          "parentId": "folder_1780002706699",
+          "type": "pdf"
+        },
+        "internships": {
+          "content": "<h3><strong style=\"font-weight: 700;\">Sri Lakshmi Saraswathi Textiles (Arni) Ltd</strong></h3><p><strong style=\"font-weight: 700;\">Student Intern | June 2025</strong></p><p>Gained industrial exposure to textile manufacturing and operational workflows.</p><h3><strong style=\"font-weight: 700;\">Voltech Manufacturing Company Pvt. Ltd.</strong></h3><p><strong style=\"font-weight: 700;\">Student Intern | Dec 2024</strong></p><p>Gained practical exposure to component testing and industrial processes.</p>",
+          "id": "internships",
+          "isProtected": true,
+          "name": "Internships.txt",
+          "parentId": "root",
+          "type": "text"
+        },
+        "papers": {
+          "content": "<ul><li><p><strong style=\"font-weight: 700;\">COULOMB 2025 — 2nd Prize (March 2025)</strong><br>Rajalakshmi Engineering College | National Level Technical Symposium<br><strong style=\"font-weight: 700;\">Presented paper:</strong> 'Piezoelectric Material-Based Instant Charging System for EVs'.</p></li><li><p><strong style=\"font-weight: 700;\">KalaQuest: Preserving Legacies — E-Summit'25, IIT Madras (February 2025)</strong><br>Business Pitch Participant;<br>Presented a model to revive endangered Indian crafts after qualifying in online rounds.</p></li><li><p><strong style=\"font-weight: 700;\">ARTC-23 National Conference (September 2023)</strong><br>Tirunelveli Dakshina Mara Nadar Sangam College<br><strong style=\"font-weight: 700;\">Presented paper:</strong> 'Electric Vehicles: Pioneering a World of Sustainable Transportation'.</p></li></ul><p></p>",
+          "id": "papers",
+          "isProtected": true,
+          "name": "Papers & Presentations.txt",
+          "parentId": "root",
+          "type": "text"
+        },
+        "skills": {
+          "content": "<ul><li><p><strong style=\"font-weight: 700;\">Core Electronics &amp; Hardware</strong><br>Analog &amp; Digital Electronics, Circuit Diagrams, PCB Basics, Sensors &amp; Actuators</p></li></ul><ul><li><p><strong style=\"font-weight: 700;\">Firmware &amp; Embedded</strong><br>Microcontrollers (Basics), Embedded C (Basics), IoT Fundamentals, I2C / SPI / UART (Basics)</p></li></ul><ul><li><p><strong style=\"font-weight: 700;\">Networking</strong><br>Computer Networks, CCNA Concepts, Routing &amp; Switching</p></li></ul><ul><li><p><strong style=\"font-weight: 700;\">Programming &amp; Databases</strong><br>C++ (Basics), Java (Basics), MongoDB, SQL, DBMS Fundamentals</p></li></ul><ul><li><p><strong style=\"font-weight: 700;\">Software &amp; Tools</strong><br>Antigravity IDE, VS Code, MS Office, Adobe Illustrator, Canva, DaVinci Resolve ChatGPT, Google Gemini</p></li></ul><ul><li><p><strong style=\"font-weight: 700;\">Professional</strong><br>Technical Writing, Team Collaboration, Problem Solving, Vibe Coding, AI Tools</p></li></ul><p></p>",
+          "id": "skills",
+          "isProtected": true,
+          "name": "Skills.txt",
+          "parentId": "root",
+          "type": "text"
+        },
+        "workshops": {
+          "content": "<ul><li><p><strong style=\"font-weight: 700;\">COGNEBULA '25 (Feb 2025)</strong><br>Technical Symposium Participant, Velammal Engineering College</p></li><li><p><strong style=\"font-weight: 700;\">Big Prototype Challenge (Feb 2025)</strong><br>R.M.D. Engineering College</p></li><li><p><strong style=\"font-weight: 700;\">Design Thinking Workshop (Apr 2024)</strong> <br>RUSA 2.0 Startup Café, CED – Anna University </p></li></ul><p></p>",
+          "id": "workshops",
+          "isProtected": true,
+          "name": "Workshops & Events.txt",
+          "parentId": "root",
+          "type": "text"
+        }
+      },
+      "folders": {
+        "cert_folder_item-1779972195820": {
+          "id": "cert_folder_item-1779972195820",
+          "name": "NPTEL",
+          "parentId": "folder_1779999963678",
+          "viewMode": "grid"
+        },
+        "certifications": {
+          "id": "certifications",
+          "isProtected": true,
+          "name": "Certifications",
+          "parentId": "root"
+        },
+        "folder_1779999827168": {
+          "id": "folder_1779999827168",
+          "name": "Cisco",
+          "parentId": "folder_1779999963678",
+          "viewMode": "grid"
+        },
+        "folder_1779999840448": {
+          "id": "folder_1779999840448",
+          "name": "MongoDB",
+          "parentId": "folder_1779999963678",
+          "viewMode": "grid"
+        },
+        "folder_1779999880985": {
+          "id": "folder_1779999880985",
+          "name": "Infosys Springboard",
+          "parentId": "folder_1779999963678",
+          "viewMode": "grid"
+        },
+        "folder_1779999963678": {
+          "id": "folder_1779999963678",
+          "name": "Course Certifications",
+          "parentId": "certifications"
+        },
+        "folder_1780000003582": {
+          "id": "folder_1780000003582",
+          "name": "Events and Symposiums",
+          "parentId": "certifications"
+        },
+        "folder_1780002706699": {
+          "id": "folder_1780002706699",
+          "name": "Internships",
+          "parentId": "certifications",
+          "viewMode": "list"
+        }
+      }
+    },
+    "settings": {
+      "aboutMeDocPhotoLink": "https://drive.google.com/file/d/16rgIGFd-OCOGowdUtoGMF1HXvsE1jDgX/view?usp=drive_link",
+      "aboutMeLink": "https://drive.google.com/file/d/1l1ipwt2Mam3IgFI6ybM-wWbTPAOwASdT/view?usp=drive_link",
+      "aboutMeText": "<h2>Who I Am</h2><p>Hi, I’m <strong style=\"font-weight: 700;\">Jaiprakash</strong> — an Electronics &amp; Communication Engineering student who learns by exploring and experimenting.</p><p><br><em><strong style=\"font-weight: 700;\">I like noticing everyday things and wondering,</strong></em><br><em><strong style=\"font-weight: 700;\">“Why is it like this? What if it could be different?”</strong></em><br><br>Curiosity is what drives me — discovering new possibilities in normal things and seeing them from a fresh angle.<br><br>This portfolio highlights who I am — my skills, achievements, and the experience I gain as I continue to grow and stay open to new ideas.<br><br><strong style=\"font-weight: 700;\">Every idea begins with a simple question — why not?</strong></p>",
+      "educationText": "<ul><li><p><strong style=\"font-weight: 700;\">B.E. Electronics &amp; Communication Engineering</strong><br>R.M.D. Engineering College, Chennai | Anna University <br><span data-type=\"subtitle-non-italic\" style=\"color: var(--text-muted); opacity: 0.8; font-weight: 400;\">2023 – 2027 (Pursuing)</span> </p></li><li><p><strong style=\"font-weight: 700;\">HSC (12th Grade)</strong><br>AIM Matric Hr. Sec. School, Arani<br><span data-type=\"subtitle-non-italic\" style=\"color: var(--text-muted); opacity: 0.8; font-weight: 400;\">Completed 2023 </span></p></li><li><p><strong style=\"font-weight: 700;\">SSLC (10th Grade)</strong><br>AIM Matric Hr. Sec. School, Arani<br><span data-type=\"subtitle-non-italic\" style=\"color: var(--text-muted); opacity: 0.8; font-weight: 400;\">Completed 2021</span></p></li></ul><p></p>",
+      "languagesKnownText": "<p><strong style=\"font-weight: 700;\">Tamil - </strong><span data-type=\"subtitle-non-italic\" style=\"color: var(--text-muted); opacity: 0.8; font-weight: 400;\">Native proficiency</span></p><p><strong style=\"font-weight: 700;\">English -</strong> <span data-type=\"subtitle-non-italic\" style=\"color: var(--text-muted); opacity: 0.8; font-weight: 400;\">Working proficiency</span></p><p><strong style=\"font-weight: 700;\">Malayalam -<span data-type=\"subtitle\" style=\"color: var(--text-muted); font-style: italic; opacity: 0.8; font-weight: 400;\"> </span></strong><span data-type=\"subtitle-non-italic\" style=\"color: var(--text-muted); opacity: 0.8; font-weight: 400;\">Elementary Proficiency</span></p><p><strong style=\"font-weight: 700;\">Japanese -<span data-type=\"subtitle\" style=\"color: var(--text-muted); font-style: italic; opacity: 0.8; font-weight: 400;\"> </span></strong><span data-type=\"subtitle-non-italic\" style=\"color: var(--text-muted); opacity: 0.8; font-weight: 400;\">Basic Hiragana Katakana</span></p>",
+      "resumeLink": "https://drive.google.com/file/d/1KFvJZITaC8OYhJAtiOq9EUg9naiKD4IS/view?usp=drive_link"
+    }
+  }
+}
