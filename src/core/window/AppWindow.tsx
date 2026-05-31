@@ -463,7 +463,7 @@ const Window = (props: WindowProps) => {
       style={{
         zIndex: props.z,
         transition: (!isDragging && !isResizing) ? "width 0.3s cubic-bezier(0.2, 0, 0, 1), height 0.3s cubic-bezier(0.2, 0, 0, 1), transform 0.3s cubic-bezier(0.2, 0, 0, 1)" : "none",
-        willChange: "width, height, transform",
+        willChange: "auto",
         maxHeight: props.max ? 'none' : maxAvailableHeight,
         maxWidth: props.max ? 'none' : winWidth
       }}
