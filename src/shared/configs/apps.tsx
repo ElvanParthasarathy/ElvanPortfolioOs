@@ -204,7 +204,7 @@ const apps: AppsData[] = [
     minHeight: 400,
     show: false,
     max: true,
-    img: "img/icons/portfolio_legacy.svg",
+    img: "img/ui/logo.svg",
     bgClassName: "bg-[#F5F5F7]",
     forceLightMode: true,
     content: <LegacyPortfolio />,

@@ -14,7 +14,6 @@ import MyFilesMobile from '~/features/system-apps/MyFilesMobile';
 import { SFInfoCircleFill, SFDocumentFill, SFPersonCropCircleFill } from 'sf-symbols-lib';
 
 const ALLOWED_MOBILE_APPS = [
-  "chrome",
   "neram-student",
   "neram-admin",
   "resume",

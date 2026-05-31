@@ -38,7 +38,7 @@ export default function LegacyPortfolio() {
             className="absolute inset-0 z-50 flex items-center justify-center bg-[#F5F5F7] dark:bg-[#121212]"
           >
             <motion.img
-              src="/img/icons/portfolio_legacy.svg"
+              src="/img/ui/logo.svg"
               alt=""
               className="w-20 h-20 object-contain drop-shadow-md"
               initial={{ scale: 0.8, opacity: 0 }}
