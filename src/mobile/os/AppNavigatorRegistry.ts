@@ -164,3 +164,7 @@ export const AppNavigatorRegistry = {
     });
   },
 };
+
+if (typeof window !== 'undefined') {
+  (window as any).AppNavigatorRegistry = AppNavigatorRegistry;
+}

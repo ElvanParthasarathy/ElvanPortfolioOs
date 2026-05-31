@@ -2,6 +2,7 @@ import React, { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { apps } from "~/shared/configs";
 import { useStore } from "~/shared/stores";
+import { AppNavigatorRegistry } from "~/mobile/os/AppNavigatorRegistry";
 import { getPortfolioSection } from "~/shared/services/firestoreService";
 import { MdSearch, MdTune, MdMoreVert, MdChevronLeft } from "react-icons/md";
 import { SFDocumentFill, SFPhotoFill, SFAppleTerminalFill, SFTrashFill } from 'sf-symbols-lib';
@@ -159,6 +160,58 @@ export default function MyFilesMobile() {
     window.addEventListener("MOBILE_FILE_MANAGER_GO_BACK", handleGoBack);
     return () => window.removeEventListener("MOBILE_FILE_MANAGER_GO_BACK", handleGoBack);
   }, [cdir]);
+
+  React.useEffect(() => {
+    AppNavigatorRegistry.setBackOverride("myfilesmobile", () => {
+      if (cdir.startsWith('_preview_')) {
+        const item = (window as any)._currentMobilePreviewItem;
+        if (item && item.type === 'app') {
+          const iframe = document.querySelector('iframe');
+          if (iframe && iframe.contentWindow) {
+            try {
+              // 1. Check if the iframe app uses AppNavigatorRegistry (React Router MemoryHistory apps)
+              const iframeRegistry = (iframe.contentWindow as any).AppNavigatorRegistry;
+              if (iframeRegistry) {
+                const handler = iframeRegistry.getBackHandler(item.appId);
+                if (handler) {
+                  const handled = handler();
+                  if (handled) return true;
+                }
+              }
+              
+              // 2. Fallback for hash-routed / browser-routed HTML apps
+              const loc = iframe.contentWindow.location;
+              const hash = loc.hash;
+              if (hash && hash !== '' && hash !== '#home' && hash !== '#/' && hash !== '#home-page') {
+                if (loc.pathname.includes('/legacy/')) {
+                  loc.hash = '#home';
+                  return true;
+                }
+                iframe.contentWindow.history.back();
+                return true;
+              }
+            } catch (e) {
+              console.error("[MyFilesMobile] Error handling back inside iframe:", e);
+            }
+          }
+        }
+        
+        navigate(-1);
+        return true;
+      }
+      
+      if (cdir !== "Browse") {
+        navigate(-1);
+        return true;
+      }
+      
+      return false; // Let OS handle going home / exiting My Files
+    });
+
+    return () => {
+      AppNavigatorRegistry.setBackOverride("myfilesmobile", undefined);
+    };
+  }, [cdir, navigate]);
 
   React.useEffect(() => {
     const targetRef = cdir === 'Browse' ? scrollRefBrowse : scrollRefFolder;
