@@ -250,8 +250,11 @@ function PhoneContent() {
   const isDark = useStore((state) => state.dark);
   
   // If the active app forces light mode, keep status bar text black even in dark mode
+  // If the active app forces dark mode, keep status bar text white even in light mode
   const isForceLightMode = activeAppId ? !!activeApp?.forceLightMode : false;
-  const statusBarTextClass = (isDark && !isForceLightMode) ? 'text-white' : 'text-black';
+  const isForceDarkMode = activeAppId ? !!activeApp?.forceDarkMode : false;
+  
+  const statusBarTextClass = (isForceDarkMode || (isDark && !isForceLightMode)) ? 'text-white' : 'text-black';
 
   return (
     <div data-mobile-viewport="true" className="flex-1 flex flex-col h-full overflow-hidden select-none relative">
