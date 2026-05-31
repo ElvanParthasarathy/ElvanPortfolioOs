@@ -40,53 +40,48 @@
     }
   ],
   "hotseatApps": [
-    "contacts",
-    "sms",
-    "browser",
-    "wechat"
+    "chrome",
+    "contact-me",
+    "myfilesmobile",
+    "about-me"
   ],
   "screen1": {
     "widgets": [],
     "pinnedApps": [
       {
-        "appId": "calculator",
+        "appId": "myfilesmobile",
         "cellX": 0,
-        "cellY": 4
+        "cellY": 0
       },
       {
-        "appId": "compass",
+        "appId": "chrome",
         "cellX": 1,
-        "cellY": 4
+        "cellY": 0
       },
       {
-        "appId": "notes",
+        "appId": "neram-student",
         "cellX": 2,
-        "cellY": 4
+        "cellY": 0
       },
       {
-        "appId": "file_manager",
+        "appId": "neram-admin",
         "cellX": 3,
-        "cellY": 4
+        "cellY": 0
       },
       {
-        "appId": "settings",
+        "appId": "resume",
         "cellX": 0,
-        "cellY": 5
+        "cellY": 1
       },
       {
-        "appId": "gallery",
+        "appId": "about-me",
         "cellX": 1,
-        "cellY": 5
+        "cellY": 1
       },
       {
-        "appId": "calendar",
+        "appId": "contact-me",
         "cellX": 2,
-        "cellY": 5
-      },
-      {
-        "appId": "clock",
-        "cellX": 3,
-        "cellY": 5
+        "cellY": 1
       }
     ]
   }

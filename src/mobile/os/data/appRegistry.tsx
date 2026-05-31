@@ -10,6 +10,8 @@ import { AppErrorBoundary } from '../components/AppErrorBoundary';
 import { AppLaunchSplash } from '../components/AppLaunchSplash';
 import desktopApps from '~/shared/configs/apps';
 
+import { SFInfoCircleFill, SFDocumentFill, SFPersonCropCircleFill } from 'sf-symbols-lib';
+
 const ALLOWED_MOBILE_APPS = [
   "myfilesmobile",
   "chrome",
@@ -24,27 +26,53 @@ const ALLOWED_MOBILE_APPS = [
 // Map desktop apps to mobile AppManifest
 export const APP_REGISTRY: AppManifest[] = desktopApps
   .filter((app) => ALLOWED_MOBILE_APPS.includes(app.id))
-  .map((app) => ({
-    id: app.id,
-    packageName: `com.portfolio.${app.id}`,
-    displayName: app.title,
-    displayNameEn: app.title,
-    version: '1.0.0',
-    versionCode: 1,
-    type: 'system',
-    // Ensure the image path is absolute from the root if it doesn't start with http or /
-    icon: (app.img.startsWith('http') || app.img.startsWith('/')) ? app.img : `/${app.img}`,
-    iconBackground: '#ffffff', // Default icon background
-    theme: {
-      colors: {
-        primary: '#007AFF',
-        background: app.bgClassName?.includes('dark:bg-[') ? '#1e1e1e' : '#ffffff',
-        textPrimary: '#000000',
-        textSecondary: '#666666',
-        statusBarForeground: 'dark',
-      }
-    },
-  }));
+  .map((app) => {
+    let icon: any = (app.img.startsWith('http') || app.img.startsWith('/')) ? app.img : `/${app.img}`;
+    let iconBackground = '#ffffff';
+    let iconForeground = '#ffffff';
+
+    if (app.id === 'about-me') {
+      icon = SFInfoCircleFill;
+      iconBackground = 'transparent';
+      iconForeground = '#007AFF'; // iOS Blue
+    } else if (app.id === 'resume') {
+      icon = (props: any) => (
+        <div style={{ width: props.size, height: props.size, borderRadius: '50%', backgroundColor: 'rgba(52, 199, 89, 0.2)', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+          <SFDocumentFill size={Math.round(props.size * 0.55)} color="#34C759" />
+        </div>
+      );
+      iconBackground = 'transparent';
+      iconForeground = 'transparent';
+    } else if (app.id === 'contact-me') {
+      icon = SFPersonCropCircleFill;
+      iconBackground = 'transparent';
+      iconForeground = '#FF3B30'; // iOS Red
+    } else {
+      iconForeground = '#000000'; // Default black for other apps if background is white
+    }
+
+    return {
+      id: app.id,
+      packageName: `com.portfolio.${app.id}`,
+      displayName: app.title,
+      displayNameEn: app.title,
+      version: '1.0.0',
+      versionCode: 1,
+      type: 'system',
+      icon,
+      iconBackground,
+      iconForeground,
+      theme: {
+        colors: {
+          primary: '#007AFF',
+          background: app.bgClassName?.includes('dark:bg-[') ? '#1e1e1e' : '#ffffff',
+          textPrimary: '#000000',
+          textSecondary: '#666666',
+          statusBarForeground: 'dark',
+        }
+      },
+    };
+  });
 
 export const AppLoadingFallback = () => (
   <div className="h-full w-full bg-white flex flex-col items-center justify-center gap-3">

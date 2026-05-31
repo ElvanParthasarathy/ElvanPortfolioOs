@@ -371,12 +371,21 @@ export function resolveDataTimestamp(raw: string | number): number {
     return parseToTimestamp(s) || _bootTime;
 }
 
-/**
- * Format time for display (HH:MM)
- */
 export function formatTime(): string {
     const d = getDate();
     return `${d.getHours().toString().padStart(2, '0')}:${d.getMinutes().toString().padStart(2, '0')}`;
+}
+
+/**
+ * Format time for display (12-hour, e.g., 1:30 PM)
+ */
+export function formatTime12(): string {
+    const d = getDate();
+    let hours = d.getHours();
+    const ampm = hours >= 12 ? 'PM' : 'AM';
+    hours = hours % 12;
+    hours = hours ? hours : 12; // the hour '0' should be '12'
+    return `${hours.toString().padStart(2, '0')}:${d.getMinutes().toString().padStart(2, '0')} ${ampm}`;
 }
 
 function getIntlLocale(): string {

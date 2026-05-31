@@ -6,8 +6,6 @@ export const SHADE_WHEEL_SWITCH_THRESHOLD_PX = 56;
 export const SHADE_PANEL_GESTURE_IGNORE_SELECTOR = '[data-shade-slider="true"]';
 
 export function getAdjacentShadeKind(kind: ShadePanelKind, direction: 'previous' | 'next'): ShadePanelKind | null {
-  if (kind === 'notifications' && direction === 'next') return 'control';
-  if (kind === 'control' && direction === 'previous') return 'notifications';
   return null;
 }
 

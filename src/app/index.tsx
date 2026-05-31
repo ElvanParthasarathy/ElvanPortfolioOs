@@ -135,6 +135,13 @@ function AdminOS() {
 
 export default function App() {
   const { dark } = useStore();
+  const [isMobile, setIsMobile] = useState(window.innerWidth < 768);
+
+  React.useEffect(() => {
+    const handleResize = () => setIsMobile(window.innerWidth < 768);
+    window.addEventListener('resize', handleResize);
+    return () => window.removeEventListener('resize', handleResize);
+  }, []);
 
   React.useEffect(() => {
     if (dark) {
@@ -146,7 +153,7 @@ export default function App() {
 
   return (
     <Routes>
-      <Route path="/" element={<MainOS />} />
+      <Route path="/" element={isMobile ? <MobileSimulator /> : <MainOS />} />
       <Route path="/mobile/*" element={<MobileSimulator />} />
       <Route path="/nirvaagi" element={<NirvaagiLogin />} />
       <Route path="/nirvaagi/login" element={<NirvaagiLogin />} />

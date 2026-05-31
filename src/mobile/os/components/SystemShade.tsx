@@ -52,7 +52,89 @@ import {
   Wifi,
   BatteryMedium,
   Zap,
+  RefreshCcw,
+  Flashlight,
+  Smartphone,
+  LayoutDashboard,
+  Home,
+  Power,
+  Pen,
+  VolumeX,
 } from 'lucide-react';
+import { Slider as MuiSlider, Box, ButtonBase, SvgIcon } from "@mui/material";
+import { 
+  Fullscreen as FullscreenIcon, 
+  FullscreenExit as FullscreenExitIcon, 
+  PowerSettingsNew as PowerSettingsNewIcon,
+  MusicNote as MusicIcon,
+  MusicOff as MusicOffIcon,
+  Lock as MuiLockIcon,
+  NightsStay as NightsStayIcon,
+  RestartAlt as RestartAltIcon,
+  Close as CloseIcon
+} from '@mui/icons-material';
+import { 
+  IoMoon, 
+  IoSunny, 
+  IoVolumeHigh,
+  IoVolumeMute
+} from "react-icons/io5";
+import "./SystemShade.css";
+
+const WifiOnIcon = (props: any) => (
+  <SvgIcon viewBox="0 -960 960 960" {...props}>
+    <path d="M409-149q-29-29-29-71t29-71q29-29 71-29t71 29q29 29 29 71t-29 71q-29 29-71 29t-71-29ZM254-346l-84-86q59-59 138.5-93.5T480-560q92 0 171.5 35T790-430l-84 84q-44-44-102-69t-124-25q-66 0-124 25t-102 69ZM84-516 0-600q92-94 215-147t265-53q142 0 265 53t215 147l-84 84q-77-77-178.5-120.5T480-680q-116 0-217.5 43.5T84-516Z" />
+  </SvgIcon>
+);
+
+const BluetoothCustomIcon = (props: any) => (
+  <SvgIcon viewBox="0 0 512.089 512.089" {...props}>
+    <g transform="translate(0 -1)">
+      <path d="M398.943,355.53l-118.182-98.485l118.182-98.485c11.165-9.304,11.165-26.453,0-35.757L259.307,6.439 c-15.158-12.632-38.172-1.853-38.172,17.879v176.542l-76.635-76.635c-9.089-9.089-23.824-9.089-32.913,0s-9.089,23.824,0,32.913 l99.907,99.907l-99.907,99.907c-9.089,9.089-9.089,23.824,0,32.913s23.824,9.089,32.913,0l76.635-76.635v176.542 c0,19.732,23.013,30.51,38.172,17.879l139.636-116.364C410.109,381.982,410.109,364.834,398.943,355.53z M267.681,74.005 l80.01,66.675l-80.01,66.675V74.005z M267.681,440.083V306.733l80.01,66.675L267.681,440.083z" />
+    </g>
+  </SvgIcon>
+);
+
+const QuickBtn = ({ 
+  active, 
+  onClick, 
+  Icon, 
+  title, 
+  subtitle,
+  disabled = false,
+  iconHasBg = false,
+  size = 'normal'
+}: { 
+  active: boolean, 
+  onClick: (e?: any) => void, 
+  Icon: React.ElementType,
+  title: React.ReactNode, 
+  subtitle?: string,
+  disabled?: boolean,
+  iconHasBg?: boolean,
+  size?: 'normal' | 'large'
+}) => (
+  <ButtonBase 
+    className={`mobile-quickBtn ${active ? 'mobile-quickBtnActive' : ''} ${disabled ? 'disabled' : ''} ${size === 'large' ? 'mobile-quickBtnLarge' : ''}`} 
+    onClick={disabled ? undefined : onClick}
+    disabled={disabled}
+    sx={{ 
+      borderRadius: '9999px', 
+      fontFamily: 'inherit', 
+      justifyContent: 'flex-start',
+      padding: size === 'large' ? '12px' : '8px',
+      width: '100%'
+    }}
+  >
+    <div className={`mobile-quickIconContainer ${iconHasBg ? 'hasBg' : ''}`}>
+      <Icon sx={{ fontSize: iconHasBg ? 14 : (size === 'large' ? 24 : 18) }} />
+    </div>
+    <div className="mobile-quickTextContainer" style={{ textAlign: 'left' }}>
+      <span className="mobile-quickTitle">{title}</span>
+      {subtitle && <span className="mobile-quickSubtitle">{subtitle}</span>}
+    </div>
+  </ButtonBase>
+);
 
 function formatShadeDate(d: Date, locale: Locale): string {
   if (locale === 'en') {
@@ -134,13 +216,12 @@ function getWifiTileVisual(enabled: boolean, ssid: string | undefined, locale: L
     subtitleClassName: 'text-black/45',
   };
 }
-
-function getMobileDataTileVisual(enabled: boolean, carrier: string, locale: Locale): ConnectivityTileVisual {
+function getBluetoothTileVisual(enabled: boolean, locale: Locale): ConnectivityTileVisual {
   if (!enabled) {
     return {
       tileClassName: connectivityTileInactiveClassName,
       iconSlotClassName: connectivityIconSlotClassName,
-      title: carrier,
+      title: shadeText(locale, '蓝牙', 'Bluetooth'),
       subtitle: shadeText(locale, '已关闭', 'Off'),
       iconClassName: 'text-white/85',
       titleClassName: 'text-white/85',
@@ -151,9 +232,9 @@ function getMobileDataTileVisual(enabled: boolean, carrier: string, locale: Loca
   return {
     tileClassName: connectivityTileActiveClassName,
     iconSlotClassName: connectivityIconSlotClassName,
-    title: carrier,
+    title: shadeText(locale, '蓝牙', 'Bluetooth'),
     subtitle: shadeText(locale, '已开启', 'On'),
-    iconClassName: 'text-emerald-500',
+    iconClassName: 'text-blue-500',
     titleClassName: 'text-black/90',
     subtitleClassName: 'text-black/45',
   };
@@ -347,136 +428,107 @@ const NfcGlyph: React.FC<{ active: boolean }> = ({ active }) => (
   <span className={`text-[18px] font-semibold ${active ? 'text-blue-500' : 'text-blue-300'}`}>N</span>
 );
 
-const CircleButton: React.FC<{
-  active?: boolean;
-  onClick?: () => void;
-  activeIconClassName?: string;
-  children: React.ReactNode;
-  ariaLabel: string;
-}> = ({ active = false, onClick, children, activeIconClassName, ariaLabel }) => {
-  const { themeService, version } = useTheme();
-  const themedBg = themeService.getShadeTileBackground(active ? 'active' : 'inactive');
-  return (
-    <button
-      type="button"
-      aria-label={ariaLabel}
-      className={`w-[60px] h-[60px] rounded-full flex items-center justify-center transition-transform active:scale-95 ${themedBg ? 'bg-transparent shadow-sm' : active ? 'bg-white/95 shadow-sm' : 'bg-black/25 backdrop-blur-2xl border border-white/10'
-        }`}
-      onClick={onClick}
-      style={
-        themedBg
-          ? { backgroundImage: `url(${themedBg})`, backgroundSize: '100% 100%', backgroundPosition: 'center', backgroundRepeat: 'no-repeat' }
-          : undefined
-      }
-    >
-      <div className={active ? (activeIconClassName ?? 'text-black') : 'text-white/85'}>
-        <span key={version}>{children}</span>
-      </div>
-    </button>
-  );
-};
 
-const VerticalSlider: React.FC<{
+
+interface SliderProps {
+  Icon: React.ElementType;
   value: number;
-  onChange: (v: number) => void;
-  icon: React.ReactNode;
-  iconClassName: string;
-}> = ({ value, onChange, icon, iconClassName }) => {
-  const trackRef = useRef<HTMLDivElement>(null);
-  const dragRef = useRef<{
-    pid: number;
-    active: boolean;
-    pointerType: string;
-    startY: number;
-    startValue: number;
-    h: number;
-    moved: boolean;
-  } | null>(null);
+  setValue: (value: number) => void;
+  muted?: boolean;
+}
 
-  const onPointerDown = (e: React.PointerEvent) => {
-    // System-like: press then swipe; tap alone does nothing.
-    const h = Math.max(1, (e.currentTarget as HTMLDivElement).getBoundingClientRect().height);
-    dragRef.current = {
-      pid: e.pointerId,
-      active: true,
-      pointerType: e.pointerType,
-      startY: e.clientY,
-      startValue: value,
-      h,
-      moved: false,
-    };
-    try {
-      (e.currentTarget as HTMLDivElement).setPointerCapture(e.pointerId);
-    } catch {
-      // ignore
-    }
-    // Prevent page/overlay from hijacking the gesture.
-    e.preventDefault?.();
-    e.stopPropagation?.();
-  };
-
-  const onPointerMove = (e: React.PointerEvent) => {
-    if (!dragRef.current?.active || dragRef.current.pid !== e.pointerId) return;
-    const s = dragRef.current;
-    const dy = e.clientY - s.startY;
-    if (!s.moved) {
-      // Small threshold to avoid treating tap jitter as swipe.
-      const SWIPE_START_PX = s.pointerType === 'mouse' ? 2 : 6;
-      if (Math.abs(dy) < SWIPE_START_PX) return;
-      s.moved = true;
-    }
-    e.preventDefault?.();
-    e.stopPropagation?.();
-    // Swipe up (clientY decreases) => increase value. 1:1 pixel follow.
-    const delta = (-dy / Math.max(1, s.h)) * 100;
-    const next = Math.max(0, Math.min(100, Math.round(s.startValue + delta)));
-    onChange(next);
-  };
-
-  const onPointerUp = (e: React.PointerEvent) => {
-    if (dragRef.current?.pid !== e.pointerId) return;
-    const s = dragRef.current;
-    if (s?.moved) {
-      // Ensure final position is applied (some environments may deliver sparse move events).
-      const dy = e.clientY - s.startY;
-      const delta = (-dy / Math.max(1, s.h)) * 100;
-      const next = Math.max(0, Math.min(100, Math.round(s.startValue + delta)));
-      onChange(next);
-    }
-    dragRef.current = null;
-  };
-
-  const TRACK_H = 160;
-  const ICON_SIZE = 22;
-  const PAD = 12;
-  const v = Math.max(0, Math.min(100, value));
-  const fillPx = (v / 100) * TRACK_H;
-  // Keep icon inside filled area; center it when fill is large enough.
-  let iconBottom = fillPx / 2 - ICON_SIZE / 2;
-  if (fillPx < ICON_SIZE + PAD * 2) {
-    iconBottom = PAD;
-  } else {
-    iconBottom = Math.max(PAD, Math.min(fillPx - ICON_SIZE - PAD, iconBottom));
-  }
-  const fillH = `${v}%`;
-
+const SliderComponent = ({ Icon, value, setValue, muted }: SliderProps) => {
+  const percent = ((value - 1) / 99) * 100;
+  
   return (
-    <div
-      data-shade-slider="true"
-      className="relative w-full h-[160px] rounded-[28px] overflow-hidden border border-white/10 backdrop-blur-2xl bg-gradient-to-b from-black/25 to-indigo-900/15 touch-none"
-      ref={trackRef}
-      onPointerDown={onPointerDown}
-      onPointerMove={onPointerMove}
-      onPointerUp={onPointerUp}
-      onPointerCancel={onPointerUp}
+    <Box 
+      sx={{ 
+        position: 'relative', 
+        display: 'flex', 
+        alignItems: 'center', 
+        flexGrow: 1, 
+        height: '60px',
+        cursor: 'pointer',
+        borderRadius: '30px',
+        transform: 'translateZ(0)',
+        padding: '6px',
+      }}
     >
-      <div className="absolute inset-x-0 bottom-0 bg-white/95 pointer-events-none" style={{ height: fillH }} />
-      <div className="absolute inset-x-0 flex justify-center pointer-events-none" style={{ bottom: `${iconBottom}px` }}>
-        <div className={`${iconClassName} pointer-events-none`}>
-          {icon}
+      {/* Inner Track Container */}
+      <div style={{
+        position: 'relative',
+        width: '100%',
+        height: '100%',
+        borderRadius: '24px',
+        overflow: 'hidden',
+        pointerEvents: 'none',
+        zIndex: 2,
+        backgroundColor: 'rgba(0, 0, 0, 0.15)',
+      }}>
+        {/* Background Icon (Grey/Dark) */}
+        <div style={{ 
+          position: 'absolute', left: 0, top: 0, bottom: 0, 
+          display: 'flex', alignItems: 'center', paddingLeft: '14px', zIndex: 1 
+        }}>
+          <Icon style={{ fontSize: 20, color: 'rgba(255,255,255,0.7)' }} />
+        </div>
+
+        {/* The Filled Track */}
+        <div style={{
+          position: 'absolute',
+          top: 0,
+          bottom: 0,
+          left: 0,
+          width: `${percent}%`,
+          backgroundColor: 'white',
+          zIndex: 2,
+        }} />
+
+        {/* The Custom Thumb */}
+        <div style={{
+          position: 'absolute',
+          top: 0,
+          bottom: 0,
+          left: `calc(${percent}% - 24px)`,
+          width: '48px',
+          height: '48px',
+          backgroundColor: 'white',
+          borderRadius: '50%',
+          zIndex: 3,
+        }} />
+
+        {/* Foreground Icon (Black, only visible over the white track) */}
+        <div style={{ 
+          position: 'absolute', left: 0, top: 0, bottom: 0, right: 0, 
+          display: 'flex', alignItems: 'center', paddingLeft: '14px',
+          clipPath: `inset(0 ${100 - percent}% 0 0)`,
+          zIndex: 4
+        }}>
+          <Icon style={{ fontSize: 20, color: 'black' }} />
         </div>
       </div>
-    </div>
+
+      {/* Invisible MUI Slider for interaction */}
+      <MuiSlider
+        min={1}
+        max={100}
+        value={value}
+        onChange={(_, v) => setValue(v as number)}
+        sx={{
+          position: 'absolute',
+          top: 0,
+          left: 0,
+          right: 0,
+          bottom: 0,
+          padding: 0,
+          margin: 0,
+          height: '60px',
+          width: '100%',
+          opacity: 0,
+          zIndex: 5,
+        }}
+      />
+    </Box>
   );
 };
 
@@ -492,6 +544,48 @@ const ControlCenterPanel: React.FC<{
   withBackground?: boolean;
 }> = ({ qs, wifiSsid, brightness, volume, onClose, onToggle, onSetBrightness, onSetVolume, withBackground = true }) => {
   const locale = useLocale();
+  const get12HrTime = () => {
+    const d = TimeService.getDate();
+    let hours = d.getHours();
+    hours = hours % 12;
+    hours = hours ? hours : 12;
+    return `${hours.toString().padStart(2, '0')}:${d.getMinutes().toString().padStart(2, '0')}`;
+  };
+
+  const [timeStr, setTimeStr] = useState(get12HrTime());
+  const [dateStr, setDateStr] = useState(`${TimeService.getDayOfWeek()}, ${TimeService.formatDate()}`);
+
+  useEffect(() => {
+    const timer = setInterval(() => {
+      setTimeStr(get12HrTime());
+      setDateStr(`${TimeService.getDayOfWeek()}, ${TimeService.formatDate()}`);
+    }, 1000);
+    return () => clearInterval(timer);
+  }, []);
+
+  const [isFullscreen, setIsFullscreen] = useState(false);
+  const [showPowerMenu, setShowPowerMenu] = useState(false);
+
+  useEffect(() => {
+    const handleFullscreenChange = () => {
+      setIsFullscreen(!!document.fullscreenElement);
+    };
+    document.addEventListener('fullscreenchange', handleFullscreenChange);
+    return () => document.removeEventListener('fullscreenchange', handleFullscreenChange);
+  }, []);
+
+  const toggleFullScreen = () => {
+    if (!document.fullscreenElement) {
+      document.documentElement.requestFullscreen().catch(err => {
+        console.error(`Error attempting to enable fullscreen: ${err.message}`);
+      });
+    } else {
+      if (document.exitFullscreen) {
+        document.exitFullscreen();
+      }
+    }
+  };
+
   const { themeService, version } = useTheme();
   const sbState = useSyncExternalStore(StatusBarService.subscribe, StatusBarService.getState);
   const batteryPct = Math.min(Math.max(sbState.batteryPercent, 0), 100);
@@ -583,6 +677,12 @@ const ControlCenterPanel: React.FC<{
     edit: locale === 'en' ? 'Edit' : '编辑',
     carrier: locale === 'en' ? 'China Unicom' : '中国联通',
     carrierHd: locale === 'en' ? 'China Telecom HD | China Unicom HD' : '中国电信HD | 中国联通HD',
+    mediaTitle: locale === 'en' ? 'Last played song...' : 'கடைசி பாட...',
+    mediaOutput: locale === 'en' ? 'Media output' : 'ஊடக வெளியீடு',
+    nearbyShare: locale === 'en' ? 'Nearby Share' : 'அருகாமையில்',
+    deviceControl: locale === 'en' ? 'Device control' : 'சாதன கட்டுப்பாடு',
+    smartView: locale === 'en' ? 'Smart View' : 'Smart View',
+    home: locale === 'en' ? 'Home' : 'இல்லம்',
   }), [locale]);
 
   const getTileStyle = (active: boolean, className: string): { className: string; style?: React.CSSProperties } => {
@@ -596,59 +696,18 @@ const ControlCenterPanel: React.FC<{
     };
   };
 
-  const WifiTile = () => {
-    const visual = getWifiTileVisual(qs.wifiEnabled, wifiSsid, locale);
-    const t = getTileStyle(qs.wifiEnabled, visual.tileClassName);
-    return (
-      <button type="button" className={t.className} style={t.style} onClick={() => onToggle('wifiEnabled')} aria-label="Wi‑Fi">
-        <div className="flex flex-1 items-center gap-3 min-w-0">
-          <span className={visual.iconSlotClassName}>
-            <Wifi key={version} size={26} strokeWidth={2} className={`block ${visual.iconClassName}`} />
-          </span>
-          <div className="min-w-0 flex-1">
-            <ScrollingTileText text={visual.title} className={visual.titleClassName} />
-            <div className={`text-left text-[12px] ${visual.subtitleClassName}`}>{visual.subtitle}</div>
-          </div>
-        </div>
-      </button>
-    );
-  };
 
-  const MobileDataTile = () => {
-    const visual = getMobileDataTileVisual(qs.mobileDataEnabled, shadeText.carrier, locale);
-    const t = getTileStyle(qs.mobileDataEnabled, visual.tileClassName);
-    return (
-      <button type="button" className={t.className} style={t.style} onClick={() => onToggle('mobileDataEnabled')} aria-label={shadeText.mobileData}>
-        <div className="flex flex-1 items-center gap-3 min-w-0">
-          <span className={visual.iconSlotClassName}>
-            <Signal key={version} size={26} strokeWidth={2} className={`block ${visual.iconClassName}`} />
-          </span>
-          <div className="min-w-0 flex-1">
-            <ScrollingTileText text={visual.title} className={visual.titleClassName} />
-            <div className={`text-left text-[12px] ${visual.subtitleClassName}`}>{visual.subtitle}</div>
-          </div>
-        </div>
-      </button>
-    );
-  };
 
-  const grid = [
-    { kind: 'toggle' as const, key: 'bluetoothEnabled' as const, activeIcon: 'text-blue-500', icon: <Bluetooth size={22} />, label: shadeText.bluetooth },
-    { kind: 'toggle' as const, key: 'doNotDisturbEnabled' as const, activeIcon: 'text-red-500', icon: <BellOff size={22} />, label: shadeText.silent },
-    { kind: 'toggle' as const, key: 'darkModeEnabled' as const, activeIcon: 'text-black', icon: <Moon size={22} />, label: shadeText.darkMode },
-  ];
+
 
   return (
-    <div className="h-full w-full text-white" data-status-bar-foreground="light" style={withBackground ? BackgroundBlur() : undefined}>
-      <div className="px-4" style={{ paddingTop: statusBarHeight + 18 }}>
-        <div className="flex justify-end">
-          <div className="text-[12px] text-white/55 leading-none text-right">{shadeText.carrierHd}</div>
-        </div>
-        <div className="mt-1 flex items-center justify-between">
-          <div className="text-[15px] text-white/80 leading-none">
-            {dateText}
+    <div className={`flex flex-col h-full w-full text-white ${qs.darkModeEnabled ? 'dark' : ''}`} data-status-bar-foreground="light" style={withBackground ? BackgroundBlur() : undefined}>
+      <div className="px-6" style={{ paddingTop: statusBarHeight + 4 }}>
+        <div className="flex justify-between items-end mb-6">
+          <div className="text-[13px] text-white/90 font-medium tracking-wide">
+            Jaiprakash's Portfolio
           </div>
-          <div className="flex items-center justify-end gap-1.5 text-white/85 text-[12px] leading-none">
+          <div className="flex items-center gap-1.5 text-white/85 text-[12px] leading-none">
             {nfcUrl ? (
               <img
                 key={`shade_nfc_${version}`}
@@ -659,17 +718,7 @@ const ControlCenterPanel: React.FC<{
               />
             ) : null}
             {btVisible ? (
-              btUrl ? (
-                <img
-                  key={`shade_bt_${version}`}
-                  src={btUrl}
-                  className={shadeStatusIconClassName}
-                  style={{ filter: shadeIconTintFilter }}
-                  alt="bluetooth"
-                />
-              ) : (
-                <Bluetooth size={14} />
-              )
+              <BluetoothCustomIcon style={{ fontSize: 13, color: 'currentColor' }} />
             ) : null}
             {airplaneMode ? (
               airplaneUrl ? (
@@ -683,51 +732,13 @@ const ControlCenterPanel: React.FC<{
               ) : (
                 <Plane size={14} />
               )
-            ) : noSim ? (
-              noSimUrl ? (
-                <img
-                  key={`shade_no_sim_${version}`}
-                  src={noSimUrl}
-                  className={shadeStatusIconClassName}
-                  style={{ filter: shadeIconTintFilter }}
-                  alt="no-sim"
-                />
-              ) : null
-            ) : signalUrl ? (
-              <img
-                key={`shade_signal_${sbState.signalLevel}_${version}`}
-                src={signalUrl}
-                className={shadeStatusIconClassName}
-                style={{ filter: shadeIconTintFilter }}
-                alt="signal"
-              />
-            ) : (
-              <Signal size={14} />
-            )}
-            {dataTypeUrl ? (
-              <img
-                key={`shade_data_${sbState.mobileDataType}_${version}`}
-                src={dataTypeUrl}
-                className={shadeStatusIconClassName}
-                style={{ filter: shadeIconTintFilter }}
-                alt={`data-${sbState.mobileDataType}`}
-              />
             ) : null}
+
             {wifiVisible ? (
-              wifiUrl ? (
-                <img
-                  key={`shade_wifi_${sbState.wifiLevel}_${version}`}
-                  src={wifiUrl}
-                  className={shadeStatusIconClassName}
-                  style={{ filter: shadeIconTintFilter }}
-                  alt="wifi"
-                />
-              ) : (
-                <Wifi size={14} />
-              )
+              <WifiOnIcon style={{ fontSize: 13, color: 'currentColor' }} />
             ) : null}
             <div className="flex items-center gap-1 text-white/90">
-              <span className="text-[11px] leading-none">{batteryPct}%</span>
+              <span className="text-[11px] leading-none font-medium">{batteryPct}</span>
               {batterySprite ? (
                 <div
                   key={`shade_battery_${batteryPct}_${sbState.charging ? 1 : 0}_${sbState.fastCharging ? 1 : 0}_${qs.batterySaverEnabled ? 1 : 0}_${useThemeRgba ? 'r' : 't'}_${version}`}
@@ -809,60 +820,155 @@ const ControlCenterPanel: React.FC<{
         </div>
       </div>
 
-      <div className="mt-5 px-4 pb-10">
-        {/* top tiles */}
-        <div className="grid grid-cols-2 gap-3">
-          <WifiTile />
-          <MobileDataTile />
-        </div>
-
-        {/* sliders */}
-        <div className="mt-4 grid grid-cols-2 gap-3">
-          <VerticalSlider
-            value={brightness}
-            onChange={onSetBrightness}
-            icon={<Sun size={22} />}
-            iconClassName="text-amber-500"
-          />
-
-          <VerticalSlider
-            value={volume}
-            onChange={onSetVolume}
-            icon={<Volume2 size={22} />}
-            iconClassName="text-blue-500"
-          />
-        </div>
-
-        {/* quick toggles grid */}
-        <div className="mt-5 grid grid-cols-3 gap-y-4 justify-items-center">
-          {grid.map((it, idx) => {
-            if (it.kind === 'toggle') {
-              const active = Boolean(qs[it.key]);
-              return (
-                <CircleButton
-                  key={`${it.kind}-${it.key}-${idx}`}
-                  active={active}
-                  activeIconClassName={it.activeIcon}
-                  ariaLabel={it.label}
-                  onClick={() => onToggle(it.key)}
+      <div className="mt-auto px-6 pb-28">
+        
+        {showPowerMenu ? (
+          <div 
+            className="absolute inset-0 flex flex-col items-center justify-center z-50"
+            style={{ animation: 'fadeInSlide 0.25s cubic-bezier(0.4, 0, 0.2, 1)' }}
+          >
+            <div className="flex justify-center gap-6 w-full px-4">
+              <div className="flex flex-col items-center gap-3 w-20">
+                <button 
+                  onClick={() => {
+                    setShowPowerMenu(false);
+                    onClose();
+                    if ((window as any).__SIM_POWER__) (window as any).__SIM_POWER__.sleep();
+                  }}
+                  className="w-[72px] h-[72px] rounded-full flex items-center justify-center bg-[rgba(0,0,0,0.35)] hover:bg-[rgba(0,0,0,0.45)] active:bg-[rgba(0,0,0,0.55)] active:scale-95 text-white transition-all duration-150 shadow-lg"
                 >
-                  {it.icon}
-                </CircleButton>
-              );
-            }
-            return (
-              <CircleButton
-                key={`${it.kind}-${it.id}-${idx}`}
-                active={Boolean(it.active)}
-                activeIconClassName={it.activeIcon}
-                ariaLabel={it.label}
-                onClick={it.onClick}
-              >
-                {it.icon}
-              </CircleButton>
-            );
-          })}
-        </div>
+                  <NightsStayIcon sx={{ fontSize: 32 }} />
+                </button>
+                <span className="text-white/95 text-[14px] font-semibold tracking-wide">Sleep</span>
+              </div>
+              <div className="flex flex-col items-center gap-3 w-20">
+                <button 
+                  onClick={() => {
+                    setShowPowerMenu(false);
+                    onClose();
+                    if ((window as any).__SIM_POWER__) (window as any).__SIM_POWER__.restart();
+                  }}
+                  className="w-[72px] h-[72px] rounded-full flex items-center justify-center bg-[rgba(0,0,0,0.35)] hover:bg-[rgba(0,0,0,0.45)] active:bg-[rgba(0,0,0,0.55)] active:scale-95 text-white transition-all duration-150 shadow-lg"
+                >
+                  <RestartAltIcon sx={{ fontSize: 32 }} />
+                </button>
+                <span className="text-white/95 text-[14px] font-semibold tracking-wide">Restart</span>
+              </div>
+              <div className="flex flex-col items-center gap-3 w-20">
+                <button 
+                  onClick={() => setShowPowerMenu(false)}
+                  className="w-[72px] h-[72px] rounded-full flex items-center justify-center bg-[rgba(0,0,0,0.35)] hover:bg-[rgba(0,0,0,0.45)] active:bg-[rgba(0,0,0,0.55)] active:scale-95 text-white transition-all duration-150 shadow-lg"
+                >
+                  <CloseIcon sx={{ fontSize: 32 }} />
+                </button>
+                <span className="text-white/95 text-[14px] font-semibold tracking-wide">Cancel</span>
+              </div>
+            </div>
+          </div>
+        ) : (
+          <>
+            {/* Clock & Date Header */}
+            <div className="flex flex-col items-center justify-center px-1 mb-8 text-center">
+              <span className="text-[54px] font-light tracking-tight text-white/95 leading-none">
+                {timeStr}
+              </span>
+              <span className="text-[12px] font-semibold text-white/50 mt-3 tracking-wider">
+                {dateStr}
+              </span>
+            </div>
+
+            {/* Music Player Pill Widget */}
+            <ButtonBase className="mobile-quickBtn !w-full !rounded-full !flex !items-center !justify-between !px-3 !py-2.5 mb-4 !h-auto">
+              <div className="flex items-center gap-3">
+                <div className={`w-10 h-10 rounded-full flex items-center justify-center text-white ${qs.darkModeEnabled ? 'bg-[rgba(0,0,0,0.45)]' : 'bg-[rgba(0,0,0,0.35)]'}`}>
+                  <MusicIcon sx={{ fontSize: 20 }} />
+                </div>
+                <div className="flex flex-col text-left">
+                  <span className="text-[14px] font-medium text-white leading-tight">Not Playing</span>
+                </div>
+              </div>
+              <div className="flex items-center gap-2 pr-2">
+                <div className="rounded-full p-2 opacity-50 cursor-not-allowed">
+                  <Play className="w-5 h-5 text-white fill-current" />
+                </div>
+              </div>
+            </ButtonBase>
+
+            {/* Connectivity Tiles */}
+            <div className="mobile-gridContainer mt-3">
+              <QuickBtn 
+                size="large"
+                active={qs.wifiEnabled} 
+                onClick={() => onToggle('wifiEnabled')} 
+                Icon={WifiOnIcon} 
+                title="Wi-Fi" 
+                subtitle={qs.wifiEnabled ? cleanTileLabel(wifiSsid) || 'WLAN' : shadeText.off} 
+              />
+              <QuickBtn 
+                size="large"
+                active={qs.bluetoothEnabled} 
+                onClick={() => onToggle('bluetoothEnabled')} 
+                Icon={BluetoothCustomIcon} 
+                title={shadeText.bluetooth} 
+                subtitle={qs.bluetoothEnabled ? 'On' : shadeText.off} 
+              />
+            </div>
+
+            {/* Sliders */}
+            <div className="mobile-sliderGroupWrapper mt-3">
+              <div className="mobile-sliderRowInner">
+                <div className="mobile-sliderTrackWrapper">
+                  <SliderComponent
+                    value={brightness}
+                    setValue={onSetBrightness}
+                    Icon={IoSunny}
+                  />
+                </div>
+                <div 
+                  className={`mobile-sliderActionBtn ${qs.darkModeEnabled ? 'darkActive' : 'lightActive'}`} 
+                  onClick={() => onToggle('darkModeEnabled')}
+                >
+                  <IoMoon className="text-[22px]" />
+                </div>
+              </div>
+              
+              <div className="mobile-sliderRowInner">
+                <div className="mobile-sliderTrackWrapper">
+                  <SliderComponent
+                    value={volume}
+                    setValue={onSetVolume}
+                    Icon={qs.doNotDisturbEnabled || volume === 0 ? MusicOffIcon : MusicIcon}
+                  />
+                </div>
+                <div 
+                  className={`mobile-sliderActionBtn ${qs.doNotDisturbEnabled || volume === 0 ? 'darkActive' : 'lightActive'}`} 
+                  onClick={() => onToggle('doNotDisturbEnabled')}
+                >
+                  {qs.doNotDisturbEnabled || volume === 0 ? <IoVolumeMute className="text-[22px]" /> : <IoVolumeHigh className="text-[22px]" />}
+                </div>
+              </div>
+            </div>
+
+            {/* Bottom Action Tiles Row 1 */}
+            <div className="mobile-gridContainer mt-3">
+              <QuickBtn 
+                size="large"
+                active={isFullscreen}
+                onClick={toggleFullScreen}
+                Icon={isFullscreen ? FullscreenExitIcon : FullscreenIcon}
+                title={shadeText.connected ? "Full Screen" : "Full Screen"}
+                subtitle={isFullscreen ? (locale === 'en' ? 'Exit' : '退出') : (locale === 'en' ? 'Enter' : '进入')}
+              />
+              <QuickBtn 
+                size="large"
+                active={false}
+                onClick={() => setShowPowerMenu(true)}
+                Icon={PowerSettingsNewIcon}
+                title="Power"
+              />
+            </div>
+          </>
+        )}
 
       </div>
     </div>
@@ -1094,7 +1200,7 @@ export const SystemShade: React.FC = () => {
       return;
     }
     if (!it.appId) return;
-    const os = window.__OS__;
+    const os = (window as any).__OS__;
     if (it.route && os && typeof os.openApp === 'function') {
       os.openApp(it.appId, it.route);
       return;
@@ -1102,12 +1208,7 @@ export const SystemShade: React.FC = () => {
     launchApp(it.appId);
   };
 
-  const kind: ShadePanelKind = shade.kind;
   const open = shade.open;
-  const panelWidth = getPanelWidth();
-  const activePanelIndex = kind === 'control' ? 1 : 0;
-  const panelTrackX = -activePanelIndex * panelWidth + shadeDragOffsetX;
-  const shouldAnimatePanelTrack = open && wasShadeOpenRef.current && !isShadeDragging;
 
   useEffect(() => {
     wasShadeOpenRef.current = open;
@@ -1121,8 +1222,7 @@ export const SystemShade: React.FC = () => {
     >
       {/* Scrim */}
       <div
-        className={`absolute inset-0 transition-opacity ${open ? 'opacity-100' : 'opacity-0'
-          }`}
+        className={`absolute inset-0 transition-opacity ${open ? 'opacity-100' : 'opacity-0'}`}
         style={{ backgroundColor: 'rgba(0,0,0,0.15)' }}
         onClick={onClose}
       />
@@ -1130,8 +1230,7 @@ export const SystemShade: React.FC = () => {
       {/* Panel */}
       <div
         ref={panelRef}
-        className={`absolute inset-0 touch-none overflow-hidden transition-transform ease-out ${open ? 'translate-y-0' : '-translate-y-full'
-          }`}
+        className={`absolute inset-0 touch-none overflow-hidden transition-transform ease-out ${open ? 'translate-y-0' : '-translate-y-full'}`}
         style={{ transitionDuration: `${transitionDuration}ms` }}
         onClickCapture={onPanelClickCapture}
         onPointerDown={onPanelPointerDown}
@@ -1141,35 +1240,18 @@ export const SystemShade: React.FC = () => {
         onWheel={onPanelWheel}
       >
         <div className="absolute inset-0 pointer-events-none" style={BackgroundBlur()} />
-        <div
-          className="relative flex h-full will-change-transform ease-out"
-          style={{
-            transform: `translate3d(${panelTrackX}px, 0, 0)`,
-            transitionProperty: 'transform',
-            transitionDuration: shouldAnimatePanelTrack ? `${transitionDuration}ms` : '0ms',
-          }}
-        >
-          <div className="h-full min-w-full">
-            <NotificationCenterPanel
-              snapshot={notif}
-              onClose={onClose}
-              onOpenNotification={onOpenNotification}
-              withBackground={false}
-            />
-          </div>
-          <div className="h-full min-w-full">
-            <ControlCenterPanel
-              qs={qs}
-              wifiSsid={wifiSsid}
-              brightness={brightness}
-              volume={volume}
-              onClose={onClose}
-              onToggle={(key) => QuickSettingsService.toggle(key)}
-              onSetBrightness={setBrightness}
-              onSetVolume={setVolume}
-              withBackground={false}
-            />
-          </div>
+        <div className="relative h-full w-full">
+          <ControlCenterPanel
+            qs={qs}
+            wifiSsid={wifiSsid}
+            brightness={brightness}
+            volume={volume}
+            onClose={onClose}
+            onToggle={(key) => QuickSettingsService.toggle(key)}
+            onSetBrightness={setBrightness}
+            onSetVolume={setVolume}
+            withBackground={false}
+          />
         </div>
       </div>
     </div>

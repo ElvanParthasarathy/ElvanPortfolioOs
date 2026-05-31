@@ -1,5 +1,6 @@
 import React, { useId } from "react";
 import { useBattery } from "~/shared/hooks";
+import { useStore } from "~/shared/stores";
 
 const BATTERY_X = 1;
 const BATTERY_Y = 7;
@@ -17,6 +18,7 @@ const clamp = (value: number, min: number, max: number) => {
 
 export default function Battery() {
   const batteryState = useBattery();
+  const isDark = useStore((state) => state.dark);
 
   const rawId = useId();
   const clipId = `battery-clip-${rawId.replace(/:/g, "")}`;
@@ -29,7 +31,12 @@ export default function Battery() {
     if (isCharging) return "#32d86b";
     if (level < 0.2) return "#ef4444";
     if (level < 0.5) return "#f59e0b";
-    return "#ffffff";
+    return isDark ? "#ffffff" : "#161114";
+  };
+
+  const getTextColor = () => {
+    if (isCharging) return isDark ? "#ffffff" : "#161114";
+    return isDark ? "#161114" : "#ffffff";
   };
 
   const labelFontSize = levelPercent >= 100 ? 16.8 : 19.5;
@@ -84,7 +91,7 @@ export default function Battery() {
             y={BATTERY_Y}
             width={BATTERY_WIDTH}
             height={BATTERY_HEIGHT}
-            fill="rgba(255,255,255,0.42)"
+            fill={isDark ? "rgba(255,255,255,0.42)" : "rgba(22,17,20,0.42)"}
           />
           <rect
             x={BATTERY_X}
@@ -102,14 +109,14 @@ export default function Battery() {
             width="3.5"
             height="10"
             rx="1.75"
-            fill="rgba(255,255,255,0.42)"
+            fill={isDark ? "rgba(255,255,255,0.42)" : "rgba(22,17,20,0.42)"}
           />
         )}
 
         <text
           x={labelX}
           y={labelY}
-          fill="#161114"
+          fill={getTextColor()}
           fontFamily="Avenir Next, Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, sans-serif"
           fontSize={labelFontSize}
           fontWeight="800"
@@ -124,8 +131,8 @@ export default function Battery() {
           <path
             d={thunderPath}
             transform={visibleBoltTransform}
-            fill="#ffffff"
-            stroke="#ffffff"
+            fill={isDark ? "#ffffff" : "#f5c518"}
+            stroke={isDark ? "#ffffff" : "#f5c518"}
             strokeWidth="18"
             strokeLinejoin="round"
             strokeLinecap="round"

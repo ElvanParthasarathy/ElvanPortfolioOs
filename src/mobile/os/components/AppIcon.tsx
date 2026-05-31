@@ -34,7 +34,7 @@ export const AppIcon: React.FC<{
     );
   }
 
-  const iconSize = Math.round(size * 0.55);
+  const iconSize = manifest.iconBackground === 'transparent' ? size : Math.round(size * 0.55);
 
   // manifest.icon 为图片 URL（PNG/WebP）时直接渲染 img
   if (typeof iconSource === 'string') {
@@ -56,7 +56,7 @@ export const AppIcon: React.FC<{
 
   return (
     <div
-      className={`${showShadow ? 'shadow-sm' : ''} flex items-center justify-center`}
+      className={`${showShadow && manifest.iconBackground !== 'transparent' ? 'shadow-sm' : ''} flex items-center justify-center`}
       style={{
         width: size,
         height: size,

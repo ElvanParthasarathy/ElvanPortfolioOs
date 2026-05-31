@@ -144,146 +144,116 @@ function normalizeGrid(raw: any): LauncherGrid {
   return { columns, rows };
 }
 
-export function buildDefaultLauncherLayout(appRegistry: AppManifest[]): LauncherLayout {
-  const grid = normalizeGrid(launcherDefaults.grid);
-  const wallpaper = normalizeWallpaper(launcherDefaultsData.wallpaper, DEFAULT_WALLPAPER);
-  const hotseatDesired = Array.isArray(launcherDefaults.hotseatApps)
-    ? launcherDefaults.hotseatApps.map((appId) => String(appId || '').trim()).filter(Boolean)
-    : [];
-  const hotseatAppIds = hotseatDesired.filter(id => isValidAppIdFromRegistry(id, appRegistry));
+export function alignLayoutToUserRequirements(layout: LauncherLayout, appRegistry: AppManifest[]): LauncherLayout {
+  // Desired Hotseat App IDs
+  const desiredHotseatAppIds = ['about-me', 'resume', 'contact-me'];
 
+  // All valid app manifests
+  const validAppIds = appRegistry.map(a => a.id).filter(id => isValidAppIdFromRegistry(id, appRegistry));
+
+  // Initialize new items and placements
   const items: Record<string, LauncherItem> = {};
+  const hotseat: LauncherPlacement[] = [];
 
-  // --- Screen 1 ---
-  const screen1Id = 'screen_1';
-  const screen1Placements: LauncherPlacement[] = [];
-
-  const widgets = Array.isArray(launcherDefaults.screen1?.widgets) ? launcherDefaults.screen1.widgets : [];
-  for (const widget of widgets) {
-    let widgetItem: LauncherItem;
-    if (widget?.widgetType === 'wmr' && widget.widgetId && widget.variant) {
-      const xmlBaseUrl = typeof widget === 'object'
-        && widget !== null
-        && 'xmlBaseUrl' in widget
-        && typeof widget.xmlBaseUrl === 'string'
-        ? widget.xmlBaseUrl
-        : undefined;
-      widgetItem = {
-        id: makeId('widget_wmr'),
-        kind: 'widget',
-        widgetType: 'wmr',
-        widgetId: String(widget.widgetId),
-        variant: String(widget.variant),
-        previewUrl: String(widget.previewUrl ?? ''),
-        ...(xmlBaseUrl ? { xmlBaseUrl } : {}),
-      };
-    } else {
-      const widgetType = widget?.widgetType === 'weather' ? 'weather' : 'clock';
-      widgetItem = createWidgetItem(widgetType);
+  // 1) Populate hotseat placements for desired hotseat apps
+  desiredHotseatAppIds.forEach((appId, index) => {
+    if (validAppIds.includes(appId)) {
+      const appItem = createAppItem(appId);
+      items[appItem.id] = appItem;
+      hotseat.push({
+        itemId: appItem.id,
+        container: 'hotseat',
+        cellX: index,
+        cellY: 0,
+        spanX: 1,
+        spanY: 1,
+      });
     }
-    items[widgetItem.id] = widgetItem;
-    screen1Placements.push({
-      itemId: widgetItem.id,
-      container: 'workspace',
-      screenId: screen1Id,
-      cellX: Math.max(0, Math.floor(widget?.cellX ?? 0)),
-      cellY: Math.max(0, Math.floor(widget?.cellY ?? 0)),
-      spanX: Math.max(1, Math.floor(widget?.spanX ?? 1)),
-      spanY: Math.max(1, Math.floor(widget?.spanY ?? 1)),
-    });
-  }
+  });
 
-  const pinnedDesired: Array<{ appId: string; cellX: number; cellY: number }> = Array.isArray(launcherDefaults.screen1?.pinnedApps)
-    ? launcherDefaults.screen1.pinnedApps
-      .map((item) => ({
-        appId: String(item?.appId || '').trim(),
-        cellX: Math.max(0, Math.floor(item?.cellX ?? 0)),
-        cellY: Math.max(0, Math.floor(item?.cellY ?? 0)),
-      }))
-      .filter((item) => item.appId)
-    : [];
-  const pinned = pinnedDesired.filter(p => isValidAppIdFromRegistry(p.appId, appRegistry));
+  // 2) Separate workspace apps
+  // Screen 1: All apps except terminal and hotseat apps
+  // Screen 2: Only terminal app
+  const screen1AppIds = validAppIds.filter(id => id !== 'terminal' && !desiredHotseatAppIds.includes(id));
+  const screen2AppIds = validAppIds.filter(id => id === 'terminal');
 
-  for (const p of pinned) {
-    const appItem = createAppItem(p.appId);
-    items[appItem.id] = appItem;
-    screen1Placements.push({
-      itemId: appItem.id,
-      container: 'workspace',
-      screenId: screen1Id,
-      cellX: p.cellX,
-      cellY: p.cellY,
-      spanX: 1,
-      spanY: 1,
-    });
-  }
-
-  const usedAppIds = new Set<string>([
-    ...hotseatAppIds,
-    ...Object.values(items)
-      .filter((i): i is Extract<LauncherItem, { kind: 'app' }> => i.kind === 'app')
-      .map(i => i.appId),
-  ]);
-
-  // Remaining apps go to screen 2 sequentially.
-  const remainingAppIds = appRegistry
-    .map(a => a.id)
-    .filter(id => !!id && isValidAppIdFromRegistry(id, appRegistry))
-    .filter(id => !usedAppIds.has(id));
-
-  const screen2Id = 'screen_2';
-  const screen2Placements: LauncherPlacement[] = [];
-  const occ2 = buildOccupancyFromPlacements(grid, screen2Placements);
-  for (const appId of remainingAppIds) {
-    const pos = findVacantCell(grid, occ2, 1, 1);
+  const grid = layout.grid || DEFAULT_LAUNCHER_GRID;
+  
+  // Placements for Screen 1
+  const screen1Placements: LauncherPlacement[] = [];
+  const occ1 = buildOccupancyFromPlacements(grid, screen1Placements);
+  for (const appId of screen1AppIds) {
+    const pos = findVacantCell(grid, occ1, 1, 1);
     if (!pos) break;
     const appItem = createAppItem(appId);
     items[appItem.id] = appItem;
-    const placement: LauncherPlacement = {
+    screen1Placements.push({
       itemId: appItem.id,
       container: 'workspace',
-      screenId: screen2Id,
+      screenId: 'screen_1',
       cellX: pos.cellX,
       cellY: pos.cellY,
       spanX: 1,
       spanY: 1,
-    };
-    screen2Placements.push(placement);
-    occupy(occ2, pos.cellX, pos.cellY, 1, 1);
+    });
+    occupy(occ1, pos.cellX, pos.cellY, 1, 1);
   }
 
-  // Hotseat placements
-  const hotseatPlacements: LauncherPlacement[] = [];
-  for (let i = 0; i < hotseatAppIds.length; i++) {
-    const appId = hotseatAppIds[i];
+  // Placements for Screen 2
+  const screen2Placements: LauncherPlacement[] = [];
+  const occ2 = buildOccupancyFromPlacements(grid, screen2Placements);
+  for (const appId of screen2AppIds) {
+    const pos = findVacantCell(grid, occ2, 1, 1);
+    if (!pos) break;
     const appItem = createAppItem(appId);
     items[appItem.id] = appItem;
-    hotseatPlacements.push({
+    screen2Placements.push({
       itemId: appItem.id,
-      container: 'hotseat',
-      cellX: i,
-      cellY: 0,
+      container: 'workspace',
+      screenId: 'screen_2',
+      cellX: pos.cellX,
+      cellY: pos.cellY,
       spanX: 1,
       spanY: 1,
     });
+    occupy(occ2, pos.cellX, pos.cellY, 1, 1);
   }
 
   const screens: LauncherScreen[] = [
-    { id: screen1Id, placements: screen1Placements },
-    { id: screen2Id, placements: screen2Placements },
+    { id: 'screen_1', placements: screen1Placements },
+    { id: 'screen_2', placements: screen2Placements },
   ];
 
-  return normalizeLauncherLayout({
+  const wallpaper = layout.wallpaper || DEFAULT_WALLPAPER;
+
+  return {
     version: LAUNCHER_LAYOUT_VERSION,
     grid,
     screens,
-    hotseat: hotseatPlacements,
+    hotseat,
     items,
     folders: {},
     wallpaper,
     hiddenApps: [],
-  }, appRegistry);
+  };
 }
+
+export function buildDefaultLauncherLayout(appRegistry: AppManifest[]): LauncherLayout {
+  const grid = normalizeGrid(launcherDefaults.grid);
+  const wallpaper = normalizeWallpaper(launcherDefaultsData.wallpaper, DEFAULT_WALLPAPER);
+  const baseLayout: LauncherLayout = {
+    version: LAUNCHER_LAYOUT_VERSION,
+    grid,
+    screens: [],
+    hotseat: [],
+    items: {},
+    folders: {},
+    wallpaper,
+    hiddenApps: [],
+  };
+  return alignLayoutToUserRequirements(baseLayout, appRegistry);
+}
+
 
 export function normalizeLauncherLayout(layout: LauncherLayout, appRegistry: AppManifest[]): LauncherLayout {
   const grid: LauncherGrid = {
@@ -437,68 +407,9 @@ export function normalizeLauncherLayout(layout: LauncherLayout, appRegistry: App
   };
 }
 
-/**
- * Ensure launcher contains all installed apps (apps missing from layout are appended).
- * This keeps the simulator resilient when new apps are added to APP_REGISTRY.
- */
 export function reconcileLauncherLayoutWithRegistry(layout: LauncherLayout, appRegistry: AppManifest[]): LauncherLayout {
   const normalized = normalizeLauncherLayout(layout, appRegistry);
-  const grid = normalized.grid;
-
-  const presentAppIds = new Set<string>();
-  for (const item of Object.values(normalized.items)) {
-    if (item.kind === 'app') presentAppIds.add(item.appId);
-  }
-  for (const folder of Object.values(normalized.folders ?? {})) {
-    for (const appId of folder.items) presentAppIds.add(appId);
-  }
-
-  const registryAppIds = appRegistry
-    .map(a => a.id)
-    .filter(id => isValidAppIdFromRegistry(id, appRegistry));
-
-  const hidden = new Set(normalized.hiddenApps ?? []);
-  const missing = registryAppIds.filter(id => !presentAppIds.has(id) && !hidden.has(id));
-  if (missing.length === 0) return normalized;
-
-  const screens = [...normalized.screens];
-  const items = { ...normalized.items };
-
-  for (const appId of missing) {
-    // Find placement spot on last screen; if full, create a new screen.
-    let screen = screens[screens.length - 1];
-    let occ = buildOccupancyFromPlacements(grid, screen.placements);
-    let pos = findVacantCell(grid, occ, 1, 1);
-    if (!pos) {
-      const newScreenId = `screen_${screens.length + 1}`;
-      screen = { id: newScreenId, placements: [] };
-      screens.push(screen);
-      occ = buildOccupancyFromPlacements(grid, screen.placements);
-      pos = findVacantCell(grid, occ, 1, 1);
-      if (!pos) continue;
-    }
-
-    const appItem = createAppItem(appId);
-    items[appItem.id] = appItem;
-    screen.placements = [
-      ...screen.placements,
-      {
-        itemId: appItem.id,
-        container: 'workspace',
-        screenId: screen.id,
-        cellX: pos.cellX,
-        cellY: pos.cellY,
-        spanX: 1,
-        spanY: 1,
-      },
-    ];
-  }
-
-  return normalizeLauncherLayout({
-    ...normalized,
-    items,
-    screens,
-  }, appRegistry);
+  return alignLayoutToUserRequirements(normalized, appRegistry);
 }
 
 export function getWorkspacePageLabel(currentIndex0: number, totalPages: number): string {

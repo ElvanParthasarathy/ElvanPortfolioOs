@@ -61,7 +61,7 @@ function clamp(n: number, min: number, max: number): number {
   return Math.max(min, Math.min(max, n));
 }
 
-const HOTSEAT_SLOTS = 4;
+const HOTSEAT_SLOTS = 3;
 const WORKSPACE_MOUSE_SNAP_THRESHOLD_RATIO = 0.15;
 const WORKSPACE_MOUSE_DRAG_START_PX = 8;
 const WORKSPACE_MOUSE_SNAP_RESTORE_MS = 360;
@@ -483,6 +483,7 @@ const LauncherAppIcon = React.memo(function LauncherAppIcon(props: {
   showLabel?: boolean;
   size?: number;
   badgeCount?: number;
+  horizontal?: boolean;
 }) {
   const {
     manifest,
@@ -492,6 +493,7 @@ const LauncherAppIcon = React.memo(function LauncherAppIcon(props: {
     showLabel = true,
     size = appIconSize,
     badgeCount = 0,
+    horizontal = false,
   } = props;
   const locale = useLocale();
   const btnRef = useRef<HTMLButtonElement>(null);
@@ -581,7 +583,7 @@ const LauncherAppIcon = React.memo(function LauncherAppIcon(props: {
       ref={btnRef}
       type="button"
       aria-label={locale === 'en' ? `Open ${getLocalizedAppName(manifest.id)}` : `打开 ${getLocalizedAppName(manifest.id)}`}
-      className="w-full flex flex-col items-center gap-2 active:scale-95 transition-transform bg-transparent border-0 p-0 cursor-pointer"
+      className={horizontal ? "flex flex-row items-center gap-x-2.5 active:scale-95 transition-transform bg-transparent border-0 p-0 cursor-pointer" : "w-full flex flex-col items-center gap-2 active:scale-95 transition-transform bg-transparent border-0 p-0 cursor-pointer"}
       style={{ touchAction: 'pan-x' }}
       onPointerDown={startLongPress}
       onPointerMove={handlePointerMove}
@@ -617,7 +619,7 @@ const LauncherAppIcon = React.memo(function LauncherAppIcon(props: {
       </div>
       {showLabel && (
         <span
-          className="block w-full max-w-[84px] truncate text-center text-white text-xs font-medium leading-[1.05rem] tracking-wide drop-shadow-sm"
+          className={horizontal ? "text-white text-[10px] font-semibold tracking-wide drop-shadow-sm whitespace-nowrap text-left" : "block w-full max-w-[84px] truncate text-center text-white text-[10px] font-medium leading-[0.9rem] tracking-wide drop-shadow-sm"}
         >
           {getLocalizedAppName(manifest.id)}
         </span>
@@ -1255,7 +1257,7 @@ const WorkspaceGrid = React.memo(function WorkspaceGrid(props: {
     onGridMount,
     onStartDrag,
   } = props;
-  const widgetPlacements = useMemo(
+  const widgetPlacements = useMemo<any[]>(
     () => [], // Widgets are disabled
     [],
   );
@@ -1308,7 +1310,7 @@ const WorkspaceGrid = React.memo(function WorkspaceGrid(props: {
                 active={active}
                 shouldLoad={shouldLoadWmr}
                 onClick={item.variant.startsWith('clock_') ? () => onLaunchApp('clock') : undefined}
-                onLongPress={(el) => onLongPressItem(p.itemId, el)}
+                onLongPress={(el: any) => onLongPressItem(p.itemId, el)}
               />
             ) : (
               <LauncherWeatherWidget
@@ -1436,63 +1438,69 @@ const HotseatBar = React.memo(function HotseatBar(props: {
   }, [placements]);
 
   return (
-    <div className="w-full px-6 pb-6 pt-2">
-      <div ref={containerRef} className="w-full grid grid-cols-4 gap-x-6 items-center">
-        {Array.from({ length: 4 }).map((_, slot) => {
-          const p = bySlot.get(slot);
-          const isHighlighted = highlightCellX === slot;
+    <div 
+      ref={containerRef as any} 
+      className="w-full h-[80px] pb-[calc(env(safe-area-inset-bottom,0px)+10px)] bg-[rgba(45,45,50,0.7)] dark:bg-[rgba(30,30,38,0.6)] backdrop-blur-[20px] backdrop-saturate-[200%] flex items-center justify-around border-t border-t-white/10 dark:border-t-white/8 shadow-[0_-4px_16px_rgba(0,0,0,0.15)] dark:shadow-[0_-4px_16px_rgba(0,0,0,0.2)] select-none"
+    >
+      {Array.from({ length: 3 }).map((_, slot) => {
+        const p = bySlot.get(slot);
+        const isHighlighted = highlightCellX === slot;
 
-          if (!p) {
-            return (
-              <div
-                key={`empty_${slot}`}
-                className={`h-[56px] rounded-[22px] ${isHighlighted ? 'bg-white/10 ring-2 ring-white/25' : ''}`}
-              />
-            );
-          }
-
-          const item = items[p.itemId];
-          if (!item || item.kind !== 'app') return <div key={p.itemId} />;
-          const manifest = getAppManifest(item.appId);
-          if (!manifest) return <div key={p.itemId} />;
-
-          const isDragged = draggingItemId === p.itemId;
-
+        if (!p) {
           return (
             <div
-              key={p.itemId}
-              className={`flex items-center justify-center relative ${isDragged ? 'opacity-0' : ''} ${isHighlighted ? 'rounded-[22px] bg-white/10 ring-2 ring-white/25' : ''}`}
-            >
-              <LauncherAppIcon
-                manifest={manifest}
-                badgeCount={badgeCountByAppId[item.appId] || 0}
-                onClick={() => onLaunchApp(item.appId)}
-                onLongPress={(el) => onLongPressItem(p.itemId, el)}
-                onLongPressDrag={({ anchorEl, pointerId, clientX, clientY }) => {
-                  onStartDrag({
-                    itemId: p.itemId,
-                    placement: p,
-                    container: 'hotseat',
-                    anchorEl,
-                    pointerId,
-                    clientX,
-                    clientY,
-                  });
-                }}
-                showLabel={false}
-                size={Math.round(iconSizePx * 0.92)}
-              />
-            </div>
+              key={`empty_${slot}`}
+              className={`w-[56px] h-[56px] rounded-[22px] ${isHighlighted ? 'bg-black/10 dark:bg-white/10 ring-2 ring-black/25 dark:ring-white/25' : ''}`}
+            />
           );
-        })}
-      </div>
+        }
+
+        const item = items[p.itemId];
+        if (!item || item.kind !== 'app') return <div key={p.itemId} />;
+        const manifest = getAppManifest(item.appId);
+        if (!manifest) return <div key={p.itemId} />;
+
+        const isDragged = draggingItemId === p.itemId;
+
+        return (
+          <div
+            key={p.itemId}
+            className={`flex items-center justify-center relative ${isDragged ? 'opacity-0' : ''} ${isHighlighted ? 'rounded-[22px] bg-black/10 dark:bg-white/10 ring-2 ring-black/25 dark:ring-white/25' : ''}`}
+          >
+            <LauncherAppIcon
+              manifest={manifest}
+              badgeCount={badgeCountByAppId[item.appId] || 0}
+              onClick={() => onLaunchApp(item.appId)}
+              onLongPress={(el) => onLongPressItem(p.itemId, el)}
+              onLongPressDrag={({ anchorEl, pointerId, clientX, clientY }) => {
+                onStartDrag({
+                  itemId: p.itemId,
+                  placement: p,
+                  container: 'hotseat',
+                  anchorEl,
+                  pointerId,
+                  clientX,
+                  clientY,
+                });
+              }}
+              showLabel={true}
+              size={Math.round(iconSizePx * 0.65)}
+              horizontal={true}
+            />
+          </div>
+        );
+      })}
     </div>
   );
 });
 
 let _lastPage = 0;
 
+import { useStore } from "~/shared/stores";
+import wallpapers from "~/shared/configs/wallpapers";
+
 export const Launcher: React.FC = () => {
+  const isGlobalDark = useStore((state) => state.dark);
   const { launchApp } = useOS();
   const locale = useLocale();
   const { layout, setLayout, reset, setWallpaper } = useLauncherLayout();
@@ -1672,7 +1680,7 @@ export const Launcher: React.FC = () => {
     el.scrollLeft = target * el.clientWidth;
   }, []);
 
-  const isDark = getWallpaperIsDark(layout.wallpaper);
+  const isDark = isGlobalDark;
 
   type MenuAnchor = { left: number; top: number; width: number; height: number };
   type MenuState =
@@ -2797,7 +2805,15 @@ export const Launcher: React.FC = () => {
       }}
     >
       {/* Wallpaper */}
-      <div className="absolute inset-0" style={wallpaperStyle(layout.wallpaper)} />
+      <div 
+        className="absolute inset-0" 
+        style={{
+          backgroundImage: `url(${isGlobalDark ? wallpapers.night : wallpapers.day})`,
+          backgroundSize: 'cover',
+          backgroundPosition: 'center',
+          backgroundRepeat: 'no-repeat'
+        }} 
+      />
       {/* Scrims for readability (status bar + hotseat) */}
       <div className="absolute inset-0 bg-gradient-to-b from-black/30 via-black/5 to-black/40" />
 
@@ -2933,6 +2949,19 @@ export const Launcher: React.FC = () => {
           </div>
         </div>
 
+        {/* HotseatBar (iOS Dock Box) */}
+        <HotseatBar
+          placements={previewHotseat ?? layout.hotseat}
+          items={layout.items}
+          badgeCountByAppId={badgeCountByAppId}
+          iconSizePx={iconSizePx}
+          onLaunchApp={launchApp}
+          onLongPressItem={showIconMenu}
+          draggingItemId={draggingItemId}
+          highlightCellX={hotseatHighlightCellX}
+          containerRef={hotseatRef}
+          onStartDrag={startDrag}
+        />
 
       </div>
 

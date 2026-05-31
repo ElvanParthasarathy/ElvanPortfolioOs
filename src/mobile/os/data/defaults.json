@@ -111,7 +111,7 @@
     },
     "wifi": {
       "level": 4,
-      "connectedSsid": "Xiaomi_AX3",
+      "connectedSsid": "elvan 5g",
       "ipAddress": "192.168.31.105",
       "macAddress": "A4:CF:12:**:**:**",
       "linkSpeed": 866,
@@ -132,7 +132,7 @@
     "headsetConnected": false,
     "alarmSet": false,
     "nearbyWifi": [
-      { "ssid": "Xiaomi_AX3", "bssid": "A4:CF:12:11:22:33", "security": "WPA3", "signalLevel": 4, "frequency": 5180 },
+      { "ssid": "elvan 5g", "bssid": "A4:CF:12:11:22:33", "security": "WPA3", "signalLevel": 4, "frequency": 5180 },
       { "ssid": "ChinaNet-5G-8F2A", "bssid": "D8:0D:17:44:55:66", "security": "WPA2", "signalLevel": 3, "frequency": 5220 },
       { "ssid": "Starbucks_Free_WiFi", "bssid": "F4:1D:6B:77:88:99", "security": "OPEN", "signalLevel": 2, "frequency": 2437 },
       { "ssid": "MiHome_2.4G", "bssid": "10:9A:DD:AA:BB:CC", "security": "WPA2", "signalLevel": 2, "frequency": 2437 },

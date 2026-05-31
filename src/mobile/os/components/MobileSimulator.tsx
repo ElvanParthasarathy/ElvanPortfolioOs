@@ -3,22 +3,191 @@ import { OSProvider, useOS } from "../OSContext";
 import { Launcher } from "../launcher/Launcher";
 import { getActiveAppId } from "../taskUtils";
 import { renderAppContent } from "../data/appRegistry";
-import { FiWifi, FiBattery, FiChevronLeft } from "react-icons/fi";
+
 import * as TimeService from "../TimeService";
 
 // Shade components
 import SystemShade from "./SystemShade";
 import TopEdgeShadeGestureCatcher from "./TopEdgeShadeGestureCatcher";
 import HeadsUpNotification from "./HeadsUpNotification";
+import MobileBoot from "./MobileBoot";
 
 import { useLocation, useNavigate } from "react-router-dom";
 
+import desktopApps from "~/shared/configs/apps";
+
+import { useSyncExternalStore } from "react";
+import { useTheme } from "../ThemeContext";
+import StatusBarService from "../StatusBarService";
+import { QuickSettingsService } from "../QuickSettingsService";
+import { BatteryCharging, BatteryMedium } from "lucide-react";
+import { useStore } from "~/shared/stores";
+import { SvgIcon } from "@mui/material";
+
+const WifiOnIcon = (props: any) => (
+  <SvgIcon viewBox="0 -960 960 960" {...props}>
+    <path d="M409-149q-29-29-29-71t29-71q29-29 71-29t71 29q29 29 29 71t-29 71q-29 29-71 29t-71-29ZM254-346l-84-86q59-59 138.5-93.5T480-560q92 0 171.5 35T790-430l-84 84q-44-44-102-69t-124-25q-66 0-124 25t-102 69ZM84-516 0-600q92-94 215-147t265-53q142 0 265 53t215 147l-84 84q-77-77-178.5-120.5T480-680q-116 0-217.5 43.5T84-516Z" />
+  </SvgIcon>
+);
+
+const BluetoothCustomIcon = (props: any) => (
+  <SvgIcon viewBox="0 0 512.089 512.089" {...props}>
+    <g transform="translate(0 -1)">
+      <path d="M398.943,355.53l-118.182-98.485l118.182-98.485c11.165-9.304,11.165-26.453,0-35.757L259.307,6.439 c-15.158-12.632-38.172-1.853-38.172,17.879v176.542l-76.635-76.635c-9.089-9.089-23.824-9.089-32.913,0s-9.089,23.824,0,32.913 l99.907,99.907l-99.907,99.907c-9.089,9.089-9.089,23.824,0,32.913s23.824,9.089,32.913,0l76.635-76.635v176.542 c0,19.732,23.013,30.51,38.172,17.879l139.636-116.364C410.109,381.982,410.109,364.834,398.943,355.53z M267.681,74.005 l80.01,66.675l-80.01,66.675V74.005z M267.681,440.083V306.733l80.01,66.675L267.681,440.083z" />
+    </g>
+  </SvgIcon>
+);
+
+function SimulatorBattery() {
+  const { themeService, version } = useTheme();
+  const sbState = useSyncExternalStore(StatusBarService.subscribe, StatusBarService.getState);
+  const qs = useSyncExternalStore(QuickSettingsService.subscribe, QuickSettingsService.getState);
+  const isDark = useStore((state) => state.dark);
+
+  const batteryPct = Math.min(Math.max(sbState.batteryPercent, 0), 100);
+  const baseSprite = themeService.getStatusBarBatterySprite();
+  const lowBattery = !sbState.charging && sbState.batteryPercent < 20;
+
+  let themeRgbaSprite: { url: string; frames: number; frameSide: number } | null = null;
+  let rgbaHasBakedBolt = false;
+  if (qs.batterySaverEnabled && sbState.charging) {
+    themeRgbaSprite = themeService.getStatusBarBatteryVariantSprite('power_save_charge');
+    if (themeRgbaSprite) rgbaHasBakedBolt = true;
+    if (!themeRgbaSprite) {
+      themeRgbaSprite = themeService.getStatusBarBatteryVariantSprite('power_save');
+    }
+  } else if (sbState.charging) {
+    themeRgbaSprite = themeService.getStatusBarBatteryVariantSprite('charge');
+    if (themeRgbaSprite) rgbaHasBakedBolt = true;
+  } else if (qs.batterySaverEnabled) {
+    themeRgbaSprite = themeService.getStatusBarBatteryVariantSprite('power_save');
+  }
+
+  const batterySprite = themeRgbaSprite ?? baseSprite;
+  const useThemeRgba = themeRgbaSprite !== null;
+  const batteryFallback = themeService.getStatusBarIcon('battery');
+  const batteryFrames = batterySprite?.frames ?? 0;
+  const batteryFrameIdx =
+    batterySprite && batteryFrames > 1
+      ? Math.min(Math.max(Math.floor(((batteryFrames - 1) * batteryPct) / 100), 0), batteryFrames - 1)
+      : 0;
+
+  const systemTintColor = qs.batterySaverEnabled
+    ? '#F5C518'
+    : sbState.charging
+      ? '#22C55E'
+      : lowBattery
+        ? '#EF4444'
+        : isDark
+          ? '#FFFFFF'
+          : '#000000';
+  const needsBoltOverlay = sbState.charging && !rgbaHasBakedBolt;
+  const batteryBoltUrl = needsBoltOverlay
+    ? themeService.getStatusBarBatteryBoltOverlay()
+    : null;
+  const batteryBoltCoreColor = sbState.fastCharging ? 'rgba(0,0,0,0.92)' : 'rgba(0,0,0,0.78)';
+  const batteryBoltHaloColor = systemTintColor;
+  const shadeIconTintFilter = isDark ? 'brightness(0) invert(1)' : 'none';
+
+  return (
+    <div className="flex items-center gap-1.5 text-[13px] font-semibold">
+      {qs.bluetoothEnabled && (
+        <BluetoothCustomIcon style={{ fontSize: 13, color: 'currentColor' }} />
+      )}
+      {qs.wifiEnabled && (
+        <WifiOnIcon style={{ fontSize: 13, color: 'currentColor' }} />
+      )}
+      <span>{batteryPct}%</span>
+      {batterySprite ? (
+        <div
+          key={`sim_battery_${batteryPct}_${sbState.charging ? 1 : 0}_${sbState.fastCharging ? 1 : 0}_${qs.batterySaverEnabled ? 1 : 0}_${useThemeRgba ? 'r' : 't'}_${version}`}
+          className="relative w-[18px] h-[18px]"
+          aria-label="battery"
+        >
+          {useThemeRgba ? (
+            <div
+              className="absolute inset-0 bg-no-repeat"
+              style={{
+                backgroundImage: `url(${batterySprite.url})`,
+                backgroundSize: `18px ${batteryFrames * 18}px`,
+                backgroundPosition: `0px ${-batteryFrameIdx * 18}px`,
+              }}
+            />
+          ) : (
+            <div
+              className="absolute inset-0"
+              style={{
+                backgroundColor: systemTintColor,
+                WebkitMaskImage: `url(${batterySprite.url})`,
+                maskImage: `url(${batterySprite.url})`,
+                WebkitMaskSize: `18px ${batteryFrames * 18}px`,
+                maskSize: `18px ${batteryFrames * 18}px`,
+                WebkitMaskPosition: `0px ${-batteryFrameIdx * 18}px`,
+                maskPosition: `0px ${-batteryFrameIdx * 18}px`,
+                WebkitMaskRepeat: 'no-repeat',
+                maskRepeat: 'no-repeat',
+              }}
+            />
+          )}
+          {batteryBoltUrl ? (
+            <>
+              <div
+                className="absolute inset-0"
+                style={{
+                  backgroundColor: batteryBoltHaloColor,
+                  WebkitMaskImage: `url(${batteryBoltUrl})`,
+                  maskImage: `url(${batteryBoltUrl})`,
+                  WebkitMaskSize: '20px 20px',
+                  maskSize: '20px 20px',
+                  WebkitMaskPosition: '-1px -1px',
+                  maskPosition: '-1px -1px',
+                  WebkitMaskRepeat: 'no-repeat',
+                  maskRepeat: 'no-repeat',
+                }}
+              />
+              <div
+                className="absolute inset-0"
+                style={{
+                  backgroundColor: batteryBoltCoreColor,
+                  WebkitMaskImage: `url(${batteryBoltUrl})`,
+                  maskImage: `url(${batteryBoltUrl})`,
+                  WebkitMaskSize: '18px 18px',
+                  maskSize: '18px 18px',
+                  WebkitMaskRepeat: 'no-repeat',
+                  maskRepeat: 'no-repeat',
+                }}
+                aria-label="battery-charging"
+              />
+            </>
+          ) : null}
+        </div>
+      ) : batteryFallback ? (
+        <img
+          key={`sim_battery_${version}`}
+          src={batteryFallback}
+          className="w-[18px] h-[18px] object-contain"
+          style={{ filter: shadeIconTintFilter }}
+          alt="battery"
+        />
+      ) : sbState.charging ? (
+        <BatteryCharging size={14} />
+      ) : (
+        <BatteryMedium size={14} fill="currentColor" />
+      )}
+    </div>
+  );
+}
+
 function PhoneContent() {
   const { state, goHome, showRecents, launchApp } = useOS();
-  const [time, setTime] = useState(TimeService.formatTime());
+  const [time, setTime] = useState(TimeService.formatTime12());
+
   const activeAppId = getActiveAppId(state);
   const location = useLocation();
   const navigate = useNavigate();
+
+  const activeApp = desktopApps.find(a => a.id === activeAppId);
+  const bgClass = activeApp?.bgClassName || "bg-white dark:bg-black";
 
   // OS to URL Sync
   useEffect(() => {
@@ -46,7 +215,7 @@ function PhoneContent() {
 
   useEffect(() => {
     const timer = setInterval(() => {
-      setTime(TimeService.formatTime());
+      setTime(TimeService.formatTime12());
     }, 1000);
     return () => clearInterval(timer);
   }, []);
@@ -57,17 +226,16 @@ function PhoneContent() {
     }
   };
 
+  const isDark = useStore((state) => state.dark);
+
   return (
-    <div className="flex-1 flex flex-col h-full overflow-hidden select-none bg-black relative">
+    <div className="flex-1 flex flex-col h-full overflow-hidden select-none relative">
       {/* Status Bar */}
-      <div className="h-9 px-6 pt-2 flex items-center justify-between text-white text-[11px] font-semibold bg-black/40 backdrop-blur-sm z-[90] flex-shrink-0 select-none">
+      <div className={`absolute top-0 inset-x-0 h-9 px-6 pt-2 flex items-center justify-between text-[13px] font-semibold z-[90] select-none pointer-events-none ${isDark ? 'text-white' : 'text-black'}`}>
         <span className="tracking-tight">{time}</span>
-        <div className="flex items-center gap-1.5">
-          <FiWifi size={13} className="opacity-90" />
-          <span className="text-[10px] opacity-75 font-medium">LTE</span>
-          <div className="flex items-center gap-0.5">
-            <span className="text-[9px] opacity-90 mr-0.5">100%</span>
-            <FiBattery size={15} className="opacity-90" />
+        <div className="flex items-center gap-1.5 transform scale-[0.85] origin-right">
+          <div className="flex items-center">
+            <SimulatorBattery />
           </div>
         </div>
       </div>
@@ -75,7 +243,7 @@ function PhoneContent() {
       {/* Main Screen Content */}
       <div className="flex-1 relative overflow-hidden">
         {activeAppId ? (
-          <div className="absolute inset-0 bg-white dark:bg-[#121212] overflow-auto">
+          <div className={`absolute inset-0 overflow-auto pt-9 ${bgClass}`}>
             {renderAppContent(activeAppId)}
           </div>
         ) : (
@@ -93,10 +261,18 @@ function PhoneContent() {
 }
 
 import { useOsStateStore } from "../OsStateStore";
-import { useStore } from "~/shared/stores";
 
 export default function MobileSimulator() {
   const isDark = useOsStateStore(s => s.settings.global.darkModeEnabled);
+  const [bootState, setBootState] = useState({ booting: true, sleep: false, restart: false });
+
+  useEffect(() => {
+    (window as any).__SIM_POWER__ = {
+      sleep: () => setBootState({ booting: true, sleep: true, restart: false }),
+      restart: () => setBootState({ booting: true, sleep: false, restart: true }),
+      lock: () => setBootState({ booting: true, sleep: true, restart: false }),
+    };
+  }, []);
 
   useEffect(() => {
     const globalDark = useStore.getState().dark;
@@ -115,6 +291,14 @@ export default function MobileSimulator() {
     <OSProvider>
       <div className={`w-screen h-screen flex flex-col bg-black overflow-hidden relative ${isDark ? 'dark' : ''}`}>
         <PhoneContent />
+        {bootState.booting && (
+          <MobileBoot 
+            restart={bootState.restart} 
+            sleep={bootState.sleep} 
+            setBooting={(b) => setBootState(prev => ({ ...prev, booting: typeof b === 'function' ? b(prev.booting) : b }))}
+            isLoaded={true} 
+          />
+        )}
       </div>
     </OSProvider>
   );

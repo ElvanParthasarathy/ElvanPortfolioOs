@@ -25,7 +25,7 @@ export const TopEdgeShadeGestureCatcher: React.FC = () => {
     if (SystemShadeService.isOpen()) return;
 
     activeRef.current = true;
-    const kind: ShadePanelKind = e.clientX < window.innerWidth / 2 ? 'notifications' : 'control';
+    const kind: ShadePanelKind = 'control';
     startRef.current = { x: e.clientX, y: e.clientY, t: realNow(), kind, pid: e.pointerId };
     try {
       (e.currentTarget as HTMLDivElement).setPointerCapture(e.pointerId);
