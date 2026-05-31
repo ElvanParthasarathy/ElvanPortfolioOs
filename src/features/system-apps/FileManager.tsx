@@ -113,7 +113,8 @@ const SidebarItem = ({ title, icon, active, onClick }: { title: string, icon: Re
 );
 
 export default function FileManager() {
-  const store = useStore();
+  const fileManagerStore = useStore(state => state.fileManager);
+  const setFileManager = useStore(state => state.setFileManager);
   
   
   
@@ -128,7 +129,7 @@ export default function FileManager() {
   const [loading, setLoading] = useState(false);
 
   React.useEffect(() => {
-    if (!store.fileManager._isLoaded) {
+    if (!fileManagerStore._isLoaded) {
       setLoading(true);
       getPortfolioSection('fileManager').then(data => {
         if (data) {
@@ -150,16 +151,16 @@ export default function FileManager() {
               }
           });
           data._isLoaded = true;
-          store.setFileManager(data);
+          setFileManager(data);
         } else {
-          store.setFileManager({ _isLoaded: true, folders: {}, files: {} });
+          setFileManager({ _isLoaded: true, folders: {}, files: {} });
         }
         setLoading(false);
       }).catch(err => {
         setLoading(false);
       });
     }
-  }, [store]);
+  }, [fileManagerStore._isLoaded, setFileManager]);
 
   let data: any[] = [];
   let currentTitle: string = cdir;
@@ -175,8 +176,8 @@ export default function FileManager() {
   };
 
   if (cdir === 'Journey') {
-    const folders = store.fileManager?.folders || {};
-    const files = store.fileManager?.files || {};
+    const folders = fileManagerStore?.folders || {};
+    const files = fileManagerStore?.files || {};
     const currentFolderId = journeyPath[journeyPath.length - 1].id;
     currentTitle = journeyPath[journeyPath.length - 1].name;
 
@@ -198,7 +199,7 @@ export default function FileManager() {
 
   let viewMode = 'grid';
   if (cdir === 'Journey') {
-    const folders = store.fileManager?.folders || {};
+    const folders = fileManagerStore?.folders || {};
     const currentFolderId = journeyPath[journeyPath.length - 1].id;
     if (folders[currentFolderId]) {
       viewMode = folders[currentFolderId].viewMode || 'grid';

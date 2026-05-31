@@ -120,7 +120,8 @@ const FileIcon = ({ type = "file" }: { type?: string }) => {
 import { useLocation, useNavigate, useNavigationType } from "react-router-dom";
 
 export default function MyFilesMobile() {
-  const store = useStore();
+  const fileManagerStore = useStore(state => state.fileManager);
+  const setFileManager = useStore(state => state.setFileManager);
   const fileManager = { ...defaultMockFiles };
   const ABOUT_ME_KEY = "About me";
 
@@ -229,7 +230,7 @@ export default function MyFilesMobile() {
   }, [cdir]);
 
   React.useEffect(() => {
-    if (!store.fileManager._isLoaded) {
+    if (!fileManagerStore._isLoaded) {
       setLoading(true);
       getPortfolioSection('fileManager').then(data => {
         if (data) {
@@ -250,16 +251,16 @@ export default function MyFilesMobile() {
             }
           });
           data._isLoaded = true;
-          store.setFileManager(data);
+          setFileManager(data);
         } else {
-          store.setFileManager({ _isLoaded: true, folders: {}, files: {} });
+          setFileManager({ _isLoaded: true, folders: {}, files: {} });
         }
         setLoading(false);
       }).catch(err => {
         setLoading(false);
       });
     }
-  }, [store]);
+  }, [fileManagerStore._isLoaded, setFileManager]);
 
   const handleOpenItem = (item: any) => {
     if (item.type === 'folder') {
@@ -274,6 +275,10 @@ export default function MyFilesMobile() {
         });
       }
     } else {
+      if (item.openExternal && item.link) {
+        window.open(item.link, '_blank');
+        return;
+      }
       const previewId = `_preview_${item.type || item.id}`;
       (window as any)._currentMobilePreviewItem = item;
       navigate(`/mobile/${appId}/${encodeURIComponent(previewId)}`, {
@@ -336,14 +341,13 @@ export default function MyFilesMobile() {
       }
     } else if (item.type === 'pdf') {
       if (item.openExternal) {
-        window.open(item.link, '_blank');
         previewComponent = <div className="p-4 text-center text-gray-500">Opening externally...</div>;
       } else {
         // Emulating a clean in-app PDF embed via iframe
         const embedLink = item.link?.replace(/\/view\??.*/, '/preview');
         previewComponent = (
           <div className="w-full h-full flex flex-col bg-[#0f0f0f] overflow-hidden pt-3 relative">
-            <iframe src={embedLink} className="flex-1 w-full border-0 block absolute" style={{ height: '125%', width: '125%', zoom: 0.8 } as any} title={item.name} allow="autoplay" />
+            <iframe src={embedLink} className="flex-1 w-full border-0 block" style={{ height: '100%', width: '100%' }} title={item.name} allow="autoplay" />
           </div>
         );
       }
@@ -359,7 +363,6 @@ export default function MyFilesMobile() {
       );
     } else if (item.type === 'image') {
       if (item.openExternal) {
-        window.open(item.link, '_blank');
         previewComponent = <div className="p-4 text-center text-gray-500">Opening externally...</div>;
       } else {
         let imgUrl = item.link;
@@ -380,8 +383,8 @@ export default function MyFilesMobile() {
   } else if (cdir === 'Browse') {
     // Handled specifically in rendering
   } else if (cdir === 'Journey') {
-    const folders = store.fileManager?.folders || {};
-    const files = store.fileManager?.files || {};
+    const folders = fileManagerStore?.folders || {};
+    const files = fileManagerStore?.files || {};
     const currentFolderId = journeyPath[journeyPath.length - 1].id;
     currentTitle = journeyPath[journeyPath.length - 1].name;
 
