@@ -130,10 +130,15 @@ export default function TaskbarItem({
       {/* Tooltip / Preview Card */}
       {isOpen ? (
         <div 
-          onClick={(e) => e.stopPropagation()}
+          onClick={(e) => {
+            e.stopPropagation();
+            setClicked(true);
+            if (cancelPreview) cancelPreview();
+            openApp(id);
+          }}
           onMouseEnter={handleMouseEnter}
           onMouseLeave={handleMouseLeave}
-          className={`absolute bottom-[54px] left-1/2 -translate-x-1/2 p-1.5 bg-slate-100/90 dark:bg-[#202020]/90 backdrop-blur-2xl border border-slate-300/50 dark:border-white/5 rounded-lg shadow-2xl transition-all duration-200 pointer-events-auto z-[10000] flex flex-col items-center justify-between w-[160px] h-[120px] origin-bottom after:content-[''] after:absolute after:-bottom-[14px] after:left-0 after:w-full after:h-[14px] ${
+          className={`absolute bottom-[54px] left-1/2 -translate-x-1/2 p-1.5 bg-slate-100/90 dark:bg-[#202020]/90 backdrop-blur-2xl border border-slate-300/50 dark:border-white/5 rounded-lg shadow-2xl transition-all duration-200 pointer-events-auto z-[10000] flex flex-col items-center justify-between w-[160px] h-[120px] origin-bottom after:content-[''] after:absolute after:-bottom-[14px] after:left-0 after:w-full after:h-[14px] cursor-pointer ${
             showPreview && !showContextMenu ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-3 pointer-events-none'
           }`}>
           <div className="w-full flex items-center justify-start space-x-2 px-1 mb-1 flex-shrink-0">
