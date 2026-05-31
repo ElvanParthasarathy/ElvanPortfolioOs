@@ -172,10 +172,10 @@ export function alignLayoutToUserRequirements(layout: LauncherLayout, appRegistr
   });
 
   // 2) Separate workspace apps
-  // Screen 1: All apps except terminal and hotseat apps
-  // Screen 2: Only terminal app
-  const screen1AppIds = validAppIds.filter(id => id !== 'terminal' && !desiredHotseatAppIds.includes(id));
-  const screen2AppIds = validAppIds.filter(id => id === 'terminal');
+  // Screen 1: All apps except terminal, portfolio legacy, and hotseat apps
+  // Screen 2: Only terminal app and portfolio legacy app
+  const screen1AppIds = validAppIds.filter(id => id !== 'terminal' && id !== 'portfolio' && !desiredHotseatAppIds.includes(id));
+  const screen2AppIds = validAppIds.filter(id => id === 'terminal' || id === 'portfolio');
 
   const grid = layout.grid || DEFAULT_LAUNCHER_GRID;
   

@@ -1122,11 +1122,13 @@ export const SystemShade: React.FC = () => {
       return;
     }
 
-    if (s.mode === 'vertical' && s.canVerticalClose && dy < -90 && Math.abs(dx) < 90) {
-      shadeGestureRef.current = null;
-      setShadeDragOffsetX(0);
-      setIsShadeDragging(false);
-      onClose();
+    if (s.mode === 'vertical' && s.canVerticalClose && dy < 0 && Math.abs(dx) < 90) {
+      // Track finger position for smooth close: dy is negative (upward)
+      const containerEl = document.querySelector('[data-mobile-viewport]') as HTMLElement;
+      const containerHeight = containerEl?.clientHeight || window.innerHeight;
+      // progress: 1 = fully open, 0 = fully closed
+      const progress = Math.max(0, Math.min(1, 1 + dy / containerHeight));
+      SystemShadeService.setDragProgress(progress, s.kind);
     }
   };
   const onPanelPointerUp = (e: React.PointerEvent<HTMLDivElement>) => {
@@ -1134,7 +1136,27 @@ export const SystemShade: React.FC = () => {
     if (!s || s.pid !== e.pointerId) return;
     const dy = e.clientY - s.y;
     const dx = e.clientX - s.x;
+    const dt = Date.now() - (s as any)._ts || 1;
     shadeGestureRef.current = null;
+
+    if (s.mode === 'vertical' && s.canVerticalClose && dy < 0) {
+      const containerEl = document.querySelector('[data-mobile-viewport]') as HTMLElement;
+      const containerHeight = containerEl?.clientHeight || window.innerHeight;
+      const progress = 1 + dy / containerHeight;
+      const velocity = Math.abs(dy) / (Date.now() - performance.now() + 1); // approximate
+
+      // Quick flick up (velocity) or dragged past 65% up → close
+      if (progress < 0.65 || Math.abs(dy / containerHeight) > 0.25) {
+        onClose();
+      } else {
+        // Snap back open
+        SystemShadeService.open(s.kind);
+      }
+      setShadeDragOffsetX(0);
+      setIsShadeDragging(false);
+      return;
+    }
+
     if (s.mode === 'horizontal') {
       const target = getShadeSwipeTarget(s.kind, { dx, dy });
       if (target) SystemShadeService.open(target);
@@ -1148,6 +1170,10 @@ export const SystemShade: React.FC = () => {
     if (!s || s.pid !== e.pointerId) return;
     shadeGestureRef.current = null;
     // pointercancel 不会有后续 click，绝不能置位 suppressShadeClickRef，否则会吞掉下次合法点击。
+    if (s.mode === 'vertical' && shade.dragProgress !== null) {
+      // Snap back open on cancel
+      SystemShadeService.open(s.kind);
+    }
     setShadeDragOffsetX(0);
     setIsShadeDragging(false);
   };
@@ -1209,6 +1235,36 @@ export const SystemShade: React.FC = () => {
   };
 
   const open = shade.open;
+  const dragProgress = shade.dragProgress;
+  const isDragging = dragProgress !== null;
+
+  // Samsung/iOS-style phased animation:
+  // Phase 1 (0% – 35%): Blur fades in fully, elements stay hidden
+  // Phase 2 (35% – 100%): Blur stays full, elements slide in
+  const BLUR_PHASE_END = 0.35; // blur reaches 100% at 35% drag
+
+  // Background blur: reaches full opacity fast (by 35% of drag)
+  const bgOpacity = isDragging
+    ? Math.min(1, dragProgress / BLUR_PHASE_END)
+    : open ? 1 : 0;
+
+  // Content elements: only start moving after blur is established
+  // Maps dragProgress 0.35–1.0 → translateY -100% to 0%
+  const contentProgress = isDragging
+    ? Math.max(0, (dragProgress - BLUR_PHASE_END) / (1 - BLUR_PHASE_END))
+    : open ? 1 : 0;
+
+  const contentTranslateY = isDragging
+    ? `translateY(${-100 + contentProgress * 100}%)`
+    : open
+      ? 'translateY(0)'
+      : 'translateY(-100%)';
+
+  const scrimOpacity = isDragging
+    ? Math.min(0.15, dragProgress * 0.3)
+    : open ? 0.15 : 0;
+
+  const isVisible = open || isDragging;
 
   useEffect(() => {
     wasShadeOpenRef.current = open;
@@ -1217,21 +1273,38 @@ export const SystemShade: React.FC = () => {
   return (
     <div
       data-no-clipboard="true"
-      className={`fixed inset-0 select-none ${open ? 'pointer-events-auto' : 'pointer-events-none'}`}
+      className={`fixed inset-0 select-none ${isVisible ? 'pointer-events-auto' : 'pointer-events-none'}`}
       style={{ zIndex: zIndexSystemShade }}
     >
-      {/* Scrim */}
+      {/* Scrim (click-to-close overlay) */}
       <div
-        className={`absolute inset-0 transition-opacity ${open ? 'opacity-100' : 'opacity-0'}`}
-        style={{ backgroundColor: 'rgba(0,0,0,0.15)' }}
+        className="absolute inset-0"
+        style={{
+          backgroundColor: `rgba(0,0,0,${scrimOpacity})`,
+          transition: isDragging ? 'none' : `background-color ${transitionDuration}ms ease-out`,
+        }}
         onClick={onClose}
       />
 
-      {/* Panel */}
+      {/* Background blur layer — stays fixed, fades in/out */}
+      <div
+        className="absolute inset-0 pointer-events-none"
+        style={{
+          ...BackgroundBlur(),
+          opacity: bgOpacity,
+          transition: isDragging ? 'none' : `opacity ${transitionDuration}ms ease-out`,
+        }}
+      />
+
+      {/* Content panel — slides with finger */}
       <div
         ref={panelRef}
-        className={`absolute inset-0 touch-none overflow-hidden transition-transform ease-out ${open ? 'translate-y-0' : '-translate-y-full'}`}
-        style={{ transitionDuration: `${transitionDuration}ms` }}
+        className="absolute inset-0 touch-none overflow-hidden"
+        style={{
+          transform: contentTranslateY,
+          transition: isDragging ? 'none' : `transform ${transitionDuration}ms cubic-bezier(0.2, 0.8, 0.2, 1)`,
+          willChange: isDragging ? 'transform' : 'auto',
+        }}
         onClickCapture={onPanelClickCapture}
         onPointerDown={onPanelPointerDown}
         onPointerMove={onPanelPointerMove}
@@ -1239,7 +1312,6 @@ export const SystemShade: React.FC = () => {
         onPointerCancel={onPanelPointerCancel}
         onWheel={onPanelWheel}
       >
-        <div className="absolute inset-0 pointer-events-none" style={BackgroundBlur()} />
         <div className="relative h-full w-full">
           <ControlCenterPanel
             qs={qs}

@@ -8,7 +8,6 @@ import ElvanLegacy from "~/features/projects/ElvanLegacy";
 import Elvan from "~/features/projects/Elvan";
 import Neram from "~/features/projects/Neram";
 import FileManager from "~/features/system-apps/FileManager";
-import MyFilesMobile from "~/features/system-apps/MyFilesMobile";
 import Settings from "~/features/system-apps/Settings";
 import Zoomer from "~/features/system-apps/Zoomer";
 import Chrome from "~/features/system-apps/Chrome";
@@ -178,19 +177,7 @@ const apps: AppsData[] = [
     bgClassName: "bg-white dark:bg-[#1e1e1e]",
     content: <FileManager />,
   },
-  {
-    id: "myfilesmobile",
-    title: "Myfilesmobile",
-    desktop: false,
-    width: 380,
-    height: 700,
-    minWidth: 320,
-    minHeight: 400,
-    show: false,
-    img: "img/icons/image_processed.png",
-    bgClassName: "bg-white dark:bg-[#121212]",
-    content: <MyFilesMobile />,
-  },
+
 
 
 

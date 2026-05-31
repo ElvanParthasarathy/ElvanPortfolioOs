@@ -87,7 +87,10 @@ function handleRouting() {
   loadPage(page);
 }
 
-// --- 4. CLICK HANDLER (History Fix) ---
+// --- 4. CLICK HANDLER (History Stack) ---
+// Track navigation depth for back-button integration
+window._legacyNavDepth = 0;
+
 document.querySelectorAll("a[data-page]").forEach(link => {
   link.addEventListener("click", (e) => {
     e.preventDefault();
@@ -96,14 +99,21 @@ document.querySelectorAll("a[data-page]").forEach(link => {
     // Ignore if already on the page
     if (window.location.hash.replace("#", "") === page) return;
     
-    // Replace state to prevent "Back Button Trap"
-    history.replaceState(null, null, `#${page}`);
+    // Push state to build a proper history stack (home → skills → experience)
+    history.pushState(null, null, `#${page}`);
+    window._legacyNavDepth++;
     
     handleRouting();
   });
 });
 
 window.addEventListener("hashchange", handleRouting);
+
+// Decrement depth when browser/OS back navigates within the app
+window.addEventListener("popstate", () => {
+  if (window._legacyNavDepth > 0) window._legacyNavDepth--;
+  handleRouting();
+});
 
 window.addEventListener("DOMContentLoaded", () => {
   handleRouting();
@@ -131,9 +141,13 @@ if (backBtn) {
     e.preventDefault();
     const currentPage = window.location.hash.replace("#", "") || "home";
     
-    if (currentPage !== "home") {
-      // Go to home
+    if (currentPage !== "home" && window._legacyNavDepth > 0) {
+      // Go back in history stack
+      history.back();
+    } else if (currentPage !== "home") {
+      // Fallback: navigate to home directly
       history.replaceState(null, null, `#home`);
+      window._legacyNavDepth = 0;
       handleRouting();
     } else {
       // Exit app

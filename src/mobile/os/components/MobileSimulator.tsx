@@ -2,7 +2,7 @@ import React, { useEffect, useState } from "react";
 import { OSProvider, useOS } from "../OSContext";
 import { Launcher } from "../launcher/Launcher";
 import { getActiveAppId } from "../taskUtils";
-import { renderAppContent } from "../data/appRegistry";
+import { renderAppContent, getAppManifest } from "../data/appRegistry";
 import { motion, AnimatePresence } from "framer-motion";
 
 import * as TimeService from "../TimeService";
@@ -190,7 +190,15 @@ function PhoneContent() {
   const navigate = useNavigate();
 
   const activeApp = desktopApps.find(a => a.id === activeAppId);
+  const activeManifest = activeAppId ? getAppManifest(activeAppId as any) : undefined;
   const bgClass = activeApp?.bgClassName || "bg-white dark:bg-black";
+
+  let splashIconUrl: string | undefined = undefined;
+  if (activeApp?.img) {
+    splashIconUrl = activeApp.img.startsWith('/') ? activeApp.img : `/${activeApp.img}`;
+  } else if (activeManifest && typeof activeManifest.icon === 'string') {
+    splashIconUrl = activeManifest.icon.startsWith('/') ? activeManifest.icon : `/${activeManifest.icon}`;
+  }
 
   // OS to URL Sync
   useEffect(() => {
@@ -242,7 +250,7 @@ function PhoneContent() {
   const isDark = useStore((state) => state.dark);
 
   return (
-    <div className="flex-1 flex flex-col h-full overflow-hidden select-none relative">
+    <div data-mobile-viewport="true" className="flex-1 flex flex-col h-full overflow-hidden select-none relative">
       {/* Status Bar */}
       <div className={`absolute top-0 inset-x-0 h-9 px-6 pt-2 flex items-center justify-between text-[13px] font-semibold z-[90] select-none pointer-events-none ${isDark ? 'text-white' : 'text-black'}`}>
         <span className="tracking-tight">{time}</span>
@@ -282,11 +290,13 @@ function PhoneContent() {
                       transition={{ duration: 0.4, ease: [0.2, 0, 0, 1] }}
                       className="flex flex-col items-center"
                     >
-                      <img 
-                        src={activeApp?.img ? (activeApp.img.startsWith('/') ? activeApp.img : `/${activeApp.img}`) : undefined} 
-                        className="w-20 h-20 mb-4 object-contain drop-shadow-md" 
-                        alt="" 
-                      />
+                      {splashIconUrl && (
+                        <img 
+                          src={splashIconUrl} 
+                          className="w-20 h-20 mb-4 object-contain drop-shadow-md" 
+                          alt="" 
+                        />
+                      )}
                     </motion.div>
                   </motion.div>
                 )}

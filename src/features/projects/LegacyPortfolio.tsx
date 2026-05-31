@@ -1,4 +1,5 @@
 import React, { useEffect, useRef, useState } from "react";
+import { motion, AnimatePresence } from "framer-motion";
 
 export default function LegacyPortfolio() {
   const [loading, setLoading] = useState(true);
@@ -25,38 +26,26 @@ export default function LegacyPortfolio() {
 
   return (
     <div className="w-full h-full overflow-hidden bg-white dark:bg-[#121212] relative">
-      <style>{`
-        @keyframes neram-spin {
-          to { transform: rotate(360deg); }
-        }
-        .neram-spinner {
-          width: 28px;
-          height: 28px;
-          border: 3px solid rgba(0, 122, 255, 0.15);
-          border-top-color: #007AFF;
-          border-radius: 50%;
-          animation: neram-spin 1s linear infinite;
-        }
-      `}</style>
-      
-      {/* Premium Glassmorphic Splash Screen */}
-      <div 
-        className={`absolute inset-0 z-50 flex flex-col items-center justify-center bg-[#F5F5F7] dark:bg-[#121212] transition-opacity duration-150 ease-in-out ${
-          loading ? "opacity-100" : "opacity-0 pointer-events-none"
-        }`}
-      >
-        <div className="flex flex-col items-center animate-pulse duration-1000">
-          <img 
-            src="img/icons/portfolio_legacy.svg" 
-            alt="Portfolio Legacy" 
-            className="w-20 h-20 rounded-full shadow-lg shadow-black/10 dark:shadow-black/30 object-contain mb-6 border border-white/10"
-          />
-          <div className="neram-spinner" />
-          <span className="mt-4 text-xs font-semibold tracking-wider text-slate-400 dark:text-slate-500 uppercase">
-            Loading Portfolio Legacy
-          </span>
-        </div>
-      </div>
+      <AnimatePresence>
+        {loading && (
+          <motion.div
+            key="splash"
+            initial={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: 0.3, ease: 'easeOut' }}
+            className="absolute inset-0 z-50 flex items-center justify-center bg-[#F5F5F7] dark:bg-[#121212]"
+          >
+            <motion.img
+              src="/img/icons/portfolio_legacy.svg"
+              alt=""
+              className="w-20 h-20 object-contain drop-shadow-md"
+              initial={{ scale: 0.8, opacity: 0 }}
+              animate={{ scale: 1, opacity: 1 }}
+              transition={{ duration: 0.4, ease: [0.2, 0, 0, 1] }}
+            />
+          </motion.div>
+        )}
+      </AnimatePresence>
 
       <iframe
         title="Legacy Portfolio"

@@ -108,6 +108,8 @@ export interface QuickSettingsState {
 export interface SystemShadeSnapshot {
   open: boolean;
   kind: ShadePanelKind;
+  /** null = not dragging, 0–1 = pull-down progress (finger tracking) */
+  dragProgress: number | null;
 }
 
 // ============================================================================

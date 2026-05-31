@@ -73,9 +73,29 @@
         }
       })();
     </script>
-      <script type="module" crossorigin src="./assets/index-DwQT1BSa.js"></script>
-      <link rel="stylesheet" crossorigin href="./assets/index-BqpuO6ug.css">
-    </head>
+    <script>
+      (function() {
+        // Expose mock AppNavigatorRegistry for integration with parent container's back-override handler (e.g. MyFilesMobile)
+        window.AppNavigatorRegistry = {
+          getBackHandler: function(appId) {
+            return function() {
+              const currentPath = window.location.pathname;
+              const cleanPath = currentPath.replace(/\/+$/, '');
+              const isAtRoot = cleanPath === '/neram' || cleanPath === '/neram/index.html' || cleanPath === '';
+              
+              if (!isAtRoot) {
+                window.history.back();
+                return true; // Back action handled internally
+              }
+              return false; // Fallback to parent handler (exit app preview)
+            };
+          }
+        };
+      })();
+    </script>
+    <script type="module" crossorigin src="./assets/index-DwQT1BSa.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-BqpuO6ug.css">
+  </head>
   <body>
     <div id="root"></div>
 

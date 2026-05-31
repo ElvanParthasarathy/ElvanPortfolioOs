@@ -9,18 +9,20 @@ import PackageManagerService from '../PackageManagerService';
 import { AppErrorBoundary } from '../components/AppErrorBoundary';
 import { AppLaunchSplash } from '../components/AppLaunchSplash';
 import desktopApps from '~/shared/configs/apps';
+import MyFilesMobile from '~/features/system-apps/MyFilesMobile';
 
 import { SFInfoCircleFill, SFDocumentFill, SFPersonCropCircleFill } from 'sf-symbols-lib';
 
 const ALLOWED_MOBILE_APPS = [
-  "myfilesmobile",
   "chrome",
   "neram-student",
   "neram-admin",
   "resume",
   "about-me",
   "contact-me",
-  "terminal"
+  "terminal",
+  "elvan",
+  "portfolio"
 ];
 
 // Map desktop apps to mobile AppManifest
@@ -51,7 +53,7 @@ export const APP_REGISTRY: AppManifest[] = desktopApps
       iconForeground = '#000000'; // Default black for other apps if background is white
     }
 
-    const displayName = app.id === 'myfilesmobile' ? 'My Files' : app.title;
+    const displayName = app.title;
 
     return {
       id: app.id,
@@ -75,6 +77,29 @@ export const APP_REGISTRY: AppManifest[] = desktopApps
       },
     };
   });
+
+// MyFilesMobile - native mobile-only app (not from desktop config)
+APP_REGISTRY.push({
+  id: 'myfilesmobile',
+  packageName: 'com.portfolio.myfilesmobile',
+  displayName: 'My Files',
+  displayNameEn: 'My Files',
+  version: '1.0.0',
+  versionCode: 1,
+  type: 'system',
+  icon: '/img/icons/image_processed.png',
+  iconBackground: '#ffffff',
+  iconForeground: '#000000',
+  theme: {
+    colors: {
+      primary: '#007AFF',
+      background: '#ffffff',
+      textPrimary: '#000000',
+      textSecondary: '#666666',
+      statusBarForeground: 'dark',
+    }
+  },
+});
 
 export const AppLoadingFallback = () => (
   <div className="h-full w-full bg-white flex flex-col items-center justify-center gap-3">
@@ -117,6 +142,9 @@ export function getLocalizedAppName(appId: AppId): string {
 }
 
 export function renderAppContent(appId: AppId): React.ReactNode {
+  // Native mobile-only apps
+  if (appId === 'myfilesmobile') return <MyFilesMobile />;
+
   const desktopApp = desktopApps.find(app => app.id === appId);
   
   if (desktopApp && desktopApp.content) {

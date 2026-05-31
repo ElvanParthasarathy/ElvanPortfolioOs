@@ -7,6 +7,7 @@ import { TextSelectionService } from './TextSelectionService';
 const base = createVolatileOsStore<SystemShadeSnapshot>('shade', {
   open: false,
   kind: 'notifications',
+  dragProgress: null,
 });
 
 export const SystemShadeService = {
@@ -21,19 +22,26 @@ export const SystemShadeService = {
     return base.getState().open;
   },
 
+  /** Set drag progress (0–1) for finger-tracking pull-down. null = not dragging. */
+  setDragProgress(progress: number | null, kind?: ShadePanelKind): void {
+    const state = base.getState();
+    const k = kind ?? state.kind;
+    base.setState({ ...state, kind: k, dragProgress: progress }, true);
+  },
+
   open(kind: ShadePanelKind): void {
     KeyboardService.hide();
     TextSelectionService.hideSelectionMenu();
 
     const state = base.getState();
-    if (state.open && state.kind === kind) return;
-    base.setState({ open: true, kind }, true);
+    if (state.open && state.kind === kind && state.dragProgress === null) return;
+    base.setState({ open: true, kind, dragProgress: null }, true);
   },
 
   close(): void {
     const state = base.getState();
-    if (!state.open) return;
-    base.setState({ ...state, open: false }, true);
+    if (!state.open && state.dragProgress === null) return;
+    base.setState({ ...state, open: false, dragProgress: null }, true);
   },
 
   toggle(kind: ShadePanelKind): void {

@@ -33,7 +33,6 @@ const defaultMockFiles = {
   ],
   "Older versions": [
     { id: "neram-legacy-v1", appId: "neram-legacy-v1", name: "Neram Legacy V1", type: "app" },
-    { id: "neram", appId: "neram", name: "Neram Legacy V2", type: "app" },
   ],
   "Elvan Navil": [
     { id: "navil-app", appId: "elvan", name: "Navil", type: "app" },
@@ -64,7 +63,6 @@ const defaultMockFiles = {
   "Trash": [
     { id: "portfolio-legacy-trash", appId: "portfolio", name: "Portfolio Legacy", type: "app" },
     { id: "neram-legacy-v1-trash", appId: "neram-legacy-v1", name: "Neram Legacy V1", type: "app" },
-    { id: "neram-trash", appId: "neram", name: "Neram Legacy V2", type: "app" },
     { id: "elvan-legacy-trash", appId: "elvan-legacy", name: "Navil Legacy", type: "app" }
   ],
 };
@@ -344,8 +342,8 @@ export default function MyFilesMobile() {
         // Emulating a clean in-app PDF embed via iframe
         const embedLink = item.link?.replace(/\/view\??.*/, '/preview');
         previewComponent = (
-          <div className="w-full h-full bg-white dark:bg-[#1e1e1e]">
-            <iframe src={embedLink} className="w-full h-full border-0 block" title={item.name} allow="autoplay" />
+          <div className="w-full h-full flex flex-col bg-[#0f0f0f] overflow-hidden pt-3">
+            <iframe src={embedLink} className="flex-1 w-full border-0 block" style={{ height: '100%', width: '100%' }} title={item.name} allow="autoplay" />
           </div>
         );
       }
@@ -465,19 +463,16 @@ export default function MyFilesMobile() {
 
   const slideVariants = {
     enter: (direction: number) => ({
-      x: direction > 0 ? '100%' : '-30%',
-      opacity: 0,
-      zIndex: direction > 0 ? 10 : 0,
+      x: direction > 0 ? 40 : -40,
+      opacity: 0.45,
     }),
     center: {
       x: 0,
       opacity: 1,
-      zIndex: 5,
     },
     exit: (direction: number) => ({
-      x: direction < 0 ? '100%' : '-30%',
-      opacity: 0,
-      zIndex: direction < 0 ? 10 : 0,
+      x: direction < 0 ? 40 : -40,
+      opacity: 0.45,
     })
   };
 
@@ -494,7 +489,12 @@ export default function MyFilesMobile() {
             initial="enter"
             animate="center"
             exit="exit"
-            transition={{ type: "tween", duration: 0.3, ease: "easeOut" }}
+            transition={{ type: "tween", duration: 0.4, ease: [0.2, 0.8, 0.2, 1] }}
+            style={{
+              willChange: 'transform, opacity',
+              backfaceVisibility: 'hidden',
+              WebkitBackfaceVisibility: 'hidden',
+            } as React.CSSProperties}
             className="absolute inset-0 flex flex-col w-full h-full bg-[#e9ebef] dark:bg-black"
           >
             {cdir === 'Browse' ? (

@@ -11,6 +11,24 @@
   
   <link rel="stylesheet" href="assets/css/style.css">
   <link rel="stylesheet" href="assets/css/mobile.css">
+  <script>
+    (function() {
+      // Expose mock AppNavigatorRegistry for integration with parent container's back-override handler
+      window.AppNavigatorRegistry = {
+        getBackHandler: function(appId) {
+          return function() {
+            // Use navDepth tracked by app.js to step back through history stack
+            if (window._legacyNavDepth > 0) {
+              window.history.back();
+              return true; // Back action handled internally (popstate listener in app.js will decrement depth)
+            }
+            // At root (home) - let parent exit the app preview
+            return false;
+          };
+        }
+      };
+    })();
+  </script>
 </head>
 <body>
   
