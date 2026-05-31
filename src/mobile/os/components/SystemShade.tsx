@@ -428,13 +428,26 @@ const ControlCenterPanel: React.FC<{
     return `${hours.toString().padStart(2, '0')}:${d.getMinutes().toString().padStart(2, '0')}`;
   };
 
+  const getTamilDate = () => {
+    const d = new Date();
+    const tamilDays = ["ஞாயிறு", "திங்கள்", "செவ்வாய்", "அறிவன்", "வியாழன்", "வெள்ளி", "காரி"];
+    const tamilMonths = ["ஜனவரி", "ஃபிப்ரவரி", "மார்ச்", "ஏப்ரல்", "மே", "ஜூன்", "ஜூலை", "ஆகஸ்ட்", "செப்டம்பர்", "அக்டோபர்", "நவம்பர்", "டிசம்பர்"];
+    return (
+      <span className="flex items-center justify-center">
+        <span style={{ fontFamily: '"Mukta Malar", sans-serif' }}>{tamilDays[d.getDay()]}</span>
+        <span style={{ fontFamily: '"Google Sans", sans-serif' }}>,&nbsp;{d.getDate()}&nbsp;</span>
+        <span style={{ fontFamily: '"Mukta Malar", sans-serif' }}>{tamilMonths[d.getMonth()]}</span>
+      </span>
+    );
+  };
+
   const [timeStr, setTimeStr] = useState(get12HrTime());
-  const [dateStr, setDateStr] = useState(`${TimeService.getDayOfWeek()}, ${TimeService.formatDate()}`);
+  const [dateNode, setDateNode] = useState<React.ReactNode>(getTamilDate());
 
   useEffect(() => {
     const timer = setInterval(() => {
       setTimeStr(get12HrTime());
-      setDateStr(`${TimeService.getDayOfWeek()}, ${TimeService.formatDate()}`);
+      setDateNode(getTamilDate());
     }, 1000);
     return () => clearInterval(timer);
   }, []);
@@ -754,8 +767,8 @@ const ControlCenterPanel: React.FC<{
               <span className="text-[54px] font-light tracking-tight text-black/95 dark:text-white/95 leading-none">
                 {timeStr}
               </span>
-              <span className="text-[12px] font-semibold text-black/50 dark:text-white/50 mt-3 tracking-wider">
-                {dateStr}
+              <span className="text-[13px] font-medium text-black/80 dark:text-white/80 mt-3 tracking-wider">
+                {dateNode}
               </span>
             </div>
 

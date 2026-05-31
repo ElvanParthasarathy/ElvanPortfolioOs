@@ -94,18 +94,18 @@ function SimulatorBattery() {
   const shadeIconTintFilter = isDark ? 'brightness(0) invert(1)' : 'none';
 
   return (
-    <div className="flex items-center gap-1.5 text-[13px] font-semibold">
+    <div className="flex items-center gap-1.5 text-[13px] font-semibold leading-none">
       {qs.bluetoothEnabled && (
-        <BluetoothCustomIcon style={{ fontSize: 13, color: 'currentColor' }} />
+        <BluetoothCustomIcon style={{ fontSize: 14, color: 'currentColor' }} />
       )}
       {qs.wifiEnabled && (
-        <WifiOnIcon style={{ fontSize: 13, color: 'currentColor' }} />
+        <WifiOnIcon style={{ fontSize: 14, color: 'currentColor' }} />
       )}
-      <span>{batteryPct}%</span>
+      <span className="mt-[1px]">{batteryPct}%</span>
       {batterySprite ? (
         <div
           key={`sim_battery_${batteryPct}_${sbState.charging ? 1 : 0}_${sbState.fastCharging ? 1 : 0}_${qs.batterySaverEnabled ? 1 : 0}_${useThemeRgba ? 'r' : 't'}_${version}`}
-          className="relative w-[18px] h-[18px]"
+          className="relative w-[22px] h-[22px]"
           aria-label="battery"
         >
           {useThemeRgba ? (
@@ -113,8 +113,8 @@ function SimulatorBattery() {
               className="absolute inset-0 bg-no-repeat"
               style={{
                 backgroundImage: `url(${batterySprite.url})`,
-                backgroundSize: `18px ${batteryFrames * 18}px`,
-                backgroundPosition: `0px ${-batteryFrameIdx * 18}px`,
+                backgroundSize: `22px ${batteryFrames * 22}px`,
+                backgroundPosition: `0px ${-batteryFrameIdx * 22}px`,
               }}
             />
           ) : (
@@ -124,10 +124,10 @@ function SimulatorBattery() {
                 backgroundColor: systemTintColor,
                 WebkitMaskImage: `url(${batterySprite.url})`,
                 maskImage: `url(${batterySprite.url})`,
-                WebkitMaskSize: `18px ${batteryFrames * 18}px`,
-                maskSize: `18px ${batteryFrames * 18}px`,
-                WebkitMaskPosition: `0px ${-batteryFrameIdx * 18}px`,
-                maskPosition: `0px ${-batteryFrameIdx * 18}px`,
+                WebkitMaskSize: `22px ${batteryFrames * 22}px`,
+                maskSize: `22px ${batteryFrames * 22}px`,
+                WebkitMaskPosition: `0px ${-batteryFrameIdx * 22}px`,
+                maskPosition: `0px ${-batteryFrameIdx * 22}px`,
                 WebkitMaskRepeat: 'no-repeat',
                 maskRepeat: 'no-repeat',
               }}
@@ -141,8 +141,8 @@ function SimulatorBattery() {
                   backgroundColor: batteryBoltHaloColor,
                   WebkitMaskImage: `url(${batteryBoltUrl})`,
                   maskImage: `url(${batteryBoltUrl})`,
-                  WebkitMaskSize: '20px 20px',
-                  maskSize: '20px 20px',
+                  WebkitMaskSize: '24px 24px',
+                  maskSize: '24px 24px',
                   WebkitMaskPosition: '-1px -1px',
                   maskPosition: '-1px -1px',
                   WebkitMaskRepeat: 'no-repeat',
@@ -155,8 +155,8 @@ function SimulatorBattery() {
                   backgroundColor: batteryBoltCoreColor,
                   WebkitMaskImage: `url(${batteryBoltUrl})`,
                   maskImage: `url(${batteryBoltUrl})`,
-                  WebkitMaskSize: '18px 18px',
-                  maskSize: '18px 18px',
+                  WebkitMaskSize: '22px 22px',
+                  maskSize: '22px 22px',
                   WebkitMaskRepeat: 'no-repeat',
                   maskRepeat: 'no-repeat',
                 }}
@@ -174,7 +174,7 @@ function SimulatorBattery() {
           alt="battery"
         />
       ) : (
-        <svg width={14} height={14} viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <svg width={16} height={16} viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
           <rect x="3" y="7" width="15" height="10" rx="1.5" stroke="currentColor" strokeWidth="1.5" />
           <path d="M20 9.5V14.5" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />
           {sbState.charging ? (
@@ -272,12 +272,25 @@ function PhoneContent() {
   const isForceDarkMode = activeAppId ? !!activeApp?.forceDarkMode : false;
   
   const statusBarTextClass = (isForceDarkMode || (isDark && !isForceLightMode)) ? 'text-white' : 'text-black';
+  
+  const renderTamilTime = (timeStr: string) => {
+    const parts = timeStr.split(' ');
+    if (parts.length !== 2) return <span className="tracking-tight">{timeStr}</span>;
+    const [timePart, ampm] = parts;
+    const tamilAmPm = ampm.toUpperCase() === 'AM' ? 'முற்பகல்' : 'பிற்பகல்';
+    return (
+      <span className="tracking-tight flex items-center gap-1">
+        <span style={{ fontFamily: '"Google Sans", sans-serif', fontSize: '12px', paddingBottom: '1px' }}>{tamilAmPm}</span>
+        <span>{timePart}</span>
+      </span>
+    );
+  };
 
   return (
     <div data-mobile-viewport="true" className="flex-1 flex flex-col h-full overflow-hidden select-none relative">
       {/* Status Bar */}
       <div className={`absolute top-0 inset-x-0 h-9 px-6 pt-2 flex items-center justify-between text-[13px] font-semibold z-[90] select-none pointer-events-none ${statusBarTextClass}`}>
-        <span className="tracking-tight">{time}</span>
+        {renderTamilTime(time)}
         <div className="flex items-center gap-1.5 transform scale-[0.85] origin-right">
           <div className="flex items-center">
             <SimulatorBattery />

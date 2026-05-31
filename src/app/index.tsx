@@ -1,6 +1,6 @@
 import React, { useState } from "react";
 import { createRoot } from "react-dom/client";
-import { BrowserRouter, Routes, Route } from "react-router-dom";
+import { BrowserRouter, Routes, Route, Navigate } from "react-router-dom";
 
 import Desktop from "~/core/pages/Desktop";
 import Login from "~/core/pages/Login";
@@ -155,9 +155,9 @@ export default function App() {
     <Routes>
       <Route path="/" element={isMobile ? <MobileSimulator /> : <MainOS />} />
       <Route path="/mobile/*" element={<MobileSimulator />} />
-      <Route path="/nirvaagi" element={<NirvaagiLogin />} />
-      <Route path="/nirvaagi/login" element={<NirvaagiLogin />} />
-      <Route path="/nirvaagi/dashboard" element={<AdminOS />} />
+      <Route path="/nirvaagi" element={isMobile ? <Navigate to="/" replace /> : <NirvaagiLogin />} />
+      <Route path="/nirvaagi/login" element={isMobile ? <Navigate to="/" replace /> : <NirvaagiLogin />} />
+      <Route path="/nirvaagi/dashboard" element={isMobile ? <Navigate to="/" replace /> : <AdminOS />} />
     </Routes>
   );
 }
