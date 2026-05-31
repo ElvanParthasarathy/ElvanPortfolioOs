@@ -6,6 +6,7 @@
 export {}
 declare global {
   const AboutMe: typeof import('./features/portfolio/AboutMe')['default']
+  const AboutMeEditor: typeof import('./features/admin/editors/AboutMeEditor.jsx')['default']
   const AdminImageCropper: typeof import('./features/admin/editors/AdminImageCropper.jsx')['default']
   const AdminTextEditorApp: typeof import('./features/admin/editors/AdminTextEditorApp.jsx')['default']
   const AdminThemeProvider: typeof import('./features/admin/AdminThemeProvider.jsx')['default']

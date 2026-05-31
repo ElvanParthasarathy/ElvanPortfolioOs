@@ -9,7 +9,9 @@ import FileManagerEditor from "~/features/admin/editors/FileManagerEditor";
 import AdminTextEditorApp from "~/features/admin/editors/AdminTextEditorApp";
 import ContactMeEditor from "~/features/admin/editors/ContactMeEditor";
 import AdminImageCropper from "~/features/admin/editors/AdminImageCropper";
+import AboutMeEditor from "~/features/admin/editors/AboutMeEditor";
 import CropIcon from '@mui/icons-material/Crop';
+import DescriptionIcon from '@mui/icons-material/Description';
 import { appdrawerApps } from "~/shared/configs";
 import userConfig from "~/shared/configs/user";
 
@@ -43,6 +45,18 @@ const adminApps: any[] = [
     iconComponent: <IconWrapper bg="bg-gradient-to-br from-slate-600 to-slate-900"><SettingsIcon sx={{ fontSize: 32 }} /></IconWrapper>,
     bgClassName: "bg-white dark:bg-[#1e1e1e]",
     content: <SettingsEditor />
+  },
+  {
+    id: "admin-aboutme",
+    title: "About Me Configurations",
+    desktop: true,
+    show: false,
+    width: 860,
+    height: 600,
+    img: "/img/icons/about_me_doc.svg",
+    iconComponent: <IconWrapper bg="bg-gradient-to-br from-blue-400 to-cyan-500"><DescriptionIcon sx={{ fontSize: 32 }} /></IconWrapper>,
+    bgClassName: "bg-white dark:bg-[#1e1e1e]",
+    content: <AboutMeEditor />
   },
   {
     id: "admin-filemanager",
