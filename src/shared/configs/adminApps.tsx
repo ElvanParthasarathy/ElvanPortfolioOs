@@ -8,9 +8,7 @@ import SettingsEditor from "~/features/admin/SettingsEditor";
 import FileManagerEditor from "~/features/admin/editors/FileManagerEditor";
 import AdminTextEditorApp from "~/features/admin/editors/AdminTextEditorApp";
 import ContactMeEditor from "~/features/admin/editors/ContactMeEditor";
-import AdminImageCropper from "~/features/admin/editors/AdminImageCropper";
 import AboutMeEditor from "~/features/admin/editors/AboutMeEditor";
-import CropIcon from '@mui/icons-material/Crop';
 import DescriptionIcon from '@mui/icons-material/Description';
 import { appdrawerApps } from "~/shared/configs";
 import userConfig from "~/shared/configs/user";
@@ -93,18 +91,6 @@ const adminApps: any[] = [
     bgClassName: "bg-white dark:bg-[#1a1a1a]",
     content: <AdminTextEditorApp />
   },
-  {
-    id: "admin-image-cropper",
-    title: "Image Cropper",
-    desktop: true,
-    show: false,
-    width: 800,
-    height: 600,
-    img: "/img/icons/image_processed.png",
-    iconComponent: <IconWrapper bg="bg-gradient-to-br from-orange-400 to-red-500"><CropIcon sx={{ fontSize: 32 }} /></IconWrapper>,
-    bgClassName: "bg-white dark:bg-[#1e1e1e]",
-    content: <AdminImageCropper />
-  }
 ];
 
 export default adminApps;
