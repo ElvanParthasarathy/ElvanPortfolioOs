@@ -118,15 +118,26 @@ const FileIcon = ({ type = "file" }: { type?: string }) => {
   );
 };
 
+import { useLocation, useNavigate, useNavigationType } from "react-router-dom";
+
 export default function MyFilesMobile() {
   const store = useStore();
   const fileManager = { ...defaultMockFiles };
   const ABOUT_ME_KEY = "About me";
 
-  const [cdir, setCdir] = useState("Browse");
-  const [previousCdir, setPreviousCdir] = useState("Browse");
-  const [journeyPath, setJourneyPath] = useState([{ id: 'root', name: 'Journey' }]);
-  const [direction, setDirection] = useState(1);
+  const location = useLocation();
+  const navigate = useNavigate();
+  const navType = useNavigationType();
+
+  const parts = location.pathname.split('/').map(decodeURIComponent).filter(Boolean);
+  const appId = parts[1] || 'portfolio';
+  const cdir = parts[2] || "Browse";
+
+  const journeyState = location.state?.journeyPath || [{ id: 'root', name: 'Journey' }];
+  const journeyPath = cdir === 'Journey' ? journeyState : [{ id: 'root', name: 'Journey' }];
+  const previousCdir = location.state?.previousCdir || "Browse";
+
+  const direction = navType === 'POP' ? -1 : 1;
   const [loading, setLoading] = useState(false);
   const [tab, setTab] = useState("Browse");
 
@@ -141,13 +152,12 @@ export default function MyFilesMobile() {
   React.useEffect(() => {
     const handleGoBack = () => {
       if (cdir.startsWith('_preview_')) {
-        setDirection(-1);
-        setCdir(previousCdir);
+        navigate(-1);
       }
     };
     window.addEventListener("MOBILE_FILE_MANAGER_GO_BACK", handleGoBack);
     return () => window.removeEventListener("MOBILE_FILE_MANAGER_GO_BACK", handleGoBack);
-  }, [cdir, previousCdir]);
+  }, [cdir]);
 
   React.useEffect(() => {
     const targetRef = cdir === 'Browse' ? scrollRefBrowse : scrollRefFolder;
@@ -190,19 +200,23 @@ export default function MyFilesMobile() {
   }, [store]);
 
   const handleOpenItem = (item: any) => {
-    setDirection(1);
     if (item.type === 'folder') {
       if (cdir === 'Journey') {
-        setJourneyPath([...journeyPath, { id: item.id, name: item.name }]);
+        const newJourneyPath = [...journeyPath, { id: item.id, name: item.name }];
+        navigate(`/mobile/${appId}/Journey/${encodeURIComponent(item.id)}`, {
+          state: { journeyPath: newJourneyPath, previousCdir: cdir }
+        });
       } else {
-        setCdir(item.name);
+        navigate(`/mobile/${appId}/${encodeURIComponent(item.name)}`, {
+          state: { previousCdir: cdir }
+        });
       }
     } else {
-      setPreviousCdir(cdir);
-      // Open all document/app types in-app by setting cdir to a custom preview state
-      setCdir(`_preview_${item.type || item.id}`);
-      // Store the active item we are previewing
+      const previewId = `_preview_${item.type || item.id}`;
       (window as any)._currentMobilePreviewItem = item;
+      navigate(`/mobile/${appId}/${encodeURIComponent(previewId)}`, {
+        state: { previousCdir: cdir, journeyPath }
+      });
     }
   };
 
@@ -224,8 +238,7 @@ export default function MyFilesMobile() {
     const item = (window as any)._currentMobilePreviewItem || {};
     currentTitle = item.name || "Viewer";
     parentAction = () => {
-      setDirection(-1);
-      setCdir(previousCdir);
+      navigate(-1);
     };
 
     // Render the appropriate in-app preview component
@@ -316,17 +329,17 @@ export default function MyFilesMobile() {
     data = [...currentFolders, ...currentFiles];
 
     if (journeyPath.length > 1) {
-      parentAction = () => { setDirection(-1); setJourneyPath(journeyPath.slice(0, -1)); };
+      parentAction = () => { navigate(-1); };
     } else {
-      parentAction = () => { setDirection(-1); setCdir('Browse'); };
+      parentAction = () => { navigate(`/mobile/${appId}/Browse`); };
     }
   } else {
     data = (fileManager as any)[cdir] || [];
     const parent = getParentDir(cdir);
     if (parent) {
-      parentAction = () => { setDirection(-1); setCdir(parent); };
+      parentAction = () => { navigate(`/mobile/${appId}/${encodeURIComponent(parent)}`); };
     } else {
-      parentAction = () => { setDirection(-1); setCdir('Browse'); };
+      parentAction = () => { navigate(`/mobile/${appId}/Browse`); };
     }
   }
 
@@ -373,7 +386,7 @@ export default function MyFilesMobile() {
   };
 
   const PillCard = ({ title, icon, colorClass }: { title: string, icon: React.ReactNode, colorClass: string }) => (
-    <div onMouseDown={(e) => e.stopPropagation()} onClick={() => { setDirection(1); setCdir(title); }} className="flex items-center gap-3 bg-black/5 dark:bg-white/5 p-2 pr-4 rounded-full cursor-pointer hover:bg-black/10 dark:hover:bg-white/10 transition-colors">
+    <div onMouseDown={(e) => e.stopPropagation()} onClick={() => { navigate(`/mobile/${appId}/${encodeURIComponent(title)}`, { state: { previousCdir: cdir } }); }} className="flex items-center gap-3 bg-black/5 dark:bg-white/5 p-2 pr-4 rounded-full cursor-pointer hover:bg-black/10 dark:hover:bg-white/10 transition-colors">
       <div className={`w-9 h-9 rounded-full flex items-center justify-center flex-shrink-0 drop-shadow-sm ${colorClass}`}>
         {icon}
       </div>

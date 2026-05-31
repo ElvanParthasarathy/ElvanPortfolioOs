@@ -5,6 +5,7 @@ import { BrowserRouter, Routes, Route } from "react-router-dom";
 import Desktop from "~/core/pages/Desktop";
 import Login from "~/core/pages/Login";
 import Boot from "~/core/pages/Boot";
+import MobileSimulator from "~/mobile/os/components/MobileSimulator";
 // Nirvaagi Imports
 import NirvaagiLogin from "~/core/pages/nirvaagi/NirvaagiLogin";
 
@@ -146,6 +147,7 @@ export default function App() {
   return (
     <Routes>
       <Route path="/" element={<MainOS />} />
+      <Route path="/mobile/*" element={<MobileSimulator />} />
       <Route path="/nirvaagi" element={<NirvaagiLogin />} />
       <Route path="/nirvaagi/login" element={<NirvaagiLogin />} />
       <Route path="/nirvaagi/dashboard" element={<AdminOS />} />
