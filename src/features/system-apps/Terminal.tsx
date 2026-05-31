@@ -112,6 +112,11 @@ export default class Terminal extends React.Component<{}, TerminalState> {
   componentDidMount() {
     this.reset();
     this.generateInputRow(this.curInputTimes);
+    const isMobile = !!document.querySelector('[data-mobile-viewport="true"]');
+    setTimeout(() => {
+      const input = document.querySelector(`#terminal-input-${this.curInputTimes}`);
+      if (input) (input as HTMLInputElement).focus();
+    }, isMobile ? 850 : 10);
   }
 
   reset = () => {
@@ -350,7 +355,7 @@ export default class Terminal extends React.Component<{}, TerminalState> {
           id={`terminal-input-${id}`}
           className="flex-1 px-1 text-white outline-none bg-transparent"
           onKeyDown={this.keyPress}
-          autoFocus={true}
+          autoFocus={id > 0}
         />
       </div>
     );
