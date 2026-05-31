@@ -22,6 +22,7 @@ interface MenuItemProps {
 export default function DesktopContextMenu({ x, y, show, closeMenu, openApp }: DesktopContextMenuProps) {
   const menuRef = useRef<HTMLDivElement>(null);
   const [activeSubMenu, setActiveSubMenu] = useState<string | null>(null);
+  const hoverTimeout = useRef<NodeJS.Timeout | null>(null);
 
   const autoArrangeIcons = useStore((state) => state.autoArrangeIcons);
   const alignToGrid = useStore((state) => state.alignToGrid);
@@ -48,13 +49,6 @@ export default function DesktopContextMenu({ x, y, show, closeMenu, openApp }: D
   if (!show) return null;
 
   const handleRefresh = () => {
-    const desktopBg = document.getElementById("desktop-background");
-    if (desktopBg) {
-      desktopBg.style.opacity = "0.8";
-      setTimeout(() => {
-        desktopBg.style.opacity = "1";
-      }, 150);
-    }
     window.dispatchEvent(new Event("refresh-desktop-icons"));
     closeMenu();
   };
@@ -143,11 +137,17 @@ export default function DesktopContextMenu({ x, y, show, closeMenu, openApp }: D
             key={item.label}
             className="relative"
             onMouseEnter={() => {
-              if (hasSubMenu) {
-                setActiveSubMenu(item.label!);
-              } else {
-                setActiveSubMenu(null);
-              }
+              if (hoverTimeout.current) clearTimeout(hoverTimeout.current);
+              hoverTimeout.current = setTimeout(() => {
+                if (hasSubMenu) {
+                  setActiveSubMenu(item.label!);
+                } else {
+                  setActiveSubMenu(null);
+                }
+              }, 300);
+            }}
+            onMouseLeave={() => {
+              if (hoverTimeout.current) clearTimeout(hoverTimeout.current);
             }}
           >
             <div
