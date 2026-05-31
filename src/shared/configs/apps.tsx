@@ -9,7 +9,7 @@ import Elvan from "~/features/projects/Elvan";
 import Neram from "~/features/projects/Neram";
 import FileManager from "~/features/system-apps/FileManager";
 import Settings from "~/features/system-apps/Settings";
-import Zoomer from "~/features/system-apps/Zoomer";
+
 import Chrome from "~/features/system-apps/Chrome";
 import ResumeApp from "~/features/portfolio/Resume";
 import AboutMeApp from "~/features/portfolio/AboutMe";
@@ -146,19 +146,7 @@ const apps: AppsData[] = [
     bgClassName: "bg-[#efefef] dark:bg-black",
     content: <ImageViewerApp />,
   },
-  {
-    id: "zoomer",
-    title: "Icon Zoomer",
-    desktop: false,
-    hideInDrawer: true,
-    width: 600,
-    height: 500,
-    show: false,
-    y: -20,
-    img: "img/icons/NOTES.webp",
-    bgClassName: "bg-white dark:bg-black",
-    content: <Zoomer />,
-  },
+
   {
     id: "appdrawer",
     title: "AppDrawer",

@@ -21,8 +21,6 @@ const IconWrapper = ({ children, bg }: { children: React.ReactNode, bg: string }
   </div>
 );
 
-import defaultApps from "~/shared/configs/apps";
-const zoomerApp = defaultApps.find((a: any) => a.id === "zoomer");
 const adminApps: any[] = [
   {
     id: "appdrawer",
@@ -33,7 +31,7 @@ const adminApps: any[] = [
     iconComponent: <IconWrapper bg="bg-gradient-to-br from-blue-400 to-indigo-600"><WidgetsIcon sx={{ fontSize: 32 }} /></IconWrapper>,
     content: null
   },
-  ...(zoomerApp ? [zoomerApp] : []),
+
   {
     id: "admin-settings",
     title: "System Settings",
