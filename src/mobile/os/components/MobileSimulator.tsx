@@ -289,7 +289,7 @@ export default function MobileSimulator() {
 
   return (
     <OSProvider>
-      <div className={`w-screen h-screen flex flex-col bg-black overflow-hidden relative ${isDark ? 'dark' : ''}`}>
+      <div className={`w-screen h-[100dvh] flex flex-col bg-black overflow-hidden relative ${isDark ? 'dark' : ''}`}>
         <PhoneContent />
         {bootState.booting && (
           <MobileBoot 

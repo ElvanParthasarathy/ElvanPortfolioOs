@@ -1375,19 +1375,6 @@ const WorkspaceGrid = React.memo(function WorkspaceGrid(props: {
               badgeCount={badgeCountByAppId[item.appId] || 0}
               size={iconSizePx}
               onClick={() => onLaunchApp(item.appId)}
-              onLongPress={(el) => onLongPressItem(p.itemId, el)}
-              onLongPressDrag={({ anchorEl, pointerId, clientX, clientY }) => {
-                onStartDrag({
-                  itemId: p.itemId,
-                  placement: p,
-                  screenId: screen.id,
-                  container: 'workspace',
-                  anchorEl,
-                  pointerId,
-                  clientX,
-                  clientY,
-                });
-              }}
             />
           </div>
         );
@@ -1471,18 +1458,6 @@ const HotseatBar = React.memo(function HotseatBar(props: {
               manifest={manifest}
               badgeCount={badgeCountByAppId[item.appId] || 0}
               onClick={() => onLaunchApp(item.appId)}
-              onLongPress={(el) => onLongPressItem(p.itemId, el)}
-              onLongPressDrag={({ anchorEl, pointerId, clientX, clientY }) => {
-                onStartDrag({
-                  itemId: p.itemId,
-                  placement: p,
-                  container: 'hotseat',
-                  anchorEl,
-                  pointerId,
-                  clientX,
-                  clientY,
-                });
-              }}
               showLabel={true}
               size={Math.round(iconSizePx * 0.65)}
               horizontal={true}
