@@ -101,7 +101,7 @@ const handleInputChange = (e: React.ChangeEvent<HTMLInputElement>): void => {
 
   return (
     <div
-      className={`size-full login text-center relative flex flex-col justify-between items-center pb-20 pt-16 sm:pt-24 cursor-pointer transition-transform duration-500 ease-in-out transform ${loggingIn ? "-translate-y-full" : "translate-y-0"}`}
+      className={`size-full login text-center relative flex flex-col justify-between items-center pb-20 pt-16 sm:pt-24 cursor-pointer transition-transform duration-500 ease-in-out ${loggingIn ? "transform -translate-y-full" : ""}`}
       style={{
         background: `url(${dark ? wallpapers.night : wallpapers.day}) center/cover no-repeat`,
       }}

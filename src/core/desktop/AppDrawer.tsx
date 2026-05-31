@@ -62,8 +62,8 @@ export default function AppDrawer({ show, toggleAppDrawer, openApp, apps: custom
       onClick={() => toggleAppDrawer(false)}
     >
       <div
-        className={`fixed bottom-[52px] left-1/2 -translate-x-1/2 w-[560px] max-w-[92%] h-[620px] max-h-[calc(100vh-52px)] bg-[#2d2d32]/70 dark:bg-[#1a1c24]/70 rounded-t-[28px] rounded-b-none pt-3 pb-0 shadow-[0_-5px_50px_rgba(0,0,0,0.4)] flex flex-col border border-transparent dark:border-white/10 transition-transform duration-300 ease-out transform origin-bottom ${
-          show ? "translate-y-0" : "translate-y-[calc(100%+52px)]"
+        className={`fixed bottom-[52px] left-0 right-0 mx-auto w-[560px] max-w-[92%] h-[620px] max-h-[calc(100vh-52px)] bg-[#2d2d32]/70 dark:bg-[#1a1c24]/70 rounded-t-[28px] rounded-b-none pt-3 pb-0 shadow-[0_-5px_50px_rgba(0,0,0,0.4)] flex flex-col border border-transparent dark:border-white/10 transition-all duration-300 ease-out origin-bottom ${
+          show ? "" : "translate-y-[calc(100%+52px)]"
         }`}
         style={{
           backdropFilter: dark ? "blur(64px)" : "blur(64px) saturate(200%)",
@@ -106,7 +106,7 @@ export default function AppDrawer({ show, toggleAppDrawer, openApp, apps: custom
                 <div
                   key={`appdrawer-${app.id}`}
                   onClick={() => handleAppClick(app)}
-                  className="flex flex-col items-center justify-start group cursor-pointer w-[84px] h-[92px] pt-2 px-1 rounded-xl hover:bg-white/10 active:scale-90 active:bg-white/20 transition-all duration-200 transform-gpu"
+                  className="flex flex-col items-center justify-start group cursor-pointer w-[84px] h-[92px] pt-2 px-1 rounded-xl hover:bg-white/10 active:scale-90 active:bg-white/20 transition-all duration-200"
                 >
                   {/* Clean Free-Floating App Icon */}
                   <div className={containerClass}>

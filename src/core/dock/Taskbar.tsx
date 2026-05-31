@@ -118,7 +118,7 @@ export default function Taskbar({
   return (
     <div
       className={`dock fixed bottom-0 left-0 right-0 w-full h-[52px] flex items-center justify-center transition-all duration-300 ${
-        hide ? "translate-y-full opacity-0 pointer-events-none z-0" : "translate-y-0 opacity-100 pointer-events-auto z-[9999]"
+        hide ? "translate-y-full opacity-0 pointer-events-none z-0" : "opacity-100 pointer-events-auto z-[9999]"
       }`}
     >
       {/* Left Edge Profile */}
