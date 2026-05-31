@@ -484,6 +484,7 @@ const LauncherAppIcon = React.memo(function LauncherAppIcon(props: {
   size?: number;
   badgeCount?: number;
   horizontal?: boolean;
+  isDock?: boolean;
 }) {
   const {
     manifest,
@@ -494,6 +495,7 @@ const LauncherAppIcon = React.memo(function LauncherAppIcon(props: {
     size = appIconSize,
     badgeCount = 0,
     horizontal = false,
+    isDock = false,
   } = props;
   const locale = useLocale();
   const btnRef = useRef<HTMLButtonElement>(null);
@@ -619,7 +621,7 @@ const LauncherAppIcon = React.memo(function LauncherAppIcon(props: {
       </div>
       {showLabel && (
         <span
-          className={horizontal ? "text-white text-[10px] font-semibold tracking-wide drop-shadow-sm whitespace-nowrap text-left" : "block w-full max-w-[84px] truncate text-center text-white text-[10px] font-medium leading-[0.9rem] tracking-wide drop-shadow-sm"}
+          className={horizontal ? "text-white text-[10px] font-semibold tracking-wide drop-shadow-sm whitespace-nowrap text-left" : (isDock ? "block w-full max-w-[84px] truncate text-center text-white text-[8px] font-medium leading-[0.75rem] tracking-wide drop-shadow-sm" : "block w-full max-w-[84px] truncate text-center text-white text-[10px] font-medium leading-[0.9rem] tracking-wide drop-shadow-sm")}
         >
           {getLocalizedAppName(manifest.id)}
         </span>
@@ -1452,15 +1454,16 @@ const HotseatBar = React.memo(function HotseatBar(props: {
         return (
           <div
             key={p.itemId}
-            className={`flex items-center justify-center relative ${isDragged ? 'opacity-0' : ''} ${isHighlighted ? 'rounded-[22px] bg-black/10 dark:bg-white/10 ring-2 ring-black/25 dark:ring-white/25' : ''}`}
+            className={`flex items-center justify-center relative pt-3 ${isDragged ? 'opacity-0' : ''} ${isHighlighted ? 'rounded-[22px] bg-black/10 dark:bg-white/10 ring-2 ring-black/25 dark:ring-white/25' : ''}`}
           >
             <LauncherAppIcon
               manifest={manifest}
               badgeCount={badgeCountByAppId[item.appId] || 0}
               onClick={() => onLaunchApp(item.appId)}
               showLabel={true}
-              size={Math.round(iconSizePx * 0.65)}
-              horizontal={true}
+              size={Math.round(iconSizePx * 0.58)}
+              horizontal={false}
+              isDock={true}
             />
           </div>
         );
