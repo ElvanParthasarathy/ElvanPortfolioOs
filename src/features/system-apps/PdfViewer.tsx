@@ -1,9 +1,11 @@
 import React, { useState, useEffect } from "react";
 import { useStore } from "~/shared/stores";
+import { useIsMobileOS } from "~/shared/contexts/MobileOSContext";
 
 export default function PdfViewerApp() {
   const storeLink = useStore((state) => state.pdfLink);
   const [link, setLink] = useState(storeLink);
+  const isMobileOS = useIsMobileOS();
 
   useEffect(() => {
     setLink(storeLink);
@@ -35,14 +37,24 @@ export default function PdfViewerApp() {
   }
 
   return (
-    <div className="w-full h-full flex flex-col bg-[#0f0f0f] overflow-hidden pt-3">
-      <iframe
-        src={embedLink}
-        className="flex-1 w-full border-0 block"
-        style={{ height: '100%', width: '100%' }}
-        title="PDF Viewer"
-        allow="autoplay"
-      />
+    <div className="w-full h-full flex flex-col bg-[#0f0f0f] overflow-hidden pt-3 relative">
+      <div className="flex-1 relative w-full">
+        <iframe
+          src={embedLink}
+          className="absolute border-0 block"
+          style={isMobileOS ? {
+            width: '125%',
+            height: '125%',
+            transform: 'scale(0.8)',
+            transformOrigin: '0 0'
+          } : {
+            width: '100%',
+            height: '100%'
+          }}
+          title="PDF Viewer"
+          allow="autoplay"
+        />
+      </div>
     </div>
   );
 }
