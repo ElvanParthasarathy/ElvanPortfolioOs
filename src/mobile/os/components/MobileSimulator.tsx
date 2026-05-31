@@ -171,10 +171,16 @@ function SimulatorBattery() {
           style={{ filter: shadeIconTintFilter }}
           alt="battery"
         />
-      ) : sbState.charging ? (
-        <BatteryCharging size={14} />
       ) : (
-        <BatteryMedium size={14} fill="currentColor" />
+        <svg width={14} height={14} viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <rect x="3" y="7" width="15" height="10" rx="1.5" stroke="currentColor" strokeWidth="1.5" />
+          <path d="M20 9.5V14.5" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />
+          {sbState.charging ? (
+            <path d="M12 5L7 13H11L10 19L15 11H11L12 5Z" fill="currentColor" />
+          ) : (
+            <rect x="4" y="8.5" width={13 * (Math.min(Math.max(sbState.batteryPercent, 0), 100) / 100)} height="7" rx="0.5" fill="currentColor" />
+          )}
+        </svg>
       )}
     </div>
   );
