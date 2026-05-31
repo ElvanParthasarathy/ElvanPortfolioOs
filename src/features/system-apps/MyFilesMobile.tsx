@@ -344,12 +344,15 @@ export default function MyFilesMobile() {
   }
 
   const getFileIconSrc = (item: any) => {
+    let src = "img/icons/about_me_doc.svg";
     if (item.type === 'app') {
-      return apps.find((a) => a.id === item.appId)?.img || "img/icons/about_me_doc.svg";
+      src = apps.find((a) => a.id === item.appId)?.img || "img/icons/about_me_doc.svg";
+    } else if (item.type === 'me-image' || item.type === 'image' || item.icon === 'image') {
+      src = "img/icons/me_image.svg";
+    } else if (item.type === 'resume' || item.type === 'pdf' || item.icon === 'pdf') {
+      src = "img/icons/resume_doc.svg";
     }
-    if (item.type === 'me-image' || item.type === 'image' || item.icon === 'image') return "img/icons/me_image.svg";
-    if (item.type === 'resume' || item.type === 'pdf' || item.icon === 'pdf') return "img/icons/resume_doc.svg";
-    return "img/icons/about_me_doc.svg";
+    return src.startsWith('/') ? src : `/${src}`;
   };
 
   const FileListItem = ({ item, isLast = false }: { item: any, isLast?: boolean }) => {
@@ -466,13 +469,7 @@ export default function MyFilesMobile() {
             ) : (
               <div className="flex-1 flex flex-col min-w-0 bg-white dark:bg-black pb-0 h-full">
                 {!(cdir.startsWith('_preview_') && (window as any)._currentMobilePreviewItem?.type === 'app') && (
-                  <div className="flex items-center gap-3 mb-2 px-3 pt-3 shrink-0 bg-white dark:bg-black">
-                    <button
-                      className="w-[44px] h-[44px] rounded-full bg-black/5 dark:bg-white/5 flex items-center justify-center text-gray-800 dark:text-gray-200 cursor-pointer transition-all hover:scale-105 hover:bg-black/10 dark:hover:bg-white/10 shrink-0 border-none outline-none"
-                      onClick={() => parentAction && parentAction()}
-                    >
-                      <MdChevronLeft size={28} />
-                    </button>
+                  <div className="flex items-center gap-3 mb-2 px-4 pt-3 shrink-0 bg-white dark:bg-black">
                     <div className="flex-1 min-w-0">
                       <h1 className="m-0 text-[18px] font-semibold tracking-[-0.1px] leading-[1.3] text-gray-900 dark:text-white truncate">
                         {currentTitle}

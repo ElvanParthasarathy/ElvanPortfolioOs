@@ -100,60 +100,12 @@
     <script type="module" crossorigin src="./assets/index-prTfRLtt.js"></script>
     <link rel="stylesheet" crossorigin href="./assets/index-DH-20N2S.css">
     <style>
-      #legacy-back-btn {
-        position: fixed; top: 16px; left: 16px; z-index: 9999; 
-        width: 48px; height: 48px; border-radius: 50%; 
-        background: linear-gradient(125deg, rgba(255, 255, 255, 0.85) 0%, rgba(255, 255, 255, 0.55) 100%); 
-        backdrop-filter: blur(40px) saturate(120%); 
-        -webkit-backdrop-filter: blur(40px) saturate(120%); 
-        border: 1px solid rgba(255, 255, 255, 0.8); 
-        box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08); 
-        display: flex; align-items: center; justify-content: center; 
-        color: #1a1a1a; text-decoration: none; transition: transform 0.2s ease;
-      }
-      #legacy-back-btn:active {
-        transform: scale(0.95);
-      }
     </style>
   </head>
   <body>
-    <a href="#" id="legacy-back-btn">
-      <svg stroke="currentColor" fill="currentColor" stroke-width="0" viewBox="0 0 24 24" height="28" width="28" xmlns="http://www.w3.org/2000/svg"><path fill="none" d="M0 0h24v24H0V0z"></path><path d="M15.41 7.41 14 6l-6 6 6 6 1.41-1.41L10.83 12l4.58-4.59z"></path></svg>
-    </a>
     <div id="root"></div>
 
     <script>
-      const backBtn = document.getElementById('legacy-back-btn');
-      if (backBtn) {
-        backBtn.addEventListener('click', (e) => {
-          e.preventDefault();
-          const url = new URL(window.location.href);
-          const path = url.pathname;
-          const hash = url.hash;
-
-          let isHome = false;
-
-          if (hash) {
-            const cleanHash = hash.replace("#", "").split("?")[0];
-            if (cleanHash === "" || cleanHash === "/" || cleanHash === "/home") {
-              isHome = true;
-            }
-          } else {
-            const cleanPath = path.replace(/\/$/, "");
-            if (cleanPath.endsWith("index.html") || cleanPath.endsWith("neram-v1") || cleanPath.endsWith("/home")) {
-              isHome = true;
-            }
-          }
-
-          if (isHome) {
-            if (window.parent !== window) {
-              window.parent.postMessage({ type: "GO_BACK" }, "*");
-            }
-          } else {
-            window.history.back();
-          }
-        });
-      }
 
       if ('serviceWorker' in navigator) {
         navigator.serviceWorker.getRegistrations().then(function(registrations) {

@@ -57,7 +57,7 @@
 
   /* ---- 5. LOGO PILL ---- */
   .logo-pill {
-    position: fixed; top: 20px; right: 20px;
+    position: fixed; top: 20px; left: 20px;
     z-index: 1005; pointer-events: auto;
     height: 50px; padding: 0 16px;
     border-radius: 50px; overflow: hidden;
@@ -76,7 +76,7 @@
 
   /* ---- 6. GLOBAL TITLE PILL ---- */
   .title-pill {
-    display: flex; position: fixed; top: 20px; left: 80px; right: 100px; z-index: 1005;
+    display: flex; position: fixed; top: 20px; left: 90px; right: 20px; z-index: 1005;
     height: 50px; padding: 0 20px;
     align-items: center; justify-content: center;
     border-radius: 50px;
@@ -247,8 +247,6 @@
 
   /* 2. OPTIMIZED PILLS (Fast "Fake Glass") */
   .back-pill,
-  .logo-pill, 
-  .title-pill, 
   .nav-links, 
   .navbar .cta-pill {
     /* DISABLE the laggy blur */

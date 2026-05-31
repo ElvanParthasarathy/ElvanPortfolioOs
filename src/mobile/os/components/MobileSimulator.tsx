@@ -183,6 +183,7 @@ function SimulatorBattery() {
 function PhoneContent() {
   const { state, goHome, showRecents, launchApp } = useOS();
   const [time, setTime] = useState(TimeService.formatTime12());
+  const [showSplash, setShowSplash] = useState(false);
 
   const activeAppId = getActiveAppId(state);
   const location = useLocation();
@@ -214,6 +215,16 @@ function PhoneContent() {
       goHome();
     }
   }, [location.pathname]);
+
+  useEffect(() => {
+    if (activeAppId) {
+      setShowSplash(true);
+      const t = setTimeout(() => setShowSplash(false), 800);
+      return () => clearTimeout(t);
+    } else {
+      setShowSplash(false);
+    }
+  }, [activeAppId]);
 
   useEffect(() => {
     const timer = setInterval(() => {
@@ -257,6 +268,29 @@ function PhoneContent() {
               className={`absolute inset-0 overflow-auto pt-9 z-10 ${bgClass}`}
             >
               {renderAppContent(activeAppId)}
+              
+              <AnimatePresence>
+                {showSplash && (
+                  <motion.div 
+                    initial={{ opacity: 1 }}
+                    exit={{ opacity: 0, transition: { duration: 0.3, ease: 'easeOut' } }}
+                    className={`absolute inset-0 z-[100] flex flex-col items-center justify-center ${bgClass}`}
+                  >
+                    <motion.div
+                      initial={{ scale: 0.8, opacity: 0 }}
+                      animate={{ scale: 1, opacity: 1 }}
+                      transition={{ duration: 0.4, ease: [0.2, 0, 0, 1] }}
+                      className="flex flex-col items-center"
+                    >
+                      <img 
+                        src={activeApp?.img ? (activeApp.img.startsWith('/') ? activeApp.img : `/${activeApp.img}`) : undefined} 
+                        className="w-20 h-20 mb-4 object-contain drop-shadow-md" 
+                        alt="" 
+                      />
+                    </motion.div>
+                  </motion.div>
+                )}
+              </AnimatePresence>
             </motion.div>
           )}
         </AnimatePresence>
