@@ -140,6 +140,7 @@ export default function MyFilesMobile() {
   const direction = navType === 'POP' ? -1 : 1;
   const [loading, setLoading] = useState(false);
   const [tab, setTab] = useState("Browse");
+  const [showSplash, setShowSplash] = useState(false);
 
   const scrollPositions = React.useRef<Record<string, number>>({});
   const scrollRefBrowse = React.useRef<HTMLDivElement>(null);
@@ -163,6 +164,16 @@ export default function MyFilesMobile() {
     const targetRef = cdir === 'Browse' ? scrollRefBrowse : scrollRefFolder;
     if (targetRef.current) {
       targetRef.current.scrollTop = scrollPositions.current[cdir] || 0;
+    }
+  }, [cdir]);
+
+  React.useEffect(() => {
+    if (cdir.startsWith('_preview_') && (window as any)._currentMobilePreviewItem?.type === 'app') {
+      setShowSplash(true);
+      const t = setTimeout(() => setShowSplash(false), 800);
+      return () => clearTimeout(t);
+    } else {
+      setShowSplash(false);
     }
   }, [cdir]);
 
@@ -480,9 +491,41 @@ export default function MyFilesMobile() {
 
                 <div className="flex-1 p-0 relative min-h-0">
                   {cdir.startsWith('_preview_') ? (
-                    <div className={`absolute inset-0 overflow-y-auto custom-scrollbar ${(window as any)._currentMobilePreviewItem?.type === 'app' ? 'pt-0' : 'pt-3'}`}>
-                      {previewComponent}
-                    </div>
+                    <>
+                      <div className={`absolute inset-0 overflow-y-auto custom-scrollbar ${(window as any)._currentMobilePreviewItem?.type === 'app' ? 'pt-0' : 'pt-3'}`}>
+                        {previewComponent}
+                      </div>
+                      <AnimatePresence>
+                        {showSplash && (window as any)._currentMobilePreviewItem?.type === 'app' && (() => {
+                          const currentAppItem = (window as any)._currentMobilePreviewItem;
+                          const appConfig = apps.find((a: any) => a.id === currentAppItem.appId);
+                          const appBg = appConfig?.bgClassName || "bg-white dark:bg-black";
+                          const appImg = appConfig?.img ? (appConfig.img.startsWith('/') ? appConfig.img : `/${appConfig.img}`) : undefined;
+                          return (
+                            <motion.div 
+                              initial={{ opacity: 1 }}
+                              exit={{ opacity: 0, transition: { duration: 0.3, ease: 'easeOut' } }}
+                              className={`absolute inset-0 z-[100] flex flex-col items-center justify-center ${appBg}`}
+                            >
+                              <motion.div
+                                initial={{ scale: 0.8, opacity: 0 }}
+                                animate={{ scale: 1, opacity: 1 }}
+                                transition={{ duration: 0.4, ease: [0.2, 0, 0, 1] }}
+                                className="flex flex-col items-center"
+                              >
+                                {appImg && (
+                                  <img 
+                                    src={appImg} 
+                                    className="w-20 h-20 mb-4 object-contain drop-shadow-md" 
+                                    alt="" 
+                                  />
+                                )}
+                              </motion.div>
+                            </motion.div>
+                          );
+                        })()}
+                      </AnimatePresence>
+                    </>
                   ) : (
                     <div ref={scrollRefFolder} onScroll={handleScroll} className="absolute inset-0 overflow-y-auto custom-scrollbar p-4 flex flex-col gap-1">
                       {data.map((item: any, i: number) => (
