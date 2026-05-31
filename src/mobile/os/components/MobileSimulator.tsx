@@ -289,7 +289,7 @@ function PhoneContent() {
                   <motion.div 
                     initial={{ opacity: 1 }}
                     exit={{ opacity: 0, transition: { duration: 0.3, ease: 'easeOut' } }}
-                    className={`absolute inset-0 z-[100] flex flex-col items-center justify-center ${bgClass}`}
+                    className={`absolute inset-0 z-[100] flex flex-col items-center justify-center pt-9 ${bgClass}`}
                   >
                     <motion.div
                       initial={{ scale: 0.8, opacity: 0 }}
@@ -300,7 +300,7 @@ function PhoneContent() {
                       {splashIconUrl && (
                         <img 
                           src={splashIconUrl} 
-                          className="w-20 h-20 mb-4 object-contain drop-shadow-md" 
+                          className="w-20 h-20 object-contain drop-shadow-md" 
                           alt="" 
                         />
                       )}
