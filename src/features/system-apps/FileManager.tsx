@@ -206,7 +206,7 @@ export default function FileManager() {
   }
 
   return (
-    <div className="flex flex-row h-full w-full select-none font-sans rounded-b-lg overflow-hidden bg-transparent">
+    <div className="flex flex-row h-full w-full select-none rounded-b-lg overflow-hidden bg-transparent">
       
       {/* Full-height Sidebar */}
       <div className="w-[220px] bg-gray-100 dark:bg-[#282829] border-r-[0.5px] border-black/[0.03] dark:border-white/[0.02] flex flex-col shrink-0">

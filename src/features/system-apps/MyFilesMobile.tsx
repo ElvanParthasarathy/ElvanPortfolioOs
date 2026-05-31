@@ -477,7 +477,7 @@ export default function MyFilesMobile() {
   };
 
   return (
-    <div className="flex flex-col h-full w-full select-none font-sans rounded-b-lg overflow-hidden bg-[#e9ebef] dark:bg-black relative">
+    <div className="flex flex-col h-full w-full select-none rounded-b-lg overflow-hidden bg-[#e9ebef] dark:bg-black relative">
 
 
       <div className="relative flex-1 overflow-hidden w-full">

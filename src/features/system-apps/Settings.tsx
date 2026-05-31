@@ -20,7 +20,7 @@ export default function Settings() {
   const { dark, toggleDark } = store;
 
   return (
-    <div className="flex flex-row h-full w-full bg-transparent text-gray-800 dark:text-gray-100 font-sans select-none overflow-hidden rounded-b-lg">
+    <div className="flex flex-row h-full w-full bg-transparent text-gray-800 dark:text-gray-100 select-none overflow-hidden rounded-b-lg">
       
       {/* Full-height Sidebar (Mac Style) */}
       <div className="w-[220px] bg-gray-100 dark:bg-[#282829] border-r-[0.5px] border-black/[0.03] dark:border-white/[0.02] flex flex-col shrink-0">
