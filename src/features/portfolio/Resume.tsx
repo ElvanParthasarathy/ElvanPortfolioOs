@@ -1,11 +1,14 @@
 import { MdWarning } from "react-icons/md";
 import React, { useState, useEffect } from "react";
 import { useStore } from "~/shared/stores";
+import { useIsMobileOS } from "~/shared/contexts/MobileOSContext";
+import { IoDownloadOutline } from "react-icons/io5";
 
 export default function ResumeApp() {
   const storeLink = useStore.getState().resumeLink;
   const [link, setLink] = useState(storeLink);
   const [loading, setLoading] = useState(!storeLink);
+  const isMobileOS = useIsMobileOS();
 
   useEffect(() => {
     if (!storeLink) {
@@ -53,9 +56,13 @@ export default function ResumeApp() {
   // To embed them properly, we can convert /view to /preview
   // (Note: uc?export=view triggers a download, so we must use /preview)
   const embedLink = link.replace(/\/view\??.*/, '/preview');
+  
+  // Extract file ID to create a direct download link
+  const idMatch = link.match(/\/d\/([a-zA-Z0-9_-]+)/);
+  const downloadLink = idMatch ? `https://drive.google.com/uc?export=download&id=${idMatch[1]}` : link;
 
   return (
-    <div className="w-full h-full flex flex-col bg-[#0f0f0f] overflow-hidden pt-3">
+    <div className="w-full h-full flex flex-col bg-[#0f0f0f] overflow-hidden pt-3 relative">
       <iframe
         src={embedLink}
         className="flex-1 w-full border-0 block"
@@ -63,6 +70,16 @@ export default function ResumeApp() {
         title="Resume"
         allow="autoplay"
       />
+      {isMobileOS && (
+        <a 
+          href={downloadLink}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="absolute bottom-6 right-6 w-12 h-12 bg-blue-600 hover:bg-blue-700 text-white rounded-full flex items-center justify-center shadow-lg transition-colors z-50 cursor-pointer"
+        >
+          <IoDownloadOutline className="text-2xl" />
+        </a>
+      )}
     </div>
   );
 }
