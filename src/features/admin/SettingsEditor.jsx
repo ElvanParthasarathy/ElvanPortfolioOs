@@ -227,63 +227,7 @@ const SettingsEditor = () => {
               </Box>
             </Paper>
 
-            {/* Database Tools */}
-            <Paper elevation={0} sx={{ p: 3, borderRadius: 2, border: '1px solid', borderColor: 'divider' }}>
-              <Typography variant="subtitle2" fontWeight="bold" color="warning.main" gutterBottom sx={{ display: 'flex', alignItems: 'center', gap: 1 }}>
-                <i className="ri-database-2-line text-orange-500"></i> Database Management
-              </Typography>
-              <Divider sx={{ mb: 3 }} />
-              
-              <Box sx={{ display: 'flex', flexDirection: 'column', gap: 3 }}>
-                <Box>
-                  <Typography variant="body2" color="text.secondary" gutterBottom>
-                    Remove obsolete legacy data from Firebase.
-                  </Typography>
-                  <Button 
-                    variant="contained" 
-                    color="error" 
-                    onClick={handleSeed}
-                    disabled={seeding}
-                    startIcon={seeding ? <CircularProgress size={20} color="inherit" /> : <DeleteSweepIcon />}
-                  >
-                    Clean Unused Data
-                  </Button>
-                  {seedDone && <Typography variant="caption" color="success.main" sx={{ display: 'block', mt: 1 }}>Cleaned successfully!</Typography>}
-                </Box>
-                
-                <Box>
-                  <Typography variant="body2" color="text.secondary" gutterBottom>
-                    Restore old portfolio content (Settings, Contact Me, File Manager).
-                  </Typography>
-                  <Button 
-                    variant="contained" 
-                    color="primary" 
-                    onClick={handleRestore}
-                    disabled={restoring}
-                    startIcon={restoring ? <CircularProgress size={20} color="inherit" /> : <RestoreIcon />}
-                  >
-                    Restore Old Data
-                  </Button>
-                  {restoreDone && <Typography variant="caption" color="success.main" sx={{ display: 'block', mt: 1 }}>Restored successfully! Refresh to see changes.</Typography>}
-                </Box>
 
-                <Box>
-                  <Typography variant="body2" color="text.secondary" gutterBottom>
-                    Migrate Legacy Certificates to File Manager
-                  </Typography>
-                  <Button 
-                    variant="contained" 
-                    color="secondary" 
-                    onClick={handleMigrateCerts}
-                    disabled={migratingCerts}
-                    startIcon={migratingCerts ? <CircularProgress size={20} color="inherit" /> : <RestoreIcon />}
-                  >
-                    Migrate Certificates
-                  </Button>
-                  {migrateCertsDone && <Typography variant="caption" color="success.main" sx={{ display: 'block', mt: 1 }}>Certificates migrated successfully! Check the File Manager.</Typography>}
-                </Box>
-              </Box>
-            </Paper>
 
             {/* App Configuration */}
             <Paper elevation={0} sx={{ p: 3, borderRadius: 2, border: '1px solid', borderColor: 'divider' }}>
