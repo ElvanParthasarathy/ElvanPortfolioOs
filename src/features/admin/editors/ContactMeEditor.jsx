@@ -134,54 +134,46 @@ const ContactMeEditor = () => {
             </Typography>
             <Divider sx={{ mb: 3 }} />
             
-            <Grid container spacing={3}>
-              <Grid item xs={12} sm={6}>
-                <TextField
-                  fullWidth
-                  label="Email"
-                  type="email"
-                  variant="filled"
-                  placeholder="name@example.com"
-                  value={data.contactEmail || ''}
-                  onChange={(e) => handleChange('contactEmail', e.target.value)}
-                />
-              </Grid>
+            <Box sx={{ display: 'grid', gridTemplateColumns: { xs: '1fr', sm: '1fr 1fr' }, gap: 3 }}>
+              <TextField
+                fullWidth
+                label="Email"
+                type="email"
+                variant="filled"
+                placeholder="name@example.com"
+                value={data.contactEmail || ''}
+                onChange={(e) => handleChange('contactEmail', e.target.value)}
+              />
 
-              <Grid item xs={12} sm={6}>
-                <TextField
-                  fullWidth
-                  label="Mobile Number"
-                  variant="filled"
-                  placeholder="+91 00000 00000"
-                  value={data.contactPhone || ''}
-                  onChange={(e) => handleChange('contactPhone', e.target.value)}
-                />
-              </Grid>
+              <TextField
+                fullWidth
+                label="Mobile Number"
+                variant="filled"
+                placeholder="+91 00000 00000"
+                value={data.contactPhone || ''}
+                onChange={(e) => handleChange('contactPhone', e.target.value)}
+              />
 
-              <Grid item xs={12} sm={6}>
-                <TextField
-                  fullWidth
-                  label="Github URL"
-                  type="url"
-                  variant="filled"
-                  placeholder="https://github.com/username"
-                  value={data.contactGithub || ''}
-                  onChange={(e) => handleChange('contactGithub', e.target.value)}
-                />
-              </Grid>
+              <TextField
+                fullWidth
+                label="Github URL"
+                type="url"
+                variant="filled"
+                placeholder="https://github.com/username"
+                value={data.contactGithub || ''}
+                onChange={(e) => handleChange('contactGithub', e.target.value)}
+              />
 
-              <Grid item xs={12} sm={6}>
-                <TextField
-                  fullWidth
-                  label="LinkedIn URL"
-                  type="url"
-                  variant="filled"
-                  placeholder="https://linkedin.com/in/username"
-                  value={data.contactLinkedin || ''}
-                  onChange={(e) => handleChange('contactLinkedin', e.target.value)}
-                />
-              </Grid>
-            </Grid>
+              <TextField
+                fullWidth
+                label="LinkedIn URL"
+                type="url"
+                variant="filled"
+                placeholder="https://linkedin.com/in/username"
+                value={data.contactLinkedin || ''}
+                onChange={(e) => handleChange('contactLinkedin', e.target.value)}
+              />
+            </Box>
             
           </Paper>
         </Box>
