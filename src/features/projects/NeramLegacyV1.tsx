@@ -5,7 +5,7 @@ import { useIsMobileOS } from '~/shared/contexts/MobileOSContext';
 export default function NeramLegacyV1() {
   const iframeRef = useRef<HTMLIFrameElement>(null);
   const isMobileOS = useIsMobileOS();
-  const [loading, setLoading] = useState(!isMobileOS);
+  const [loading, setLoading] = useState(true);
 
   React.useEffect(() => {
     const handleMessage = (e: MessageEvent) => {

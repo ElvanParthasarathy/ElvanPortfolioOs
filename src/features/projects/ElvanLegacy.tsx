@@ -6,7 +6,7 @@ import { useStore } from '~/shared/stores';
 export default function ElvanLegacy() {
   const iframeRef = useRef<HTMLIFrameElement>(null);
   const isMobileOS = useIsMobileOS();
-  const [loading, setLoading] = useState(!isMobileOS);
+  const [loading, setLoading] = useState(true);
   const isDark = useStore(state => state.dark);
 
   React.useEffect(() => {

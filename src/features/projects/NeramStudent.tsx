@@ -5,7 +5,7 @@ import { useIsMobileOS } from '~/shared/contexts/MobileOSContext';
 export default function NeramStudent() {
   const iframeRef = useRef<HTMLIFrameElement>(null);
   const isMobileOS = useIsMobileOS();
-  const [loading, setLoading] = useState(!isMobileOS);
+  const [loading, setLoading] = useState(true);
 
   // Watch iframe's <html> for dark class changes and notify parent AppWindow
   const handleIframeLoad = () => {

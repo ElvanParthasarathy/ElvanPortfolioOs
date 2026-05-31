@@ -4,7 +4,7 @@ import { useIsMobileOS } from '~/shared/contexts/MobileOSContext';
 import { useStore } from '~/shared/stores';
 
 export default function Elvan() {
-  const [loading, setLoading] = useState(!useIsMobileOS());
+  const [loading, setLoading] = useState(true);
   const isDark = useStore(state => state.dark);
 
   return (

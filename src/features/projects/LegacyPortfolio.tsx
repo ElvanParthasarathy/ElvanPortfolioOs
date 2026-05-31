@@ -4,7 +4,7 @@ import { useIsMobileOS } from '~/shared/contexts/MobileOSContext';
 
 export default function LegacyPortfolio() {
   const isMobileOS = useIsMobileOS();
-  const [loading, setLoading] = useState(!isMobileOS);
+  const [loading, setLoading] = useState(true);
 
   useEffect(() => {
     // Listen for external link clicks from the legacy iframe
