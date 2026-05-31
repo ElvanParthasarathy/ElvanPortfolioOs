@@ -70,7 +70,7 @@ function clampString(value: unknown, fallback: string): string {
 }
 
 function getDefaultBrandedAccountName(): string {
-  return getLocale() === 'en' ? 'Xiaomi User' : '小米用户';
+  return getLocale() === 'en' ? 'Elvan User' : 'Elvan用户';
 }
 
 function formatUptime(ms: number): string {

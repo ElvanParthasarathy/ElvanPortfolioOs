@@ -108,12 +108,32 @@ function createDefaultOsState(): OsState {
 
 export const defaultOsState = createDefaultOsState();
 
+function validateOsState(raw: unknown, defaults: OsState): OsState {
+  if (!raw || typeof raw !== 'object') return defaults;
+  const state = raw as any;
+  if (state.hardware?.wifi && typeof state.hardware.wifi === 'object') {
+    const ssid = state.hardware.wifi.connectedSsid;
+    if (typeof ssid === 'string' && (ssid.toLowerCase().includes('xiaomi') || ssid.toLowerCase() === 'elvan 5g')) {
+      state.hardware.wifi.connectedSsid = 'Elvan 5G';
+    }
+  }
+  if (Array.isArray(state.hardware?.nearbyWifi)) {
+    state.hardware.nearbyWifi.forEach((ap: any) => {
+      if (ap && typeof ap === 'object' && typeof ap.ssid === 'string' && ap.ssid.toLowerCase().includes('xiaomi')) {
+        ap.ssid = 'Elvan 5G';
+      }
+    });
+  }
+  return state as OsState;
+}
+
 export const useOsStateStore = createOsStore<OsState>(
   'osState',
   defaultOsState,
   {
     persistName: 'os_state',
     registerToServiceRegistry: false,
+    validate: validateOsState,
   },
 );
 

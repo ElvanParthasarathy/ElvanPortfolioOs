@@ -1,9 +1,9 @@
 {
   "build": {
-    "brand": "Xiaomi",
-    "marketName": "小米 15 Ultra",
-    "model": "Xiaomi 15 Ultra",
-    "manufacturer": "Xiaomi Communications Co., Ltd.",
+    "brand": "Elvan",
+    "marketName": "Elvan 15 Pro",
+    "model": "Elvan 15 Pro",
+    "manufacturer": "Elvan Communications Co., Ltd.",
 
     "processor": "Snapdragon 8 Elite",
     "cpuCores": 8,
@@ -111,35 +111,35 @@
     },
     "wifi": {
       "level": 4,
-      "connectedSsid": "elvan 5g",
+      "connectedSsid": "Elvan 5G",
       "ipAddress": "192.168.31.105",
       "macAddress": "A4:CF:12:**:**:**",
       "linkSpeed": 866,
       "frequency": 5180
     },
     "bluetooth": {
-      "name": "Xiaomi 15 Ultra"
+      "name": "Elvan 15 Pro"
     },
     "storage": {
       "used": "317 GB"
     },
     "hotspot": {
       "enabled": false,
-      "ssid": "Xiaomi 15 Ultra",
+      "ssid": "Elvan 15 Pro",
       "password": "12345678"
     },
     "vpnEnabled": false,
     "headsetConnected": false,
     "alarmSet": false,
     "nearbyWifi": [
-      { "ssid": "elvan 5g", "bssid": "A4:CF:12:11:22:33", "security": "WPA3", "signalLevel": 4, "frequency": 5180 },
+      { "ssid": "Elvan 5G", "bssid": "A4:CF:12:11:22:33", "security": "WPA3", "signalLevel": 4, "frequency": 5180 },
       { "ssid": "ChinaNet-5G-8F2A", "bssid": "D8:0D:17:44:55:66", "security": "WPA2", "signalLevel": 3, "frequency": 5220 },
       { "ssid": "Starbucks_Free_WiFi", "bssid": "F4:1D:6B:77:88:99", "security": "OPEN", "signalLevel": 2, "frequency": 2437 },
       { "ssid": "MiHome_2.4G", "bssid": "10:9A:DD:AA:BB:CC", "security": "WPA2", "signalLevel": 2, "frequency": 2437 },
       { "ssid": "Neighbor-5G", "bssid": "58:EF:68:01:23:45", "security": "WPA2", "signalLevel": 1, "frequency": 5745 }
     ],
     "nearbyBluetooth": [
-      { "name": "Xiaomi Buds 4 Pro", "mac": "C8:7F:54:12:34:56", "type": "audio", "paired": true, "connected": true, "batteryLevel": 78 },
+      { "name": "Elvan Buds 4 Pro", "mac": "C8:7F:54:12:34:56", "type": "audio", "paired": true, "connected": true, "batteryLevel": 78 },
       { "name": "小米手表", "mac": "E0:2B:67:AB:CD:EF", "type": "watch", "paired": true, "connected": false, "batteryLevel": 56 },
       { "name": "JBL Flip 6", "mac": "7C:9A:1D:98:76:54", "type": "audio", "paired": false, "connected": false },
       { "name": "蓝牙键盘", "mac": "18:65:90:01:02:03", "type": "peripheral", "paired": false, "connected": false, "pairable": false },

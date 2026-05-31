@@ -3,6 +3,7 @@ import { OSProvider, useOS } from "../OSContext";
 import { Launcher } from "../launcher/Launcher";
 import { getActiveAppId } from "../taskUtils";
 import { renderAppContent } from "../data/appRegistry";
+import { motion, AnimatePresence } from "framer-motion";
 
 import * as TimeService from "../TimeService";
 
@@ -15,6 +16,7 @@ import MobileBoot from "./MobileBoot";
 import { useLocation, useNavigate } from "react-router-dom";
 
 import desktopApps from "~/shared/configs/apps";
+import wallpapers from "~/shared/configs/wallpapers";
 
 import { useSyncExternalStore } from "react";
 import { useTheme } from "../ThemeContext";
@@ -242,13 +244,22 @@ function PhoneContent() {
 
       {/* Main Screen Content */}
       <div className="flex-1 relative overflow-hidden">
-        {activeAppId ? (
-          <div className={`absolute inset-0 overflow-auto pt-9 ${bgClass}`}>
-            {renderAppContent(activeAppId)}
-          </div>
-        ) : (
+        <div className="absolute inset-0" aria-hidden={!!activeAppId}>
           <Launcher />
-        )}
+        </div>
+        <AnimatePresence>
+          {activeAppId && (
+            <motion.div 
+              key="app"
+              initial={{ opacity: 0, scale: 0.92 }}
+              animate={{ opacity: 1, scale: 1, transition: { duration: 0.25, ease: [0.2, 0, 0, 1] } }}
+              exit={{ opacity: 0, scale: 0.92, transition: { duration: 0.2, ease: [0.4, 0, 1, 1] } }}
+              className={`absolute inset-0 overflow-auto pt-9 z-10 ${bgClass}`}
+            >
+              {renderAppContent(activeAppId)}
+            </motion.div>
+          )}
+        </AnimatePresence>
       </div>
 
 
@@ -265,6 +276,7 @@ import { useOsStateStore } from "../OsStateStore";
 export default function MobileSimulator() {
   const isDark = useOsStateStore(s => s.settings.global.darkModeEnabled);
   const [bootState, setBootState] = useState({ booting: true, sleep: false, restart: false });
+  const [isLoaded, setIsLoaded] = useState(false);
 
   useEffect(() => {
     (window as any).__SIM_POWER__ = {
@@ -287,6 +299,20 @@ export default function MobileSimulator() {
     }
   }, [isDark]);
 
+  useEffect(() => {
+    const img = new Image();
+    img.src = isDark ? wallpapers.night : wallpapers.day;
+    const checkReady = () => {
+      if (document.fonts) {
+        document.fonts.ready.then(() => setIsLoaded(true));
+      } else {
+        setIsLoaded(true);
+      }
+    };
+    img.onload = checkReady;
+    img.onerror = checkReady;
+  }, [isDark]);
+
   return (
     <OSProvider>
       <div className={`w-screen h-[100dvh] flex flex-col bg-black overflow-hidden relative ${isDark ? 'dark' : ''}`}>
@@ -296,7 +322,7 @@ export default function MobileSimulator() {
             restart={bootState.restart} 
             sleep={bootState.sleep} 
             setBooting={(b) => setBootState(prev => ({ ...prev, booting: typeof b === 'function' ? b(prev.booting) : b }))}
-            isLoaded={true} 
+            isLoaded={isLoaded} 
           />
         )}
       </div>
