@@ -467,7 +467,7 @@ export default function Desktop(props: DesktopProps) {
   return (
     <div 
       ref={desktopRef} 
-      className="size-full overflow-hidden relative animate-in fade-in duration-1000 ease-out"
+      className="size-full overflow-hidden relative"
       onContextMenu={handleContextMenu}
       onClick={closeContextMenu}
     >
