@@ -25,6 +25,8 @@ import { QuickSettingsService } from "../QuickSettingsService";
 import { BatteryCharging, BatteryMedium } from "lucide-react";
 import { useStore } from "~/shared/stores";
 import { SvgIcon } from "@mui/material";
+import { useBattery } from "~/shared/hooks";
+import { BatteryManager } from "../managers/BatteryManager";
 
 const WifiOnIcon = (props: any) => (
   <SvgIcon viewBox="0 -960 960 960" {...props}>
@@ -190,6 +192,15 @@ function PhoneContent() {
   const { state, goHome, showRecents, launchApp } = useOS();
   const [time, setTime] = useState(TimeService.formatTime12());
   const [showSplash, setShowSplash] = useState(false);
+  const realBattery = useBattery();
+
+  useEffect(() => {
+    if (realBattery.fetched) {
+      const pct = Math.round(realBattery.level * 100);
+      BatteryManager.setBatteryPercent(pct);
+      BatteryManager.setChargingStatus(realBattery.charging, false);
+    }
+  }, [realBattery.level, realBattery.charging, realBattery.fetched]);
 
   const activeAppId = getActiveAppId(state);
   const location = useLocation();
