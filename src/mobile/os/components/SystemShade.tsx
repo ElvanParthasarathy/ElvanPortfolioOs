@@ -1250,17 +1250,21 @@ export const SystemShade: React.FC = () => {
     ? Math.min(1, dragProgress / BLUR_PHASE_END)
     : open ? 1 : 0;
 
-  // Content elements: only start moving after blur is established
-  // Maps dragProgress 0.35–1.0 → translateY -100% to 0%
+  // Content elements: only start moving/fading after blur is established
+  // Maps dragProgress 0.35–1.0 → opacity 0 to 1, translateY -30px to 0px
   const contentProgress = isDragging
     ? Math.max(0, (dragProgress - BLUR_PHASE_END) / (1 - BLUR_PHASE_END))
     : open ? 1 : 0;
 
   const contentTranslateY = isDragging
-    ? `translateY(${-100 + contentProgress * 100}%)`
+    ? `translateY(${-30 + contentProgress * 30}px)`
     : open
       ? 'translateY(0)'
-      : 'translateY(-100%)';
+      : 'translateY(-30px)';
+
+  const contentOpacity = isDragging
+    ? contentProgress
+    : open ? 1 : 0;
 
   const scrimOpacity = isDragging
     ? Math.min(0.15, dragProgress * 0.3)
@@ -1298,18 +1302,19 @@ export const SystemShade: React.FC = () => {
         }}
       />
 
-      {/* Content panel — slides with finger */}
+      {/* Content panel — fades and slides slightly with finger */}
       <div
         ref={panelRef}
         className="absolute inset-0 touch-none overflow-hidden"
         style={{
           transform: contentTranslateY,
+          opacity: contentOpacity,
           transition: isDragging
             ? 'none'
             : open
-              ? 'transform 380ms cubic-bezier(0.34, 1.56, 0.64, 1)'
-              : 'transform 280ms cubic-bezier(0.4, 0, 0.2, 1)',
-          willChange: isDragging ? 'transform' : 'auto',
+              ? 'transform 380ms cubic-bezier(0.34, 1.56, 0.64, 1), opacity 380ms cubic-bezier(0.25, 0.1, 0.25, 1)'
+              : 'transform 280ms cubic-bezier(0.4, 0, 0.2, 1), opacity 280ms ease-out',
+          willChange: isDragging ? 'transform, opacity' : 'auto',
         }}
         onClickCapture={onPanelClickCapture}
         onPointerDown={onPanelPointerDown}
