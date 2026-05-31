@@ -1,11 +1,13 @@
 import React, { useState, useRef } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { useIsMobileOS } from '~/shared/contexts/MobileOSContext';
+import { useStore } from '~/shared/stores';
 
 export default function ElvanLegacy() {
   const iframeRef = useRef<HTMLIFrameElement>(null);
   const isMobileOS = useIsMobileOS();
   const [loading, setLoading] = useState(!isMobileOS);
+  const isDark = useStore(state => state.dark);
 
   React.useEffect(() => {
     const handleMessage = (e: MessageEvent) => {
@@ -58,7 +60,8 @@ export default function ElvanLegacy() {
           top: 0,
           left: 0,
           opacity: loading ? 0 : 1,
-          transition: "opacity 0.6s ease-in-out"
+          transition: "opacity 0.6s ease-in-out",
+          colorScheme: isDark ? 'dark' : 'light'
         }}
       />
     </div>

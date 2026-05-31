@@ -1,9 +1,11 @@
 import React, { useState, useRef } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { useIsMobileOS } from '~/shared/contexts/MobileOSContext';
+import { useStore } from '~/shared/stores';
 
 export default function Elvan() {
   const [loading, setLoading] = useState(!useIsMobileOS());
+  const isDark = useStore(state => state.dark);
 
   return (
     <div className="w-full h-full overflow-hidden bg-[#F5F5F7] dark:bg-[#121212] relative">
@@ -40,7 +42,8 @@ export default function Elvan() {
           top: 0,
           left: 0,
           opacity: loading ? 0 : 1,
-          transition: "opacity 0.6s ease-in-out"
+          transition: "opacity 0.6s ease-in-out",
+          colorScheme: isDark ? 'dark' : 'light'
         }}
       />
     </div>
