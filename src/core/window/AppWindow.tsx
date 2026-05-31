@@ -237,11 +237,17 @@ const Window = (props: WindowProps) => {
   const initHeight = props.autoHeight ? "auto" : Math.min(maxAvailableHeight, effectiveHeight as number);
 
   const [closing, setClosing] = useState(false);
+  const [opening, setOpening] = useState(true);
   const [isDragging, setIsDragging] = useState(false);
   const [isResizing, setIsResizing] = useState(false);
   const [isAnimating, setIsAnimating] = React.useState(false);
   const prevMaxRef = React.useRef(props.max);
   const prevMinRef = React.useRef(props.min);
+
+  React.useEffect(() => {
+    const timer = setTimeout(() => setOpening(false), 250);
+    return () => clearTimeout(timer);
+  }, []);
 
   React.useEffect(() => {
     if (prevMaxRef.current !== props.max || prevMinRef.current !== props.min) {
@@ -465,7 +471,7 @@ const Window = (props: WindowProps) => {
       className={`${minimized} pointer-events-auto`}
       id={`window-${props.id}`}
     >
-      <div className={`w-full h-full flex flex-col overflow-hidden ${round} ${border} shadow-lg shadow-black/30 ${actualBgClass} ${closing ? 'mac-win-closing' : 'mac-win-opening'}`}>
+      <div className={`w-full h-full flex flex-col overflow-hidden ${round} ${border} shadow-lg shadow-black/30 ${actualBgClass} ${closing ? 'mac-win-closing' : (opening ? 'mac-win-opening' : '')}`}>
         {props.id === 'files' ? (
           <div className="absolute right-0 top-0 z-50 h-[34px] flex pointer-events-auto" onDoubleClick={() => !disableMax && props.setMax(props.id)}>
             <WindowsControls

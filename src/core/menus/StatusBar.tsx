@@ -258,7 +258,7 @@ const StatusBar = (props: StatusBarProps) => {
       <div
         className={`w-full h-[32px] px-2 fixed top-0 left-0 right-0 hstack justify-between border-b select-none ${
         props.hide ? "z-0 opacity-0 pointer-events-none" : "z-20 opacity-100"
-      } text-sm ${props.forceLightMode ? "text-black" : "text-black dark:text-white"} transition-all duration-300 animate-in slide-in-from-top-full duration-1000 ease-out ${
+      } text-sm ${props.forceLightMode ? "text-black" : "text-black dark:text-white"} transition-all duration-300 ${
         props.isMaximized 
           ? (props.forceLightMode 
               ? "bg-slate-200/50 border-slate-300/30 backdrop-blur-2xl shadow-[0_4px_30px_rgba(0,0,0,0.06)]" 
