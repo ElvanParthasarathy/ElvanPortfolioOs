@@ -356,9 +356,7 @@ export default function MobileSimulator() {
       // On initial boot, make the Android OS match the system/desktop theme
       if (globalDark !== isDark) {
         useOsStateStore.setState((state) => {
-          const next = { ...state };
-          next.settings.global.darkModeEnabled = globalDark;
-          return next;
+          state.settings.global.darkModeEnabled = globalDark;
         });
       }
       
