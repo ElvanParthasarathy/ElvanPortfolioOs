@@ -51,11 +51,13 @@ export const APP_REGISTRY: AppManifest[] = desktopApps
       iconForeground = '#000000'; // Default black for other apps if background is white
     }
 
+    const displayName = app.id === 'myfilesmobile' ? 'My Files' : app.title;
+
     return {
       id: app.id,
       packageName: `com.portfolio.${app.id}`,
-      displayName: app.title,
-      displayNameEn: app.title,
+      displayName: displayName,
+      displayNameEn: displayName,
       version: '1.0.0',
       versionCode: 1,
       type: 'system',

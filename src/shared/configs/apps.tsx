@@ -181,7 +181,7 @@ const apps: AppsData[] = [
   {
     id: "myfilesmobile",
     title: "Myfilesmobile",
-    desktop: true,
+    desktop: false,
     width: 380,
     height: 700,
     minWidth: 320,
