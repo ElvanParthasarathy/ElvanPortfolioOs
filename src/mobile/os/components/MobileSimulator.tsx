@@ -248,11 +248,15 @@ function PhoneContent() {
   };
 
   const isDark = useStore((state) => state.dark);
+  
+  // If the active app forces light mode, keep status bar text black even in dark mode
+  const isForceLightMode = activeAppId ? !!activeApp?.forceLightMode : false;
+  const statusBarTextClass = (isDark && !isForceLightMode) ? 'text-white' : 'text-black';
 
   return (
     <div data-mobile-viewport="true" className="flex-1 flex flex-col h-full overflow-hidden select-none relative">
       {/* Status Bar */}
-      <div className={`absolute top-0 inset-x-0 h-9 px-6 pt-2 flex items-center justify-between text-[13px] font-semibold z-[90] select-none pointer-events-none ${isDark ? 'text-white' : 'text-black'}`}>
+      <div className={`absolute top-0 inset-x-0 h-9 px-6 pt-2 flex items-center justify-between text-[13px] font-semibold z-[90] select-none pointer-events-none ${statusBarTextClass}`}>
         <span className="tracking-tight">{time}</span>
         <div className="flex items-center gap-1.5 transform scale-[0.85] origin-right">
           <div className="flex items-center">
