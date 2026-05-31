@@ -311,6 +311,15 @@ function PhoneContent() {
       <TopEdgeShadeGestureCatcher />
       <SystemShade />
       <HeadsUpNotification />
+
+      {/* Screen Brightness Overlay */}
+      <div 
+        className="absolute inset-0 pointer-events-none z-[9999]" 
+        style={{ 
+          backgroundColor: 'black', 
+          opacity: (1 - (useOsStateStore(s => s.settings.system.brightness) / 100)) * 0.7 
+        }} 
+      />
     </div>
   );
 }
@@ -330,8 +339,30 @@ export default function MobileSimulator() {
     };
   }, []);
 
+  const mounted = useRef(false);
+
   useEffect(() => {
     const globalDark = useStore.getState().dark;
+    
+    if (!mounted.current) {
+      mounted.current = true;
+      // On initial boot, make the Android OS match the system/desktop theme
+      if (globalDark !== isDark) {
+        useOsStateStore.setState((state) => {
+          const next = { ...state };
+          next.settings.global.darkModeEnabled = globalDark;
+          return next;
+        });
+      }
+      
+      if (globalDark) {
+        document.documentElement.classList.add("dark");
+      } else {
+        document.documentElement.classList.remove("dark");
+      }
+      return;
+    }
+
     if (globalDark !== isDark) {
       useStore.getState().toggleDark();
     } else {
