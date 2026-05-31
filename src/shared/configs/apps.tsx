@@ -36,7 +36,7 @@ const apps: AppsData[] = [
     y: 20,
     show: false,
     img: "img/icons/me_image.svg",
-    bgClassName: "bg-[#efefef] dark:bg-[#1e1e1e]",
+    bgClassName: "bg-[#efefef] dark:bg-black",
     content: <MeImageApp />,
   },
   {
@@ -52,7 +52,7 @@ const apps: AppsData[] = [
     y: 20,
     show: false,
     img: "img/icons/about_me_home.svg",
-    bgClassName: "bg-white dark:bg-[#1e1e1e]",
+    bgClassName: "bg-white dark:bg-black",
     content: <AboutMeApp />,
   },
   {
@@ -68,7 +68,7 @@ const apps: AppsData[] = [
     y: 20,
     show: false,
     img: "img/icons/about_me_doc.svg",
-    bgClassName: "bg-white dark:bg-[#1e1e1e]",
+    bgClassName: "bg-white dark:bg-black",
     content: <TextFileViewer />,
   },
   {
@@ -84,7 +84,7 @@ const apps: AppsData[] = [
     y: 150,
     show: false,
     img: "img/icons/about_me_doc.svg",
-    bgClassName: "bg-white dark:bg-[#1e1e1e]",
+    bgClassName: "bg-white dark:bg-black",
     content: <LanguagesKnownApp />,
   },
   {
@@ -100,7 +100,7 @@ const apps: AppsData[] = [
     y: 80,
     show: false,
     img: "img/icons/about_me_doc.svg",
-    bgClassName: "bg-white dark:bg-[#1e1e1e]",
+    bgClassName: "bg-white dark:bg-black",
     content: <EducationApp />,
   },
   {
@@ -114,7 +114,7 @@ const apps: AppsData[] = [
     minHeight: 566,
     show: false,
     img: "img/icons/resume_home.svg",
-    bgClassName: "bg-white dark:bg-[#1e1e1e]",
+    bgClassName: "bg-white dark:bg-black",
     content: <ResumeApp />,
   },
 
@@ -129,7 +129,7 @@ const apps: AppsData[] = [
     minHeight: 400,
     show: false,
     img: "img/icons/resume_doc.svg", // Reusing PDF icon
-    bgClassName: "bg-white dark:bg-[#1e1e1e]",
+    bgClassName: "bg-white dark:bg-black",
     content: <PdfViewerApp />,
   },
   {
@@ -143,7 +143,7 @@ const apps: AppsData[] = [
     minHeight: 300,
     show: false,
     img: "img/icons/me_image.svg",
-    bgClassName: "bg-[#efefef] dark:bg-[#1e1e1e]",
+    bgClassName: "bg-[#efefef] dark:bg-black",
     content: <ImageViewerApp />,
   },
   {
@@ -156,7 +156,7 @@ const apps: AppsData[] = [
     show: false,
     y: -20,
     img: "img/icons/NOTES.webp",
-    bgClassName: "bg-white dark:bg-[#1e1e1e]",
+    bgClassName: "bg-white dark:bg-black",
     content: <Zoomer />,
   },
   {
@@ -174,7 +174,7 @@ const apps: AppsData[] = [
     show: true,
     y: -40,
     img: "img/icons/image_processed.png",
-    bgClassName: "bg-white dark:bg-[#1e1e1e]",
+    bgClassName: "bg-white dark:bg-black",
     content: <FileManager />,
   },
 
@@ -190,7 +190,7 @@ const apps: AppsData[] = [
     height: 580,
     y: -20,
     img: "img/icons/NOTES_processed.png",
-    bgClassName: "bg-white dark:bg-[#1e1e1e]",
+    bgClassName: "bg-white dark:bg-black",
     content: <Mozhika />,
   },
 
@@ -267,7 +267,7 @@ const apps: AppsData[] = [
     show: false,
     max: true,
     img: "img/icons/neram-legacy-v1.png?v=2",
-    bgClassName: "bg-[#F5F5F7] dark:bg-[#121212]",
+    bgClassName: "bg-[#F5F5F7] dark:bg-black",
     mobileDarkOnly: true,
     content: <Neram />,
   },
@@ -332,7 +332,7 @@ const apps: AppsData[] = [
     minHeight: 350,
     show: false,
     img: "img/icons/Samsung_Contacts_OUI7.svg",
-    bgClassName: "bg-white dark:bg-[#121212]",
+    bgClassName: "bg-white dark:bg-black",
     content: <ContactMeApp />,
   },
 ];

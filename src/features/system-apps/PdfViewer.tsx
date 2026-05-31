@@ -45,9 +45,8 @@ export default function PdfViewerApp() {
           style={isMobileOS ? {
             width: '125%',
             height: '125%',
-            transform: 'scale(0.8)',
-            transformOrigin: '0 0'
-          } : {
+            zoom: 0.8
+          } as any : {
             width: '100%',
             height: '100%'
           }}

@@ -1,9 +1,12 @@
 import React from "react";
+import { useLocation } from "react-router-dom";
 import { useStore } from "~/shared/stores";
 import { FaGithub, FaLinkedin, FaPhoneAlt } from "react-icons/fa";
 
 export default function ContactMeApp() {
   const store = useStore();
+  const location = useLocation();
+  const isMobileMode = location.pathname.startsWith('/mobile');
   const [isZoomed, setIsZoomed] = React.useState(false);
   const containerRef = React.useRef<HTMLDivElement>(null);
 
@@ -64,7 +67,7 @@ export default function ContactMeApp() {
   }
 
   return (
-    <div ref={containerRef} className="w-full h-full bg-white dark:bg-[#121212] overflow-hidden select-text flex flex-col justify-center">
+    <div ref={containerRef} className={`w-full h-full bg-white ${isMobileMode ? 'dark:bg-black' : 'dark:bg-[#121212]'} overflow-hidden select-text flex flex-col justify-center`}>
       <div className={`max-w-[1100px] w-full mx-auto ${isZoomed ? 'px-8 py-8' : 'px-6 py-6'}`}>
         
         <div className="flex flex-col items-start text-left max-w-4xl mx-auto w-full px-2">

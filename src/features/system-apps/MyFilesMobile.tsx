@@ -342,15 +342,15 @@ export default function MyFilesMobile() {
         // Emulating a clean in-app PDF embed via iframe
         const embedLink = item.link?.replace(/\/view\??.*/, '/preview');
         previewComponent = (
-          <div className="w-full h-full flex flex-col bg-[#0f0f0f] overflow-hidden pt-3">
-            <iframe src={embedLink} className="flex-1 w-full border-0 block" style={{ height: '100%', width: '100%' }} title={item.name} allow="autoplay" />
+          <div className="w-full h-full flex flex-col bg-[#0f0f0f] overflow-hidden pt-3 relative">
+            <iframe src={embedLink} className="flex-1 w-full border-0 block absolute" style={{ height: '125%', width: '125%', zoom: 0.8 } as any} title={item.name} allow="autoplay" />
           </div>
         );
       }
     } else if (item.type === 'text') {
       // In-app Text Viewer emulation supporting Rich Text HTML and full scroll height
       previewComponent = (
-        <div className="absolute inset-0 bg-white dark:bg-[#1e1e1e] p-6 overflow-y-auto select-text scrollable-y flex flex-col">
+        <div className="absolute inset-0 bg-white dark:bg-black p-6 overflow-y-auto select-text scrollable-y flex flex-col">
           <div 
             className="text-gray-700 dark:text-gray-300 text-[14.5px] leading-relaxed pb-8 richtext-content"
             dangerouslySetInnerHTML={{ __html: item.content || "<i>Empty document</i>" }}
@@ -369,7 +369,7 @@ export default function MyFilesMobile() {
           imgUrl = `https://lh3.googleusercontent.com/d/${match[1]}=s0`;
         }
         previewComponent = (
-          <div className="w-full h-full flex items-center justify-center bg-[#efefef] dark:bg-[#1e1e1e] p-4">
+          <div className="w-full h-full flex items-center justify-center bg-[#efefef] dark:bg-black p-4">
             <img src={imgUrl} alt={item.name} className="max-w-full max-h-full object-contain rounded drop-shadow-md" />
           </div>
         );
@@ -426,7 +426,7 @@ export default function MyFilesMobile() {
     else if (item.type === 'about-me' || item.type === 'languages-known' || item.type === 'education' || item.type === 'text') subLabel = 'Text Document';
 
     return (
-      <div onMouseDown={(e) => e.stopPropagation()} onClick={() => handleOpenItem(item)} className="flex items-center gap-4 cursor-pointer hover:bg-black/5 dark:hover:bg-white/5 transition-colors px-1">
+      <div onMouseDown={(e) => e.stopPropagation()} onClick={() => handleOpenItem(item)} className="flex items-center gap-4 cursor-pointer active:bg-black/10 dark:active:bg-white/10 transition-colors -mx-6 px-6">
         <div className="w-11 h-11 flex items-center justify-center flex-shrink-0 relative">
           {item.type === 'folder' ? (
             <div className="w-11 h-11 drop-shadow-sm">
@@ -477,7 +477,7 @@ export default function MyFilesMobile() {
   };
 
   return (
-    <div className="flex flex-col h-full w-full select-none rounded-b-lg overflow-hidden bg-[#e9ebef] dark:bg-black relative">
+    <div className="flex flex-col h-full w-full select-none rounded-b-lg overflow-hidden bg-white dark:bg-black relative">
 
 
       <div className="relative flex-1 overflow-hidden w-full">
@@ -491,11 +491,10 @@ export default function MyFilesMobile() {
             exit="exit"
             transition={{ type: "tween", duration: 0.4, ease: [0.2, 0.8, 0.2, 1] }}
             style={{
-              willChange: 'transform, opacity',
               backfaceVisibility: 'hidden',
               WebkitBackfaceVisibility: 'hidden',
             } as React.CSSProperties}
-            className="absolute inset-0 flex flex-col w-full h-full bg-[#e9ebef] dark:bg-black"
+            className="absolute inset-0 flex flex-col w-full h-full bg-white dark:bg-black"
           >
             {cdir === 'Browse' ? (
               <>
@@ -512,10 +511,10 @@ export default function MyFilesMobile() {
 
                   {/* Grid */}
                   <div className="grid grid-cols-2 gap-3 mb-8">
-                    <PillCard title="Resume" icon={<SFDocumentFill size={18} />} colorClass="bg-blue-500 text-white shadow-md shadow-blue-500/30 border border-white/10 dark:border-white/5" />
-                    <PillCard title="Journey" icon={<SFPhotoFill size={18} />} colorClass="bg-purple-500 text-white shadow-md shadow-purple-500/30 border border-white/10 dark:border-white/5" />
-                    <PillCard title="Creations" icon={<SFAppleTerminalFill size={18} />} colorClass="bg-emerald-500 text-white shadow-md shadow-emerald-500/30 border border-white/10 dark:border-white/5" />
-                    <PillCard title="Trash" icon={<SFTrashFill size={18} />} colorClass="bg-red-500 text-white shadow-md shadow-red-500/30 border border-white/10 dark:border-white/5" />
+                    <PillCard title="Resume" icon={<SFDocumentFill size={18} />} colorClass="bg-white dark:bg-white/10 text-gray-700 dark:text-gray-200" />
+                    <PillCard title="Journey" icon={<SFPhotoFill size={18} />} colorClass="bg-white dark:bg-white/10 text-gray-700 dark:text-gray-200" />
+                    <PillCard title="Creations" icon={<SFAppleTerminalFill size={18} />} colorClass="bg-white dark:bg-white/10 text-gray-700 dark:text-gray-200" />
+                    <PillCard title="Trash" icon={<SFTrashFill size={18} />} colorClass="bg-white dark:bg-white/10 text-gray-700 dark:text-gray-200" />
                   </div>
 
                   {/* About me list */}
@@ -523,7 +522,7 @@ export default function MyFilesMobile() {
                     <span className="text-[13px] font-bold text-gray-500 dark:text-gray-400">About me</span>
                   </div>
 
-                  <div className="flex flex-col gap-1">
+                  <div className="flex flex-col">
                     {(fileManager[ABOUT_ME_KEY] || []).map((file: any, i: number, arr: any[]) => (
                       <FileListItem key={file.id} item={file} isLast={i === arr.length - 1} />
                     ))}
@@ -551,7 +550,7 @@ export default function MyFilesMobile() {
                       <AnimatePresence>
                         {showSplash && (window as any)._currentMobilePreviewItem && (() => {
                           const currentItem = (window as any)._currentMobilePreviewItem;
-                          let appBg = "bg-white dark:bg-[#121212]";
+                          let appBg = "bg-white dark:bg-black";
                           let appImg = undefined;
                           if (currentItem.type === 'app') {
                             const appConfig = apps.find((a: any) => a.id === currentItem.appId);
@@ -586,7 +585,7 @@ export default function MyFilesMobile() {
                       </AnimatePresence>
                     </>
                   ) : (
-                    <div ref={scrollRefFolder} onScroll={handleScroll} className="absolute inset-0 overflow-y-auto custom-scrollbar p-4 flex flex-col gap-1">
+                    <div ref={scrollRefFolder} onScroll={handleScroll} className="absolute inset-0 overflow-y-auto custom-scrollbar px-6 py-2 flex flex-col">
                       {data.map((item: any, i: number) => (
                         <FileListItem key={item.id} item={item} isLast={i === data.length - 1} />
                       ))}

@@ -299,130 +299,6 @@ const ScrollingTileText: React.FC<{
   );
 };
 
-const NotificationCenterPanel: React.FC<{
-  snapshot: OSNotificationSnapshot;
-  onClose: () => void;
-  onOpenNotification: (it: OSNotification) => void;
-  withBackground?: boolean;
-}> = ({ snapshot, onClose, onOpenNotification, withBackground = true }) => {
-  const locale = useLocale();
-  const now = useMemo(() => TimeService.getDate(), [snapshot.items.length, snapshot.unreadCount]);
-  const timeText = useMemo(() => `${now.getHours()}:${String(now.getMinutes()).padStart(2, '0')}`, [now]);
-  const dateText = useMemo(() => formatShadeDate(now, locale), [locale, now]);
-  const scrollRef = useRef<HTMLDivElement>(null);
-
-  // Dynamically toggle touch-action on the scroll container so that
-  // swipe-up-to-close works in touch mode when the list is at the top.
-  // When scrollTop===0, set touch-action:none so the browser won't steal
-  // the upward swipe for native scrolling; otherwise allow pan-y for normal scroll.
-  useEffect(() => {
-    const el = scrollRef.current;
-    if (!el) return;
-    const sync = () => {
-      el.style.touchAction = el.scrollTop <= 1 ? 'none' : 'pan-y';
-    };
-    sync();
-    el.addEventListener('scroll', sync, { passive: true });
-    return () => el.removeEventListener('scroll', sync);
-  }, [snapshot.items.length]);
-
-  return (
-    <div
-      className="h-full w-full text-white flex flex-col"
-      data-status-bar-foreground="light"
-      style={withBackground ? BackgroundBlur() : undefined}
-    >
-      <div className="shrink-0 px-6" style={{ paddingTop: statusBarHeight + 18 }}>
-        <div className="flex items-start justify-between">
-          <div>
-            <div className="text-[64px] leading-none font-light text-white">{timeText}</div>
-            <div className="mt-1 text-[15px] text-white/75">{dateText}</div>
-          </div>
-          <div className="relative w-10 h-10 rounded-full bg-white/10 backdrop-blur-xl flex items-center justify-center">
-            <Bell size={20} className="text-white/85" />
-            {snapshot.unreadCount > 0 && (
-              <div className="absolute right-[10px] top-[10px] w-1.5 h-1.5 rounded-full bg-white/85" />
-            )}
-          </div>
-        </div>
-      </div>
-
-      <div
-        ref={scrollRef}
-        className="mt-10 px-6 pb-10 min-h-0 flex-1 overflow-y-auto no-scrollbar"
-        data-shade-scroll="true"
-      >
-        {snapshot.items.length === 0 ? (
-          <div className="h-full w-full flex items-center justify-center text-white/35 text-[16px]">
-            {locale === 'en' ? 'No notifications' : '暂无通知消息'}
-          </div>
-        ) : (
-          <>
-            <div className="flex items-center justify-between mb-3">
-              <div className="text-[13px] text-white/55">{locale === 'en' ? `Unread ${snapshot.unreadCount}` : `未读 ${snapshot.unreadCount}`}</div>
-              <button
-                type="button"
-                className="text-[13px] text-white/70 active:text-white/90"
-                onClick={() => {
-                  NotificationService.clearAll();
-                  // If clearing leaves empty, match system by staying on the empty page.
-                }}
-              >
-                {locale === 'en' ? 'Clear all' : '清除全部'}
-              </button>
-            </div>
-            <div className="flex flex-col gap-3">
-              {snapshot.items.map(it => (
-                <div
-                  key={it.id}
-                  className="bg-black/25 backdrop-blur-2xl border border-white/10 rounded-2xl px-4 py-3 shadow-sm active:scale-[0.99] transition-transform"
-                  onClick={() => onOpenNotification(it)}
-                  role="button"
-                  tabIndex={0}
-                >
-                  <div className="flex items-center justify-between gap-3">
-                    <div className="flex items-center gap-3 min-w-0">
-                      {it.appId ? (() => {
-                        const manifest = getAppManifest(it.appId);
-                        return manifest ? (
-                          <AppIcon manifest={manifest} size={40} radius={12} showShadow={false} />
-                        ) : (
-                          <div className="w-10 h-10 rounded-xl bg-white/10 flex items-center justify-center shrink-0">
-                            <Bell size={18} className="text-white/75" />
-                          </div>
-                        );
-                      })() : (
-                        <div className="w-10 h-10 rounded-xl bg-white/10 flex items-center justify-center shrink-0">
-                          <Bell size={18} className="text-white/75" />
-                        </div>
-                      )}
-                      <div className="min-w-0">
-                        <div className="flex items-center gap-2">
-                          {!it.read && <div className="w-2 h-2 rounded-full bg-blue-400" />}
-                          <div className="text-[14px] font-medium text-white/90 truncate">
-                            {it.title}
-                          </div>
-                        </div>
-                        {it.body && (
-                          <div className="mt-0.5 text-[13px] text-white/60 truncate">
-                            {it.body}
-                          </div>
-                        )}
-                      </div>
-                    </div>
-                    <div className="text-[12px] text-white/45 shrink-0">
-                      {formatHM(it.timestamp, locale)}
-                    </div>
-                  </div>
-                </div>
-              ))}
-            </div>
-          </>
-        )}
-      </div>
-    </div>
-  );
-};
 
 const NfcGlyph: React.FC<{ active: boolean }> = ({ active }) => (
   <span className={`text-[18px] font-semibold ${active ? 'text-blue-500' : 'text-blue-300'}`}>N</span>
@@ -589,7 +465,7 @@ const ControlCenterPanel: React.FC<{
   const { themeService, version } = useTheme();
   const sbState = useSyncExternalStore(StatusBarService.subscribe, StatusBarService.getState);
   const batteryPct = Math.min(Math.max(sbState.batteryPercent, 0), 100);
-  const shadeIconTintFilter = 'brightness(0) invert(1)';
+  const shadeIconTintFilter = qs.darkModeEnabled ? 'brightness(0) invert(1)' : 'brightness(0)';
   const shadeStatusIconClassName = 'w-[14px] h-[14px] object-contain';
   const wifiVisible = qs.wifiEnabled;
   const btVisible = qs.bluetoothEnabled;
@@ -701,13 +577,13 @@ const ControlCenterPanel: React.FC<{
 
 
   return (
-    <div className={`flex flex-col h-full w-full text-white ${qs.darkModeEnabled ? 'dark' : ''}`} data-status-bar-foreground="light" style={withBackground ? BackgroundBlur() : undefined}>
+    <div className={`flex flex-col h-full w-full text-black dark:text-white ${qs.darkModeEnabled ? 'dark' : ''}`} data-status-bar-foreground="light" style={withBackground ? BackgroundBlur() : undefined}>
       <div className="px-6" style={{ paddingTop: statusBarHeight + 4 }}>
         <div className="flex justify-between items-end mb-6">
-          <div className="text-[13px] text-white/90 font-medium tracking-wide">
+          <div className="text-[13px] text-black/90 dark:text-white/90 font-medium tracking-wide">
             Jaiprakash's Portfolio
           </div>
-          <div className="flex items-center gap-1.5 text-white/85 text-[12px] leading-none">
+          <div className="flex items-center gap-1.5 text-black/85 dark:text-white/85 text-[12px] leading-none">
             {nfcUrl ? (
               <img
                 key={`shade_nfc_${version}`}
@@ -737,7 +613,7 @@ const ControlCenterPanel: React.FC<{
             {wifiVisible ? (
               <WifiOnIcon style={{ fontSize: 13, color: 'currentColor' }} />
             ) : null}
-            <div className="flex items-center gap-1 text-white/90">
+            <div className="flex items-center gap-1 text-black/90 dark:text-white/90">
               <span className="text-[11px] leading-none font-medium">{batteryPct}</span>
               {batterySprite ? (
                 <div
@@ -875,10 +751,10 @@ const ControlCenterPanel: React.FC<{
           <>
             {/* Clock & Date Header */}
             <div className="flex flex-col items-center justify-center px-1 mb-8 text-center">
-              <span className="text-[54px] font-light tracking-tight text-white/95 leading-none">
+              <span className="text-[54px] font-light tracking-tight text-black/95 dark:text-white/95 leading-none">
                 {timeStr}
               </span>
-              <span className="text-[12px] font-semibold text-white/50 mt-3 tracking-wider">
+              <span className="text-[12px] font-semibold text-black/50 dark:text-white/50 mt-3 tracking-wider">
                 {dateStr}
               </span>
             </div>
@@ -1320,7 +1196,7 @@ export const SystemShade: React.FC = () => {
             : open
               ? 'transform 380ms cubic-bezier(0.34, 1.56, 0.64, 1), opacity 380ms cubic-bezier(0.25, 0.1, 0.25, 1)'
               : 'transform 280ms cubic-bezier(0.4, 0, 0.2, 1), opacity 280ms ease-out',
-          willChange: isDragging ? 'transform, opacity' : 'auto',
+          borderTopLeftRadius: isDragging ? '48px' : '0px',
         }}
         onClickCapture={onPanelClickCapture}
         onPointerDown={onPanelPointerDown}

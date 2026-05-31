@@ -150,7 +150,7 @@ export const HeadsUpNotification: React.FC = () => {
       <div
         role="button"
         tabIndex={0}
-        className="w-[calc(100%-24px)] max-w-[560px] px-4 py-3 rounded-2xl border border-white/10 shadow-xl backdrop-blur-2xl bg-black/55 text-white select-none"
+        className="w-[calc(100%-24px)] max-w-[560px] px-4 py-3 rounded-2xl border border-white/10 shadow-xl backdrop-blur-2xl bg-[#1c1c1e]/90 text-white select-none"
         style={{
           transform: visible ? 'translateY(0)' : 'translateY(-120%)',
           opacity: visible ? 1 : 0,

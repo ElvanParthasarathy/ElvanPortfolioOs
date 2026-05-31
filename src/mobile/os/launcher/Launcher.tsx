@@ -102,22 +102,20 @@ function buildOccupancy(grid: LauncherGrid, placements: LauncherPlacement[], ign
   return occ;
 }
 
+function canPlace(occ: boolean[][], grid: LauncherGrid, x: number, y: number, spanX: number, spanY: number): boolean {
+  for (let dy = 0; dy < spanY; dy++) {
+    for (let dx = 0; dx < spanX; dx++) {
+      if (occ[y + dy]?.[x + dx]) return false;
+    }
+  }
+  return true;
+}
+
 function findFirstVacantRect(grid: LauncherGrid, placements: LauncherPlacement[], spanX: number, spanY: number): Cell | null {
   const occ = buildOccupancy(grid, placements);
-  const maxX = grid.columns - spanX;
-  const maxY = grid.rows - spanY;
-  for (let y = 0; y <= maxY; y++) {
-    for (let x = 0; x <= maxX; x++) {
-      let ok = true;
-      for (let dy = 0; dy < spanY && ok; dy++) {
-        for (let dx = 0; dx < spanX; dx++) {
-          if (occ[y + dy]?.[x + dx]) {
-            ok = false;
-            break;
-          }
-        }
-      }
-      if (ok) return { cellX: x, cellY: y };
+  for (let y = grid.rows - spanY; y >= 0; y--) {
+    for (let x = 0; x <= grid.columns - spanX; x++) {
+      if (canPlace(occ, grid, x, y, spanX, spanY)) return { cellX: x, cellY: y };
     }
   }
   return null;

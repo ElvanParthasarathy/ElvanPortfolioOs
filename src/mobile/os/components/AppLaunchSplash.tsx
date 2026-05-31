@@ -59,7 +59,6 @@ const SystemSplash: React.FC<Props> = ({ manifest }) => {
         }
         .app-splash-icon-enter {
           animation: app-splash-icon-enter 220ms cubic-bezier(0.32, 0.72, 0.36, 1) forwards;
-          will-change: transform, opacity;
         }
       `}</style>
     </div>

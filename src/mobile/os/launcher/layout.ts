@@ -117,8 +117,8 @@ function buildOccupancyFromPlacements(grid: LauncherGrid, placements: LauncherPl
 }
 
 function findVacantCell(grid: LauncherGrid, occ: Occupancy, spanX: number, spanY: number): { cellX: number; cellY: number } | null {
-  for (let y = 0; y < grid.rows; y++) {
-    for (let x = 0; x < grid.columns; x++) {
+  for (let y = grid.rows - spanY; y >= 0; y--) {
+    for (let x = 0; x <= grid.columns - spanX; x++) {
       if (canPlace(occ, grid, x, y, spanX, spanY)) return { cellX: x, cellY: y };
     }
   }

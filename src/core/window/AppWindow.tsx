@@ -351,7 +351,7 @@ const Window = (props: WindowProps) => {
 
   const isMobileMode = width <= 640;
 
-  let actualBgClass = props.bgClassName || 'bg-slate-100 dark:bg-[#1a1b26]';
+  let actualBgClass = props.bgClassName || 'bg-slate-100 dark:bg-black';
   let actualForceLightMode = props.forceLightMode;
   let actualForceDarkMode = props.forceDarkMode;
 
@@ -364,7 +364,7 @@ const Window = (props: WindowProps) => {
   // 2. Otherwise, if the iframe explicitly reported its theme, follow it
   else if (iframeDark !== null) {
     if (iframeDark) {
-      actualBgClass = 'bg-[#121212]';
+      actualBgClass = 'bg-black';
       actualForceLightMode = false;
       actualForceDarkMode = true;
     } else {

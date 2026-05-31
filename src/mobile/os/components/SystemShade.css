@@ -69,7 +69,7 @@
 }
 
 .dark .mobile-sliderGroupWrapper {
-  background: rgba(20, 20, 25, 0.45);
+  background: rgba(255, 255, 255, 0.12);
 }
 
 .mobile-sliderRowInner {
@@ -110,7 +110,7 @@
 }
 
 .mobile-sliderActionBtn.darkActive {
-  background: rgba(0, 0, 0, 0.35);
+  background: rgba(255, 255, 255, 0.15);
   color: white;
 }
 
@@ -144,7 +144,7 @@
 }
 
 .dark .mobile-quickBtn {
-  background: rgba(20, 20, 25, 0.45) !important;
+  background: rgba(255, 255, 255, 0.12) !important;
 }
 
 .mobile-quickBtn:hover:not(.disabled) {
@@ -152,7 +152,7 @@
 }
 
 .dark .mobile-quickBtn:hover:not(.disabled) {
-  background: rgba(40, 40, 45, 0.55) !important;
+  background: rgba(255, 255, 255, 0.18) !important;
 }
 
 .mobile-quickBtn:active:not(.disabled) {
@@ -161,7 +161,7 @@
 }
 
 .dark .mobile-quickBtn:active:not(.disabled) {
-  background: rgba(60, 60, 65, 0.6) !important;
+  background: rgba(255, 255, 255, 0.22) !important;
   transform: scale(0.97);
 }
 
@@ -203,7 +203,7 @@
 }
 
 .dark .mobile-quickIconContainer {
-  background-color: rgba(0, 0, 0, 0.45);
+  background-color: rgba(255, 255, 255, 0.15);
   color: white;
 }
 
@@ -276,7 +276,7 @@
 }
 
 .dark .bottomIconLeft {
-  background: rgba(20, 20, 25, 0.45);
+  background: rgba(255, 255, 255, 0.12);
   color: white;
 }
 
@@ -285,7 +285,7 @@
 }
 
 .dark .bottomIconLeft:hover {
-  background: rgba(80, 80, 87, 0.55);
+  background: rgba(255, 255, 255, 0.18);
 }
 
 .bottomIconLeft:active {
@@ -294,6 +294,6 @@
 }
 
 .dark .bottomIconLeft:active {
-  background: rgba(100, 100, 107, 0.65);
+  background: rgba(255, 255, 255, 0.22);
   transform: scale(0.95);
 }

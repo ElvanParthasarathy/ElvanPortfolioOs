@@ -116,7 +116,7 @@ export default class Terminal extends React.Component<{}, TerminalState> {
     setTimeout(() => {
       const input = document.querySelector(`#terminal-input-${this.curInputTimes}`);
       if (input) (input as HTMLInputElement).focus();
-    }, isMobile ? 850 : 10);
+    }, isMobile ? 1200 : 10);
   }
 
   reset = () => {

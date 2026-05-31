@@ -58,7 +58,7 @@ export default function EducationApp() {
 
   if (loading) {
     return (
-      <div className="flex flex-col items-center justify-center gap-3 h-full min-h-[200px] bg-white dark:bg-[#1e1e1e] text-gray-800 dark:text-gray-200">
+      <div className="flex flex-col items-center justify-center gap-3 h-full min-h-[200px] bg-white dark:bg-black text-gray-800 dark:text-gray-200">
         <i className="ri-loader-4-line text-2xl text-blue-500 animate-spin"></i>
         <p className="text-sm font-medium text-gray-500 animate-pulse">Loading document...</p>
       </div>
@@ -67,7 +67,7 @@ export default function EducationApp() {
 
   if (!text) {
     return (
-      <div className="flex items-center justify-center h-full bg-white dark:bg-[#1e1e1e] text-gray-800 dark:text-gray-200">
+      <div className="flex items-center justify-center h-full bg-white dark:bg-black text-gray-800 dark:text-gray-200">
         <div className="text-center p-6">
           <MdSchool className="text-5xl text-gray-400 mb-4 inline-block" />
           <h2 className="text-xl font-medium mb-2">Document Not Configured</h2>
@@ -82,7 +82,7 @@ export default function EducationApp() {
   return (
     <div 
       ref={containerRef}
-      className="w-full h-full bg-white dark:bg-[#1e1e1e] overflow-y-auto custom-scrollbar py-3 px-5"
+      className="w-full h-full bg-white dark:bg-black overflow-y-auto custom-scrollbar py-3 px-5"
     >
       <div className={`${isZoomed ? 'max-w-2xl' : 'max-w-xl'} flex flex-col ${isZoomed ? 'gap-6' : 'gap-4'}`}>
         {text && (

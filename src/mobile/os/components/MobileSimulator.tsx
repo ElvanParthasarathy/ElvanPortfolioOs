@@ -297,6 +297,7 @@ function PhoneContent() {
               initial={{ opacity: 0, scale: 0.92 }}
               animate={{ opacity: 1, scale: 1, transition: { duration: 0.25, ease: [0.2, 0, 0, 1] } }}
               exit={{ opacity: 0, scale: 0.92, transition: { duration: 0.2, ease: [0.4, 0, 1, 1] } }}
+              style={{ willChange: 'auto' }}
               className={`absolute inset-0 overflow-auto pt-9 z-10 ${bgClass}`}
             >
               {renderAppContent(activeAppId)}
@@ -412,7 +413,7 @@ export default function MobileSimulator() {
 
   return (
     <OSProvider>
-      <div className={`w-screen h-[100dvh] flex flex-col bg-black overflow-hidden relative ${isDark ? 'dark' : ''}`}>
+      <div className={`w-screen h-[100dvh] flex flex-col bg-black overflow-hidden relative ${isDark ? 'dark' : ''}`} style={{ fontFamily: '"Google Sans", sans-serif' }}>
         <PhoneContent />
         {bootState.booting && (
           <MobileBoot 
