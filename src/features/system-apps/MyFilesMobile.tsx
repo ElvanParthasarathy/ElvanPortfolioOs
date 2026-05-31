@@ -466,16 +466,16 @@ export default function MyFilesMobile() {
 
   const slideVariants = {
     enter: (direction: number) => ({
-      x: direction > 0 ? 40 : -40,
-      opacity: 0.45,
+      x: direction > 0 ? "25%" : "-25%",
+      opacity: 0,
     }),
     center: {
       x: 0,
       opacity: 1,
     },
     exit: (direction: number) => ({
-      x: direction < 0 ? 40 : -40,
-      opacity: 0.45,
+      x: direction < 0 ? "25%" : "-25%",
+      opacity: 0,
     })
   };
 
@@ -496,6 +496,7 @@ export default function MyFilesMobile() {
             style={{
               backfaceVisibility: 'hidden',
               WebkitBackfaceVisibility: 'hidden',
+              willChange: 'transform, opacity'
             } as React.CSSProperties}
             className="absolute inset-0 flex flex-col w-full h-full bg-white dark:bg-black"
           >
