@@ -208,7 +208,8 @@ function PhoneContent() {
 
   const activeApp = desktopApps.find(a => a.id === activeAppId);
   const activeManifest = activeAppId ? getAppManifest(activeAppId as any) : undefined;
-  const bgClass = activeApp?.bgClassName || "bg-white dark:bg-black";
+  const rawBgClass = activeApp?.bgClassName || "bg-white dark:bg-black";
+  const bgClass = rawBgClass.replace(/dark:bg-\[#.*?\]/g, 'dark:bg-black');
 
   let splashIconUrl: string | undefined = undefined;
   if (activeApp?.img) {

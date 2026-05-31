@@ -243,7 +243,8 @@ export default function MyFilesMobile() {
           const protecteds = [
             { id: 'skills', name: 'Skills.txt' },
             { id: 'papers', name: 'Papers & Presentations.txt' },
-            { id: 'workshops', name: 'Workshops & Events.txt' }
+            { id: 'workshops', name: 'Workshops & Events.txt' },
+            { id: 'internships', name: 'Internships.txt' }
           ];
           protecteds.forEach(p => {
             if (!data.files[p.id]) {

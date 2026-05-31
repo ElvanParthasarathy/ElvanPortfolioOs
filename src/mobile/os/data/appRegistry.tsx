@@ -68,7 +68,7 @@ export const APP_REGISTRY: AppManifest[] = desktopApps
       theme: {
         colors: {
           primary: '#007AFF',
-          background: app.bgClassName?.includes('dark:bg-[') ? '#1e1e1e' : '#ffffff',
+          background: app.bgClassName?.includes('dark:bg-') ? '#000000' : '#ffffff',
           textPrimary: '#000000',
           textSecondary: '#666666',
           statusBarForeground: 'dark',

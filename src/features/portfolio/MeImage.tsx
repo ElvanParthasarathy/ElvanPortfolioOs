@@ -26,7 +26,7 @@ export default function MeImageApp() {
 
   if (loading) {
     return (
-      <div className="flex items-center justify-center h-full bg-[#efefef] dark:bg-black text-gray-800 dark:text-gray-200">
+      <div className="flex items-center justify-center h-full bg-transparent dark:bg-transparent text-gray-800 dark:text-gray-200">
         <div className="flex flex-col items-center">
           <div className="w-8 h-8 border-4 border-blue-500 border-t-transparent rounded-full animate-spin mb-4"></div>
           <p className="text-sm font-medium text-gray-500">Loading image...</p>
@@ -37,7 +37,7 @@ export default function MeImageApp() {
 
   if (!link) {
     return (
-      <div className="flex items-center justify-center h-full bg-[#efefef] dark:bg-black text-gray-800 dark:text-gray-200">
+      <div className="flex items-center justify-center h-full bg-transparent dark:bg-transparent text-gray-800 dark:text-gray-200">
         <div className="text-center p-6">
           <MdOutlineImageNotSupported className="text-5xl text-gray-400 mb-4 inline-block" />
           <h2 className="text-xl font-medium mb-2">Image Not Configured</h2>
@@ -59,7 +59,7 @@ export default function MeImageApp() {
   }
 
   return (
-    <div className="w-full h-full flex flex-col bg-[#efefef] dark:bg-black overflow-hidden items-center justify-center p-4">
+    <div className="w-full h-full flex flex-col bg-transparent dark:bg-transparent overflow-hidden items-center justify-center p-4">
       <img
         src={imgUrl}
         alt="Me"
@@ -69,4 +69,3 @@ export default function MeImageApp() {
     </div>
   );
 }
-

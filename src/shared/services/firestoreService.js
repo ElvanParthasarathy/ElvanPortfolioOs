@@ -66,6 +66,7 @@ export async function restoreOldData(oldData) {
         if (item.name.toLowerCase().includes('skills')) { fileId = 'skills'; isProtected = true; }
         else if (item.name.toLowerCase().includes('papers')) { fileId = 'papers'; isProtected = true; }
         else if (item.name.toLowerCase().includes('workshops')) { fileId = 'workshops'; isProtected = true; }
+        else if (item.name.toLowerCase().includes('internships')) { fileId = 'internships'; isProtected = true; }
 
         newFM.files[fileId] = {
           id: fileId,

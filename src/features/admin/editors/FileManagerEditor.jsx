@@ -88,7 +88,8 @@ export default function FileManagerEditor() {
                 const protecteds = [
                     { id: 'skills', name: 'Skills.txt' },
                     { id: 'papers', name: 'Papers & Presentations.txt' },
-                    { id: 'workshops', name: 'Workshops & Events.txt' }
+                    { id: 'workshops', name: 'Workshops & Events.txt' },
+                    { id: 'internships', name: 'Internships.txt' }
                 ];
                 protecteds.forEach(p => {
                     if (!res.files[p.id]) {

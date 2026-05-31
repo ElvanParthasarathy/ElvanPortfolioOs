@@ -38,7 +38,7 @@ const TextFileViewer = () => {
   return (
     <div
       ref={containerRef}
-      className="w-full h-full bg-white dark:bg-[#1e1e1e] overflow-y-auto custom-scrollbar p-5"
+      className="w-full h-full bg-transparent dark:bg-transparent overflow-y-auto custom-scrollbar p-5"
     >
       <div className="w-full max-w-3xl flex flex-col gap-4 pb-4">
         {textFileViewerData && (

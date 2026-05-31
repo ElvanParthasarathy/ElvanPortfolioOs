@@ -36,7 +36,7 @@ const apps: AppsData[] = [
     y: 20,
     show: false,
     img: "img/icons/me_image.svg",
-    bgClassName: "bg-[#efefef] dark:bg-black",
+    bgClassName: "bg-[#efefef] dark:bg-[#1e1e1e]",
     content: <MeImageApp />,
   },
   {
@@ -52,7 +52,7 @@ const apps: AppsData[] = [
     y: 20,
     show: false,
     img: "img/icons/about_me_home.svg",
-    bgClassName: "bg-white dark:bg-black",
+    bgClassName: "bg-white dark:bg-[#1e1e1e]",
     content: <AboutMeApp />,
   },
   {
@@ -68,7 +68,7 @@ const apps: AppsData[] = [
     y: 20,
     show: false,
     img: "img/icons/about_me_doc.svg",
-    bgClassName: "bg-white dark:bg-black",
+    bgClassName: "bg-white dark:bg-[#1e1e1e]",
     content: <TextFileViewer />,
   },
   {
@@ -84,7 +84,7 @@ const apps: AppsData[] = [
     y: 150,
     show: false,
     img: "img/icons/about_me_doc.svg",
-    bgClassName: "bg-white dark:bg-black",
+    bgClassName: "bg-white dark:bg-[#1e1e1e]",
     content: <LanguagesKnownApp />,
   },
   {
@@ -100,7 +100,7 @@ const apps: AppsData[] = [
     y: 80,
     show: false,
     img: "img/icons/about_me_doc.svg",
-    bgClassName: "bg-white dark:bg-black",
+    bgClassName: "bg-white dark:bg-[#1e1e1e]",
     content: <EducationApp />,
   },
   {
@@ -163,6 +163,7 @@ const apps: AppsData[] = [
     id: "appdrawer",
     title: "AppDrawer",
     desktop: false,
+    hideInDrawer: true,
     img: "img/icons/appdrawer.png",
   },
   {
@@ -332,7 +333,7 @@ const apps: AppsData[] = [
     minHeight: 350,
     show: false,
     img: "img/icons/Samsung_Contacts_OUI7.svg",
-    bgClassName: "bg-white dark:bg-black",
+    bgClassName: "bg-white dark:bg-[#121212]",
     content: <ContactMeApp />,
   },
 ];
