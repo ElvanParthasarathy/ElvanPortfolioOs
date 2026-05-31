@@ -1,8 +1,9 @@
 import React, { useState, useRef } from "react";
 import { motion, AnimatePresence } from "framer-motion";
+import { useIsMobileOS } from '~/shared/contexts/MobileOSContext';
 
 export default function Elvan() {
-  const [loading, setLoading] = useState(true);
+  const [loading, setLoading] = useState(!useIsMobileOS());
 
   return (
     <div className="w-full h-full overflow-hidden bg-[#F5F5F7] dark:bg-[#121212] relative">

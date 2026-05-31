@@ -1077,6 +1077,7 @@ export const SystemShade: React.FC = () => {
       kind: shade.kind,
       mode: 'pending',
       canVerticalClose: !shouldIgnoreSwipeClose(e.target),
+      _ts: Date.now(),
     };
   };
   const onPanelPointerMove = (e: React.PointerEvent<HTMLDivElement>) => {
@@ -1143,10 +1144,11 @@ export const SystemShade: React.FC = () => {
       const containerEl = document.querySelector('[data-mobile-viewport]') as HTMLElement;
       const containerHeight = containerEl?.clientHeight || window.innerHeight;
       const progress = 1 + dy / containerHeight;
-      const velocity = Math.abs(dy) / (Date.now() - performance.now() + 1); // approximate
+      const elapsed = Date.now() - (s._ts || Date.now());
+      const velocity = elapsed > 0 ? (Math.abs(dy) / elapsed) : 0; // px/ms
 
-      // Quick flick up (velocity) or dragged past 65% up → close
-      if (progress < 0.65 || Math.abs(dy / containerHeight) > 0.25) {
+      // Quick flick up (velocity > 0.2) or dragged past 10% of screen → close
+      if (progress < 0.85 || velocity > 0.2) {
         onClose();
       } else {
         // Snap back open
@@ -1281,7 +1283,7 @@ export const SystemShade: React.FC = () => {
         className="absolute inset-0"
         style={{
           backgroundColor: `rgba(0,0,0,${scrimOpacity})`,
-          transition: isDragging ? 'none' : `background-color ${transitionDuration}ms ease-out`,
+          transition: isDragging ? 'none' : `background-color 320ms cubic-bezier(0.25, 0.1, 0.25, 1)`,
         }}
         onClick={onClose}
       />
@@ -1292,7 +1294,7 @@ export const SystemShade: React.FC = () => {
         style={{
           ...BackgroundBlur(),
           opacity: bgOpacity,
-          transition: isDragging ? 'none' : `opacity ${transitionDuration}ms ease-out`,
+          transition: isDragging ? 'none' : `opacity 320ms cubic-bezier(0.25, 0.1, 0.25, 1)`,
         }}
       />
 
@@ -1302,7 +1304,11 @@ export const SystemShade: React.FC = () => {
         className="absolute inset-0 touch-none overflow-hidden"
         style={{
           transform: contentTranslateY,
-          transition: isDragging ? 'none' : `transform ${transitionDuration}ms cubic-bezier(0.2, 0.8, 0.2, 1)`,
+          transition: isDragging
+            ? 'none'
+            : open
+              ? 'transform 380ms cubic-bezier(0.34, 1.56, 0.64, 1)'
+              : 'transform 280ms cubic-bezier(0.4, 0, 0.2, 1)',
           willChange: isDragging ? 'transform' : 'auto',
         }}
         onClickCapture={onPanelClickCapture}

@@ -1,9 +1,11 @@
 import React, { useState, useEffect, useRef } from "react";
 import { motion, AnimatePresence } from "framer-motion";
+import { useIsMobileOS } from '~/shared/contexts/MobileOSContext';
 
 export default function NeramAdmin() {
   const iframeRef = useRef<HTMLIFrameElement>(null);
-  const [loading, setLoading] = useState(true);
+  const isMobileOS = useIsMobileOS();
+  const [loading, setLoading] = useState(!isMobileOS);
 
   // Watch iframe's <html> for dark class changes and notify parent AppWindow
   const handleIframeLoad = () => {

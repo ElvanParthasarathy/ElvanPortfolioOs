@@ -141,22 +141,26 @@ export function getLocalizedAppName(appId: AppId): string {
   return manifest ? manifest.displayName : appId;
 }
 
+import { MobileOSProvider } from '~/shared/contexts/MobileOSContext';
+
 export function renderAppContent(appId: AppId): React.ReactNode {
   // Native mobile-only apps
-  if (appId === 'myfilesmobile') return <MyFilesMobile />;
+  if (appId === 'myfilesmobile') return <MobileOSProvider value={true}><MyFilesMobile /></MobileOSProvider>;
 
   const desktopApp = desktopApps.find(app => app.id === appId);
   
   if (desktopApp && desktopApp.content) {
-    return desktopApp.content;
+    return <MobileOSProvider value={true}>{desktopApp.content}</MobileOSProvider>;
   }
   
   return (
-    <div className="h-full w-full bg-white flex flex-col items-center justify-center gap-4">
-      <div className="text-xl text-gray-500">
-        {appId} {osT('正在开发中...')}
+    <MobileOSProvider value={true}>
+      <div className="h-full w-full bg-white flex flex-col items-center justify-center gap-4">
+        <div className="text-xl text-gray-500">
+          {appId} {osT('正在开发中...')}
+        </div>
       </div>
-    </div>
+    </MobileOSProvider>
   );
 }
 

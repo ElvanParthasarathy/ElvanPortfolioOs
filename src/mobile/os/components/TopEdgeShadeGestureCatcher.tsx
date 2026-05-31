@@ -23,11 +23,10 @@ export const TopEdgeShadeGestureCatcher: React.FC = () => {
   } | null>(null);
 
   const HEIGHT = statusBarHeight + 8;
-  const MIN_DURATION_MS = 10;
-  // If drag > 40% of screen height, snap open; otherwise close
-  const SNAP_OPEN_THRESHOLD = 0.35;
-  // Minimum px drag before we start tracking (avoids accidental micro-drags)
-  const MIN_DRAG_PX = 8;
+  // If drag > 15% of screen height, snap open; otherwise close
+  const SNAP_OPEN_THRESHOLD = 0.15;
+  // Very low minimum drag so quick flicks register
+  const MIN_DRAG_PX = 4;
 
   const getContainerHeight = (): number => {
     // Use the closest mobile simulator container or fallback to window height
@@ -62,7 +61,7 @@ export const TopEdgeShadeGestureCatcher: React.FC = () => {
     const dt = realNow() - startRef.current.t;
     const dy = e.clientY - startRef.current.y;
 
-    if (dt < MIN_DURATION_MS || dy < MIN_DRAG_PX) return;
+    if (dy < MIN_DRAG_PX) return;
 
     // Calculate progress as fraction of container height (0 to 1)
     const progress = Math.min(1, Math.max(0, dy / startRef.current.containerHeight));
@@ -80,7 +79,7 @@ export const TopEdgeShadeGestureCatcher: React.FC = () => {
     // Check velocity for quick flick gesture
     const velocity = dt > 0 ? (dy / dt) : 0; // px/ms
 
-    if (progress >= SNAP_OPEN_THRESHOLD || velocity > 0.8) {
+    if (progress >= SNAP_OPEN_THRESHOLD || velocity > 0.3) {
       // Snap open
       SystemShadeService.open(startRef.current.kind);
     } else {
