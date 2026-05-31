@@ -168,7 +168,7 @@ export default function MyFilesMobile() {
   }, [cdir]);
 
   React.useEffect(() => {
-    if (cdir.startsWith('_preview_') && (window as any)._currentMobilePreviewItem?.type === 'app') {
+    if (cdir.startsWith('_preview_') && (window as any)._currentMobilePreviewItem) {
       setShowSplash(true);
       const t = setTimeout(() => setShowSplash(false), 800);
       return () => clearTimeout(t);
@@ -496,11 +496,17 @@ export default function MyFilesMobile() {
                         {previewComponent}
                       </div>
                       <AnimatePresence>
-                        {showSplash && (window as any)._currentMobilePreviewItem?.type === 'app' && (() => {
-                          const currentAppItem = (window as any)._currentMobilePreviewItem;
-                          const appConfig = apps.find((a: any) => a.id === currentAppItem.appId);
-                          const appBg = appConfig?.bgClassName || "bg-white dark:bg-black";
-                          const appImg = appConfig?.img ? (appConfig.img.startsWith('/') ? appConfig.img : `/${appConfig.img}`) : undefined;
+                        {showSplash && (window as any)._currentMobilePreviewItem && (() => {
+                          const currentItem = (window as any)._currentMobilePreviewItem;
+                          let appBg = "bg-white dark:bg-[#121212]";
+                          let appImg = undefined;
+                          if (currentItem.type === 'app') {
+                            const appConfig = apps.find((a: any) => a.id === currentItem.appId);
+                            appBg = appConfig?.bgClassName || "bg-white dark:bg-black";
+                            appImg = appConfig?.img ? (appConfig.img.startsWith('/') ? appConfig.img : `/${appConfig.img}`) : undefined;
+                          } else {
+                            appImg = getFileIconSrc(currentItem);
+                          }
                           return (
                             <motion.div 
                               initial={{ opacity: 1 }}
