@@ -1,6 +1,6 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { signInWithEmailAndPassword } from 'firebase/auth';
+import { signInWithEmailAndPassword, onAuthStateChanged, setPersistence, browserLocalPersistence } from 'firebase/auth';
 import { auth } from '~/shared/firebase';
 import './NirvaagiLogin.css';
 
@@ -13,6 +13,15 @@ const NirvaagiLogin = () => {
   const [maximized, setMaximized] = useState(false);
   const navigate = useNavigate();
 
+  useEffect(() => {
+    const unsubscribe = onAuthStateChanged(auth, (user) => {
+      if (user) {
+        navigate('/nirvaagi/dashboard');
+      }
+    });
+    return () => unsubscribe();
+  }, [navigate]);
+
   const handleClose = () => navigate('/');
   const handleMinimize = () => setMinimized(true);
   const handleMaximize = () => setMaximized(prev => !prev);
@@ -22,6 +31,7 @@ const NirvaagiLogin = () => {
     setLoading(true);
     setError('');
     try {
+      await setPersistence(auth, browserLocalPersistence);
       await signInWithEmailAndPassword(auth, email, password);
       navigate('/nirvaagi/dashboard');
     } catch (err) {
