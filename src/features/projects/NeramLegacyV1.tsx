@@ -4,6 +4,22 @@ export default function NeramLegacyV1() {
   const iframeRef = useRef<HTMLIFrameElement>(null);
   const [loading, setLoading] = useState(true);
 
+  React.useEffect(() => {
+    const handleMessage = (e: MessageEvent) => {
+      if (e.data?.type === "OPEN_CHROME" && e.data.url) {
+        window.dispatchEvent(new CustomEvent("OPEN_IN_CHROME", { detail: { url: e.data.url } }));
+      }
+      if (e.data?.type === "OPEN_APP" && e.data.appId) {
+        window.dispatchEvent(new CustomEvent("OPEN_APP", { detail: { id: e.data.appId } }));
+      }
+      if (e.data?.type === "GO_BACK") {
+        window.dispatchEvent(new CustomEvent("MOBILE_FILE_MANAGER_GO_BACK"));
+      }
+    };
+    window.addEventListener("message", handleMessage);
+    return () => window.removeEventListener("message", handleMessage);
+  }, []);
+
   return (
     <div className="w-full h-full overflow-hidden bg-[#F5F5F7] dark:bg-[#121212] relative">
       <style>{`

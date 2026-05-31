@@ -139,3 +139,22 @@ if ('serviceWorker' in navigator) {
   });
 }
 */
+
+// --- Back Button Logic ---
+const backBtn = document.getElementById('legacy-back-btn');
+if (backBtn) {
+  backBtn.addEventListener('click', (e) => {
+    e.preventDefault();
+    const hash = window.location.hash.replace("#/", "") || "home";
+    
+    if (hash !== "home") {
+      // Go to home
+      window.location.hash = "#/home";
+    } else {
+      // Exit app
+      if (window.parent !== window) {
+        window.parent.postMessage({ type: "GO_BACK" }, "*");
+      }
+    }
+  });
+}

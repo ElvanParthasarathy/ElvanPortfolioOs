@@ -186,7 +186,7 @@ const apps: AppsData[] = [
     height: 700,
     minWidth: 320,
     minHeight: 400,
-    show: true,
+    show: false,
     img: "img/icons/image_processed.png",
     bgClassName: "bg-white dark:bg-[#121212]",
     content: <MyFilesMobile />,

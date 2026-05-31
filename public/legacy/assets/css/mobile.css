@@ -38,9 +38,26 @@
   
   .nav-elements { display: block; width: 100%; overflow: visible !important; }
 
+  /* ---- BACK PILL ---- */
+  .back-pill {
+    position: fixed; top: 20px; left: 20px;
+    z-index: 1005; pointer-events: auto;
+    width: 50px; height: 50px;
+    border-radius: 50px; overflow: hidden;
+    background: linear-gradient(125deg, rgba(255, 255, 255, 0.85) 0%, rgba(255, 255, 255, 0.55) 100%);
+    backdrop-filter: blur(40px) saturate(120%);
+    -webkit-backdrop-filter: blur(40px) saturate(120%);
+    border: 1px solid rgba(255, 255, 255, 0.8);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
+    display: flex; align-items: center; justify-content: center;
+    color: #1a1a1a; font-size: 1.5rem; text-decoration: none;
+    transition: transform 0.2s;
+  }
+  .back-pill:active { transform: scale(0.95); }
+
   /* ---- 5. LOGO PILL ---- */
   .logo-pill {
-    position: fixed; top: 20px; left: 20px;
+    position: fixed; top: 20px; right: 20px;
     z-index: 1005; pointer-events: auto;
     height: 50px; padding: 0 16px;
     border-radius: 50px; overflow: hidden;
@@ -59,7 +76,7 @@
 
   /* ---- 6. GLOBAL TITLE PILL ---- */
   .title-pill {
-    display: flex; position: fixed; top: 20px; left: 100px; right: 20px; z-index: 1005;
+    display: flex; position: fixed; top: 20px; left: 80px; right: 100px; z-index: 1005;
     height: 50px; padding: 0 20px;
     align-items: center; justify-content: center;
     border-radius: 50px;
@@ -229,6 +246,7 @@
   }
 
   /* 2. OPTIMIZED PILLS (Fast "Fake Glass") */
+  .back-pill,
   .logo-pill, 
   .title-pill, 
   .nav-links, 

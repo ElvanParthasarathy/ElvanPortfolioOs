@@ -72,9 +72,9 @@ function MainOS() {
       )}
 
       {booting && (
-        <Boot 
-          restart={restart} 
-          sleep={sleep} 
+        <Boot
+          restart={restart}
+          sleep={sleep}
           setBooting={setBooting}
           isLoaded={desktopLoaded}
         />
@@ -124,7 +124,7 @@ function AdminOS() {
       isAdminMode={true}
       apps={adminApps}
       onLogout={handleLogout}
-      setLogin={() => {}}
+      setLogin={() => { }}
       shutMac={handleLogout}
       sleepMac={handleLogout}
       restartMac={handleLogout}

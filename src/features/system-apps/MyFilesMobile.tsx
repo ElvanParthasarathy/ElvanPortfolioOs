@@ -57,6 +57,9 @@ const defaultMockFiles = {
   "Resume": [
     { id: "my-resume", name: "Resume.pdf", type: "resume", icon: "pdf" }
   ],
+  "Old Portfolio": [
+    { id: "portfolio-legacy", appId: "portfolio", name: "Portfolio Legacy", type: "app" }
+  ],
   "Trash": [
     { id: "portfolio-legacy-trash", appId: "portfolio", name: "Portfolio Legacy", type: "app" },
     { id: "neram-legacy-v1-trash", appId: "neram-legacy-v1", name: "Neram Legacy V1", type: "app" },
@@ -134,6 +137,17 @@ export default function MyFilesMobile() {
   const handleScroll = (e: React.UIEvent<HTMLDivElement>) => {
     scrollPositions.current[cdir] = e.currentTarget.scrollTop;
   };
+
+  React.useEffect(() => {
+    const handleGoBack = () => {
+      if (cdir.startsWith('_preview_')) {
+        setDirection(-1);
+        setCdir(previousCdir);
+      }
+    };
+    window.addEventListener("MOBILE_FILE_MANAGER_GO_BACK", handleGoBack);
+    return () => window.removeEventListener("MOBILE_FILE_MANAGER_GO_BACK", handleGoBack);
+  }, [cdir, previousCdir]);
 
   React.useEffect(() => {
     const targetRef = cdir === 'Browse' ? scrollRefBrowse : scrollRefFolder;
@@ -438,23 +452,25 @@ export default function MyFilesMobile() {
               </>
             ) : (
               <div className="flex-1 flex flex-col min-w-0 bg-white dark:bg-black pb-0 h-full">
-                <div className="flex items-center gap-3 mb-2 px-3 pt-3 shrink-0 bg-white dark:bg-black">
-                  <button
-                    className="w-[44px] h-[44px] rounded-full bg-black/5 dark:bg-white/5 flex items-center justify-center text-gray-800 dark:text-gray-200 cursor-pointer transition-all hover:scale-105 hover:bg-black/10 dark:hover:bg-white/10 shrink-0 border-none outline-none"
-                    onClick={() => parentAction && parentAction()}
-                  >
-                    <MdChevronLeft size={28} />
-                  </button>
-                  <div className="flex-1 min-w-0">
-                    <h1 className="m-0 text-[18px] font-semibold tracking-[-0.1px] leading-[1.3] text-gray-900 dark:text-white truncate">
-                      {currentTitle}
-                    </h1>
+                {!(cdir.startsWith('_preview_') && (window as any)._currentMobilePreviewItem?.type === 'app') && (
+                  <div className="flex items-center gap-3 mb-2 px-3 pt-3 shrink-0 bg-white dark:bg-black">
+                    <button
+                      className="w-[44px] h-[44px] rounded-full bg-black/5 dark:bg-white/5 flex items-center justify-center text-gray-800 dark:text-gray-200 cursor-pointer transition-all hover:scale-105 hover:bg-black/10 dark:hover:bg-white/10 shrink-0 border-none outline-none"
+                      onClick={() => parentAction && parentAction()}
+                    >
+                      <MdChevronLeft size={28} />
+                    </button>
+                    <div className="flex-1 min-w-0">
+                      <h1 className="m-0 text-[18px] font-semibold tracking-[-0.1px] leading-[1.3] text-gray-900 dark:text-white truncate">
+                        {currentTitle}
+                      </h1>
+                    </div>
                   </div>
-                </div>
+                )}
 
                 <div className="flex-1 p-0 relative min-h-0">
                   {cdir.startsWith('_preview_') ? (
-                    <div className="absolute inset-0 overflow-y-auto custom-scrollbar pt-3">
+                    <div className={`absolute inset-0 overflow-y-auto custom-scrollbar ${(window as any)._currentMobilePreviewItem?.type === 'app' ? 'pt-0' : 'pt-3'}`}>
                       {previewComponent}
                     </div>
                   ) : (

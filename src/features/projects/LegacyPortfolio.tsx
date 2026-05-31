@@ -12,6 +12,9 @@ export default function LegacyPortfolio() {
       if (e.data?.type === "OPEN_APP" && e.data.appId) {
         window.dispatchEvent(new CustomEvent("OPEN_APP", { detail: { id: e.data.appId } }));
       }
+      if (e.data?.type === "GO_BACK") {
+        window.dispatchEvent(new CustomEvent("MOBILE_FILE_MANAGER_GO_BACK"));
+      }
     };
     window.addEventListener("message", handleMessage);
 
