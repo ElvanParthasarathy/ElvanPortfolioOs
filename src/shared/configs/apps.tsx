@@ -318,7 +318,7 @@ const apps: AppsData[] = [
     title: "Terminal",
     desktop: true,
     img: "img/icons/terminal_circle.png",
-    bgClassName: "bg-gray-800/90",
+    bgClassName: "bg-[#1E1E1E]",
     forceDarkMode: true,
     content: <Terminal />,
   },
