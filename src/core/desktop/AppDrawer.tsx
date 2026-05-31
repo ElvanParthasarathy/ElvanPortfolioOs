@@ -136,7 +136,7 @@ export default function AppDrawer({ show, toggleAppDrawer, openApp, apps: custom
         {/* Footer */}
         <div className="w-full h-[64px] border-t border-white/10 bg-black/10 dark:bg-black/20 flex items-center justify-between px-8 shrink-0 mt-auto">
           <div className="flex items-center gap-3">
-            <img src="img/ui/jaiprofile.webp" alt="Profile" className="w-8 h-8 rounded-full shadow-md object-cover" />
+            <img src="/img/ui/jaiprofile.webp" alt="Profile" className="w-8 h-8 rounded-full shadow-md object-cover" />
             <span className="text-[13px] font-medium text-white/90 dark:text-slate-200 leading-none mb-[1px]">Elvan Parthasarathy</span>
           </div>
           <div className="flex items-center">

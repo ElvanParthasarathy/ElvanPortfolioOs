@@ -130,7 +130,7 @@ export default function Taskbar({
     >
       {/* Left Edge Profile */}
       <div className="absolute left-0 pl-4 pr-3 h-full flex items-center pointer-events-auto z-50 cursor-default" title="Profile">
-        <img src="img/ui/jaiprofile.webp" alt="Profile" className="w-[30px] h-[30px] rounded-full shadow-sm object-cover opacity-90" />
+        <img src="/img/ui/jaiprofile.webp" alt="Profile" className="w-[30px] h-[30px] rounded-full shadow-sm object-cover opacity-90" />
       </div>
 
       <div className="flex items-center gap-1.5 px-4 h-full w-full justify-center pointer-events-auto">

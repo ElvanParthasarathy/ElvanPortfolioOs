@@ -55,7 +55,7 @@ declare global {
   const Terminal: typeof import('./features/system-apps/Terminal')['default']
   const TextFileViewer: typeof import('./features/system-apps/TextFileViewer')['default']
   const WifiMenu: typeof import('./core/menus/WifiMenu')['default']
-  const Zoomer: typeof import('./features/system-apps/Zoomer')['default']
+  const Zoomer: typeof import('./features/archived/Zoomer')['default']
   const createRef: typeof import('react')['createRef']
   const forwardRef: typeof import('react')['forwardRef']
   const lazy: typeof import('react')['lazy']

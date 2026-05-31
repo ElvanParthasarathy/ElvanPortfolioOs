@@ -226,7 +226,7 @@ const Chrome = ({ width }: ChromeProps) => {
 
         {/* Right Icons */}
         <button className={buttonClass} title="Profile">
-          <img src="img/ui/jaiprofile.webp" className="w-6 h-6 rounded-full object-cover shadow-sm" alt="Profile" draggable={false} />
+          <img src="/img/ui/jaiprofile.webp" className="w-6 h-6 rounded-full object-cover shadow-sm" alt="Profile" draggable={false} />
         </button>
       </div>
 

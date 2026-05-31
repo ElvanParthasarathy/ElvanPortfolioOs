@@ -2,7 +2,7 @@ import type { UserData } from "~/shared/types";
 
 const user: UserData = {
   name: "Jaiprakash",
-  avatar: "img/ui/jaiprofile.webp",
+  avatar: "/img/ui/jaiprofile.webp",
   password: ""
 };
 

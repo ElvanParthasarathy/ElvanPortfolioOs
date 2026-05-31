@@ -57,7 +57,7 @@ export default function Settings() {
               <div className="bg-gray-50 dark:bg-[#2d2d32] p-6 rounded-xl border border-gray-200 dark:border-gray-700/50">
                 <div className="flex items-center gap-4">
                   <div className="w-16 h-16 rounded-full bg-blue-100 dark:bg-blue-900/40 flex items-center justify-center overflow-hidden shrink-0 shadow-sm">
-                     <img src="img/ui/jaiprofile.webp" alt="Elvan" className="w-full h-full object-cover" />
+                     <img src="/img/ui/jaiprofile.webp" alt="Elvan" className="w-full h-full object-cover" />
                   </div>
                   <div>
                     <h3 className="text-xl font-semibold text-gray-900 dark:text-white">Elvan Parthasarathy</h3>

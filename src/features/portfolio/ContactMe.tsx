@@ -57,7 +57,7 @@ export default function ContactMeApp() {
     }
   };
 
-  let profileImgUrl = store.aboutMeDocPhotoLink || "img/ui/jaiprofile.webp";
+  let profileImgUrl = store.aboutMeDocPhotoLink || "/img/ui/jaiprofile.webp";
   if (store.aboutMeDocPhotoLink) {
     const DRIVE_REGEX = /(?:https?:\/\/)?(?:drive\.google\.com\/(?:file\/d\/|open\?id=)|lh3\.googleusercontent\.com\/d\/)([a-zA-Z0-9_-]+)/;
     const match = store.aboutMeDocPhotoLink.match(DRIVE_REGEX);
