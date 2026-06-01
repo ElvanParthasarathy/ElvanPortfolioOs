@@ -82,7 +82,7 @@ export default function AppDrawer({ show, toggleAppDrawer, openApp, apps: custom
           <i className="ri-search-line text-[17px] text-white/70 dark:text-slate-400 mr-2.5 select-none flex-shrink-0" />
           <input
             className="flex-1 min-w-0 bg-transparent border-none outline-none px-1 text-[13px] text-white dark:text-slate-100 placeholder-white/60 dark:placeholder-slate-500 font-medium"
-            style={{ fontFamily: '"Mukta Malar", sans-serif' }}
+            style={{ fontFamily: '"ElvanSans", sans-serif' }}
             placeholder={placeholderText}
             value={searchText}
             onChange={(e) => setSearchText(e.target.value)}

@@ -277,7 +277,7 @@ export default function FileManager() {
               <input 
                 type="text" 
                 placeholder="தேடுக" 
-                style={{ fontFamily: "'Mukta Malar', sans-serif" }}
+                style={{ fontFamily: "'ElvanSans', sans-serif" }}
                 className="bg-transparent border-none outline-none text-sm w-full py-1.5 text-gray-700 dark:text-gray-300 placeholder-gray-400"
                 value={searchtxt}
                 onChange={(e) => setShText(e.target.value)}
@@ -373,7 +373,7 @@ export default function FileManager() {
           </div>
           
           {data.length === 0 && (
-            <div className="flex justify-center items-center h-full text-gray-400 text-sm font-normal opacity-80 tracking-wide" style={{ fontFamily: '"Mukta Malar", sans-serif' }}>
+            <div className="flex justify-center items-center h-full text-gray-400 text-sm font-normal opacity-80 tracking-wide" style={{ fontFamily: '"ElvanSans", sans-serif' }}>
               {loading ? (
                 <div className="w-6 h-6 border-2 border-gray-400 border-t-transparent rounded-full animate-spin"></div>
               ) : (

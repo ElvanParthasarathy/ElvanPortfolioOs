@@ -1,93 +1,50 @@
 @font-face {
-  font-family: "Google Sans";
+  font-family: "ElvanSans";
   font-style: normal;
   font-weight: 400;
-  src: local("Google Sans Regular"), url("./fonts/GoogleSans-Regular.woff") format("woff");
+  src: url("./fonts/ElvanSans-Regular.woff") format("woff");
 }
 @font-face {
-  font-family: "Google Sans";
+  font-family: "ElvanSans";
   font-style: italic;
   font-weight: 400;
-  src: local("Google Sans Italic"), url("./fonts/GoogleSans-Italic.woff") format("woff");
+  src: url("./fonts/ElvanSans-Italic.woff") format("woff");
 }
 @font-face {
-  font-family: "Google Sans";
+  font-family: "ElvanSans";
   font-style: normal;
   font-weight: 500;
-  src: local("Google Sans Medium"), url("./fonts/GoogleSans-Medium.woff") format("woff");
+  src: url("./fonts/ElvanSans-Medium.woff") format("woff");
 }
 @font-face {
-  font-family: "Google Sans";
+  font-family: "ElvanSans";
   font-style: italic;
   font-weight: 500;
-  src: local("Google Sans Medium Italic"), url("./fonts/GoogleSans-MediumItalic.woff") format("woff");
+  src: url("./fonts/ElvanSans-MediumItalic.woff") format("woff");
 }
 @font-face {
-  font-family: "Google Sans";
+  font-family: "ElvanSans";
   font-style: normal;
   font-weight: 600;
-  src: local("Google Sans SemiBold"), url("./fonts/GoogleSans-SemiBold.woff") format("woff");
+  src: url("./fonts/ElvanSans-SemiBold.woff") format("woff");
 }
 @font-face {
-  font-family: "Google Sans";
+  font-family: "ElvanSans";
   font-style: italic;
   font-weight: 600;
-  src: local("Google Sans SemiBold Italic"), url("./fonts/GoogleSans-SemiBoldItalic.woff") format("woff");
+  src: url("./fonts/ElvanSans-SemiBoldItalic.woff") format("woff");
 }
 @font-face {
-  font-family: "Google Sans";
+  font-family: "ElvanSans";
   font-style: normal;
   font-weight: 700;
-  src: local("Google Sans Bold"), url("./fonts/GoogleSans-Bold.woff") format("woff");
+  src: url("./fonts/ElvanSans-Bold.woff") format("woff");
 }
 @font-face {
-  font-family: "Google Sans";
+  font-family: "ElvanSans";
   font-style: italic;
   font-weight: 700;
-  src: local("Google Sans Bold Italic"), url("./fonts/GoogleSans-BoldItalic.woff") format("woff");
-}
-
-@font-face {
-  font-family: "Mukta Malar";
-  font-style: normal;
-  font-weight: 200;
-  src: local("Mukta Malar ExtraLight"), url("./fonts/MuktaMalar-ExtraLight.woff") format("woff");
-}
-@font-face {
-  font-family: "Mukta Malar";
-  font-style: normal;
-  font-weight: 300;
-  src: local("Mukta Malar Light"), url("./fonts/MuktaMalar-Light.woff") format("woff");
-}
-@font-face {
-  font-family: "Mukta Malar";
-  font-style: normal;
-  font-weight: 400;
-  src: local("Mukta Malar Regular"), url("./fonts/MuktaMalar-Regular.woff") format("woff");
-}
-@font-face {
-  font-family: "Mukta Malar";
-  font-style: normal;
-  font-weight: 500;
-  src: local("Mukta Malar Medium"), url("./fonts/MuktaMalar-Medium.woff") format("woff");
-}
-@font-face {
-  font-family: "Mukta Malar";
-  font-style: normal;
-  font-weight: 600;
-  src: local("Mukta Malar SemiBold"), url("./fonts/MuktaMalar-SemiBold.woff") format("woff");
-}
-@font-face {
-  font-family: "Mukta Malar";
-  font-style: normal;
-  font-weight: 700;
-  src: local("Mukta Malar Bold"), url("./fonts/MuktaMalar-Bold.woff") format("woff");
-}
-@font-face {
-  font-family: "Mukta Malar";
-  font-style: normal;
-  font-weight: 800;
-  src: local("Mukta Malar ExtraBold"), url("./fonts/MuktaMalar-ExtraBold.woff") format("woff");
+  src: url("./fonts/ElvanSans-BoldItalic.woff") format("woff");
 }
 
 @font-face {
@@ -119,7 +76,7 @@
 }
 
 .font-avenir {
-  font-family: "Google Sans", "Product Sans", "Mukta Malar", "Avenir Next LT Pro", "Helvetica Neue", SFCompactRounded, -apple-system, Roboto, Oxygen, Ubuntu, "Fira Sans", "Droid Sans", sans-serif;
+  font-family: "ElvanSans", "Avenir Next LT Pro", "Helvetica Neue", SFCompactRounded, -apple-system, Roboto, Oxygen, Ubuntu, "Fira Sans", "Droid Sans", sans-serif;
 }
 
 .font-terminal {
@@ -127,5 +84,5 @@
 }
 
 body:not(pre) {
-  font-family: "Google Sans", "Product Sans", "Mukta Malar", "Helvetica Neue", SFCompactRounded, -apple-system, Roboto, Oxygen, Ubuntu, "Fira Sans", "Droid Sans", sans-serif;
+  font-family: "ElvanSans", "Helvetica Neue", SFCompactRounded, -apple-system, Roboto, Oxygen, Ubuntu, "Fira Sans", "Droid Sans", sans-serif;
 }

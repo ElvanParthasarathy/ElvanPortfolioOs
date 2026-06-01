@@ -39,9 +39,9 @@ const tamilMonths = [
     const d = new Date();
     return (
       <>
-        <span style={{ fontFamily: '"Mukta Malar", sans-serif' }}>{tamilDays[d.getDay()]}</span>
-        <span style={{ fontFamily: '"Google Sans", sans-serif' }}>, {d.getDate()} </span>
-        <span style={{ fontFamily: '"Mukta Malar", sans-serif' }}>{tamilMonths[d.getMonth()]}</span>
+        <span style={{ fontFamily: '"ElvanSans", sans-serif' }}>{tamilDays[d.getDay()]}</span>
+        <span style={{ fontFamily: '"ElvanSans", sans-serif' }}>, {d.getDate()} </span>
+        <span style={{ fontFamily: '"ElvanSans", sans-serif' }}>{tamilMonths[d.getMonth()]}</span>
       </>
     );
   };
@@ -109,7 +109,7 @@ const handleInputChange = (e: React.ChangeEvent<HTMLInputElement>): void => {
     >
       {/* Top: Time and Date */}
       <div className="text-white flex flex-col items-center drop-shadow-md cursor-default pointer-events-none">
-        <div className="text-7xl sm:text-[100px] font-bold tracking-tight leading-none opacity-95" style={{ fontFamily: '"Google Sans", sans-serif' }}>
+        <div className="text-7xl sm:text-[100px] font-bold tracking-tight leading-none opacity-95" style={{ fontFamily: '"ElvanSans", sans-serif' }}>
           {time}
         </div>
         <div className="text-lg sm:text-xl font-medium tracking-wide mt-2 opacity-90">

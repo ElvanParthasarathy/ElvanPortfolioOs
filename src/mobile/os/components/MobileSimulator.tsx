@@ -280,9 +280,9 @@ function PhoneContent() {
     const [timePart, ampm] = parts;
     const tamilAmPm = ampm.toUpperCase() === 'AM' ? 'முற்பகல்' : 'பிற்பகல்';
     return (
-      <span className="tracking-tight flex items-center gap-1">
-        <span style={{ fontFamily: '"Google Sans", sans-serif', fontSize: '12px', paddingBottom: '1px' }}>{tamilAmPm}</span>
-        <span>{timePart}</span>
+      <span className="flex items-center gap-1.5">
+        <span style={{ fontFamily: '"ElvanSans", sans-serif', fontSize: '12px', paddingBottom: '1px', letterSpacing: '0.5px' }}>{tamilAmPm}</span>
+        <span className="tracking-tight">{timePart}</span>
       </span>
     );
   };
@@ -427,7 +427,7 @@ export default function MobileSimulator() {
 
   return (
     <OSProvider>
-      <div className={`w-screen h-[100dvh] flex flex-col bg-black overflow-hidden relative ${isDark ? 'dark' : ''}`} style={{ fontFamily: '"Google Sans", sans-serif' }}>
+      <div className={`w-screen h-[100dvh] flex flex-col bg-black overflow-hidden relative ${isDark ? 'dark' : ''}`} style={{ fontFamily: '"ElvanSans", sans-serif' }}>
         <PhoneContent />
         {bootState.booting && (
           <MobileBoot 

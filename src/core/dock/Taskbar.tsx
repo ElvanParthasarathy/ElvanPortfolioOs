@@ -20,7 +20,7 @@ const TaskbarClock = () => {
   return (
     <div className="absolute right-4 h-full flex flex-col items-end pt-[11px] text-white text-[12px] antialiased pointer-events-auto cursor-default select-none px-2 rounded">
       <div className="font-semibold leading-[16px] m-0 p-0 flex items-center gap-1">
-        <span style={{ fontFamily: '"Google Sans", sans-serif', fontSize: '11px', paddingBottom: '1px' }}>{tamilAmPm}</span>
+        <span style={{ fontFamily: '"ElvanSans", sans-serif', fontSize: '13px', transform: 'translateY(-1px)' }}>{tamilAmPm}</span>
         <span>{timePart}</span>
       </div>
       <div className="font-medium opacity-90 leading-[14px] text-[11px] m-0 p-0">{format(date, "dd/MM/yyyy")}</div>

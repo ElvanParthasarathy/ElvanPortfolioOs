@@ -434,9 +434,9 @@ const ControlCenterPanel: React.FC<{
     const tamilMonths = ["ஜனவரி", "ஃபிப்ரவரி", "மார்ச்", "ஏப்ரல்", "மே", "ஜூன்", "ஜூலை", "ஆகஸ்ட்", "செப்டம்பர்", "அக்டோபர்", "நவம்பர்", "டிசம்பர்"];
     return (
       <span className="flex items-center justify-center">
-        <span style={{ fontFamily: '"Mukta Malar", sans-serif' }}>{tamilDays[d.getDay()]}</span>
-        <span style={{ fontFamily: '"Google Sans", sans-serif' }}>,&nbsp;{d.getDate()}&nbsp;</span>
-        <span style={{ fontFamily: '"Mukta Malar", sans-serif' }}>{tamilMonths[d.getMonth()]}</span>
+        <span style={{ fontFamily: '"ElvanSans", sans-serif' }}>{tamilDays[d.getDay()]}</span>
+        <span style={{ fontFamily: '"ElvanSans", sans-serif' }}>,&nbsp;{d.getDate()}&nbsp;</span>
+        <span style={{ fontFamily: '"ElvanSans", sans-serif' }}>{tamilMonths[d.getMonth()]}</span>
       </span>
     );
   };
