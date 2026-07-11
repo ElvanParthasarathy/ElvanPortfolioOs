@@ -565,8 +565,8 @@ const Window = (props: WindowProps) => {
           style={{
             willChange: "width, height",
             pointerEvents: (isDragging || isResizing || isAnimating) ? "none" : "auto",
-            opacity: (isAnimating && ['resume', 'pdf-viewer', 'image-viewer', 'text-file-viewer', 'contact-me', 'neram', 'neram-student', 'neram-admin', 'neram-legacy-v1', 'elvan', 'elvan-legacy', 'portfolio', 'about-me', 'languages-known', 'education', 'me-image', 'mozhika', 'chrome'].includes(props.id)) ? 0 : 1,
-            transition: (isAnimating && ['resume', 'pdf-viewer', 'image-viewer', 'text-file-viewer', 'contact-me', 'neram', 'neram-student', 'neram-admin', 'neram-legacy-v1', 'elvan', 'elvan-legacy', 'portfolio', 'about-me', 'languages-known', 'education', 'me-image', 'mozhika', 'chrome'].includes(props.id)) ? "none" : "opacity 0.3s ease-in"
+            opacity: (isAnimating && ['resume', 'pdf-viewer', 'image-viewer', 'text-file-viewer', 'contact-me', 'neram', 'neram-student', 'neram-admin', 'neram-legacy-v1', 'elvan', 'elvan-legacy', 'portfolio', 'about-me', 'languages-known', 'education', 'me-image', 'notes', 'chrome'].includes(props.id)) ? 0 : 1,
+            transition: (isAnimating && ['resume', 'pdf-viewer', 'image-viewer', 'text-file-viewer', 'contact-me', 'neram', 'neram-student', 'neram-admin', 'neram-legacy-v1', 'elvan', 'elvan-legacy', 'portfolio', 'about-me', 'languages-known', 'education', 'me-image', 'notes', 'chrome'].includes(props.id)) ? "none" : "opacity 0.3s ease-in"
           }}
         >
           {children}

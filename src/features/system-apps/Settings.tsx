@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React from "react";
 import { wallpapers } from "~/shared/configs";
 import { useStore } from "~/shared/stores";
 

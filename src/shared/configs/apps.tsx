@@ -16,7 +16,7 @@ import AboutMeApp from "~/features/portfolio/AboutMe";
 import LanguagesKnownApp from "~/features/portfolio/LanguagesKnown";
 import EducationApp from "~/features/portfolio/Education";
 import MeImageApp from "~/features/portfolio/MeImage";
-import Mozhika from "~/features/system-apps/Mozhika";
+import Notes from "~/features/system-apps/Notes";
 import ContactMeApp from "~/features/portfolio/ContactMe";
 import PdfViewerApp from "~/features/system-apps/PdfViewer";
 import TextFileViewer from "~/features/system-apps/TextFileViewer";
@@ -172,7 +172,7 @@ const apps: AppsData[] = [
 
 
   {
-    id: "mozhika",
+    id: "notes",
     title: "Notes",
     desktop: true,
     width: 600,
@@ -180,7 +180,7 @@ const apps: AppsData[] = [
     y: -20,
     img: "img/icons/NOTES_processed.png",
     bgClassName: "bg-white dark:bg-black",
-    content: <Mozhika />,
+    content: <Notes />,
   },
 
   {

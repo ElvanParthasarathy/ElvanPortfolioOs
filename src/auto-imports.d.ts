@@ -35,7 +35,7 @@ declare global {
   const MeImage: typeof import('./features/portfolio/MeImage')['default']
   const MenuItem: typeof import('./core/menus/base')['MenuItem']
   const MenuItemGroup: typeof import('./core/menus/base')['MenuItemGroup']
-  const Mozhika: typeof import('./features/system-apps/Mozhika')['default']
+  const Notes: typeof import('./features/system-apps/Notes')['default']
   const MyFilesMobile: typeof import('./features/system-apps/MyFilesMobile')['default']
   const Neram: typeof import('./features/projects/Neram')['default']
   const NeramAdmin: typeof import('./features/projects/NeramAdmin')['default']

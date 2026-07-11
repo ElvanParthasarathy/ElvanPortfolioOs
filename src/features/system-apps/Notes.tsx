@@ -73,7 +73,7 @@ const MilkdownEditor = () => {
   return <Milkdown />;
 };
 
-export default function Mozhika() {
+export default function Notes() {
   return (
     <div className="notepad h-full w-full flex flex-col bg-white dark:bg-[#1a1c24] overflow-hidden rounded-lg">
       <div className="windowScreen flex flex-col h-full w-full" data-dock="true">
