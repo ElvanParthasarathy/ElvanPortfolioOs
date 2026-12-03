@@ -102,5 +102,24 @@
     "unplugin-auto-import": "^0.17.5",
     "vite": "^5.4.21"
   },
-  "packageManager": "pnpm@9.0.6"
+  "packageManager": "pnpm@9.0.6",
+  "version": "1.0.0",
+  "description": "Interactive macOS-inspired portfolio OS web application built by Elvan Parthasarathy.",
+  "license": "MIT",
+  "author": {
+    "name": "Elvan Parthasarathy",
+    "email": "elvanpartha@gmail.com",
+    "url": "https://elvannavil.vercel.app"
+  },
+  "homepage": "https://jaiprakashpartha.vercel.app",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/ElvanParthasarathy/ElvanPortfolioOs.git"
+  },
+  "keywords": [
+    "portfolio",
+    "macos",
+    "react",
+    "vite"
+  ]
 }
