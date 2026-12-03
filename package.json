@@ -105,7 +105,7 @@
   "packageManager": "pnpm@9.0.6",
   "version": "1.0.0",
   "description": "Interactive macOS-inspired portfolio OS web application built by Elvan Parthasarathy.",
-  "license": "Apache-2.0",
+  "license": "AGPL-3.0-or-later",
   "author": {
     "name": "Elvan Parthasarathy",
     "email": "elvanpartha@gmail.com",
